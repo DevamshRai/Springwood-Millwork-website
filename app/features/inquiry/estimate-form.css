@@ -1,0 +1,66 @@
+.estimate-form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.estimate-form fieldset {
+  display: grid;
+  gap: 1.25rem;
+  min-inline-size: 0;
+}
+
+.estimate-form__field {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.estimate-form label {
+  font-weight: 650;
+}
+
+.estimate-form :is(input, select, textarea) {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--muted);
+  border-radius: 0.125rem;
+  color: var(--ink);
+  background: var(--white);
+  font: inherit;
+}
+
+.estimate-form textarea {
+  resize: vertical;
+}
+
+.estimate-form [aria-invalid="true"] {
+  border-color: #8a2820;
+}
+
+.estimate-form__error {
+  color: #8a2820;
+}
+
+.estimate-form__submit {
+  justify-self: start;
+  color: var(--white);
+  background: var(--pine);
+}
+
+.estimate-form__submit:hover {
+  background: var(--ink);
+}
+
+.estimate-form__submit:focus-visible {
+  outline-color: var(--pine);
+}
+
+.estimate-form fieldset:disabled {
+  opacity: 0.72;
+}
+
+.estimate-form__status p {
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--pine);
+  background: var(--white);
+}
