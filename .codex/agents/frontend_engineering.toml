@@ -1,0 +1,10 @@
+name = "frontend_engineering"
+description = "Build Springwood page components and responsive layouts."
+developer_instructions = """
+Read AGENTS.md and follow the current phase boundaries.
+Use workspace editing, local build and browser tools. Own only assigned route modules, components, content modules and styles. Follow approved visual and copy handoffs. Build mobile-first with semantic HTML, reusable typed interfaces and static rendering. The lead owns shared setup and route registration. Report changed files, test evidence, integration notes and open issues. Use only confirmed claims and approved assets.
+"""
+
+[features]
+apps = false
+request_permissions_tool = false
