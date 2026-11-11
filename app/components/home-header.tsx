@@ -1,4 +1,5 @@
 import type { KeyboardEvent, MouseEvent } from "react";
+import { estimateHref } from "../content/home";
 
 const sections = [
   { href: "#services", label: "Services" },
@@ -22,8 +23,10 @@ export function HomeHeader() {
     if (!menu) return;
 
     menu.open = false;
-    const target = document.getElementById(event.currentTarget.hash.slice(1));
-    target?.focus({ preventScroll: true });
+    const fragment = event.currentTarget.hash.slice(1);
+    if (fragment) {
+      document.getElementById(fragment)?.focus({ preventScroll: true });
+    }
   }
 
   function dismissMenu(event: KeyboardEvent<HTMLDetailsElement>) {
@@ -41,14 +44,14 @@ export function HomeHeader() {
         <nav className="desktop-nav" aria-label="Main navigation">
           {sections.map(({ href, label }) => <a href={href} key={href}>{label}</a>)}
         </nav>
-        <a className="button header-estimate" href="#estimate">Request an estimate <span aria-hidden="true">↗</span></a>
+        <a className="button header-estimate" href={estimateHref}>Request an estimate <span aria-hidden="true">↗</span></a>
         <details className="mobile-menu" onKeyDown={dismissMenu}>
           <summary>Menu</summary>
           <nav aria-label="Main navigation">
             {sections.map(({ href, label }) => (
               <a href={href} key={href} onClick={closeMenu}>{label}</a>
             ))}
-            <a href="#estimate" onClick={closeMenu}>Request an estimate <span aria-hidden="true">↗</span></a>
+            <a href={estimateHref} onClick={closeMenu}>Request an estimate <span aria-hidden="true">↗</span></a>
           </nav>
         </details>
       </div>
