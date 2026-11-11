@@ -50,7 +50,7 @@ export function EstimateForm() {
   return (
     <form ref={form} className="estimate-form" noValidate autoComplete="off" onSubmit={submit}>
       <p>All fields are required except phone. Use sample details for this preview.</p>
-      <noscript><p>Enable JavaScript to try the local estimate form.</p></noscript>
+      {!ready && <p>Enable JavaScript to try the local estimate form.</p>}
       <fieldset disabled={!ready}>
         {fields.map((field) => {
           const { key, label, type } = field;
