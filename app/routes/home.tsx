@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <div id="top">
       <HomeHeader />
-      <main id="main" tabIndex={-1}>
+      <main id="main" className="isolate" tabIndex={-1}>
         <section className="hero" aria-labelledby="home-title">
           <div className="container hero-layout">
             <div className="hero-copy">
