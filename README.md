@@ -1,6 +1,6 @@
 # Springwood Millwork
 
-This workspace contains the local homepage prototype. See the [implementation plan](docs/implementation-plan.md) and the [reference audit](docs/reference-audit.md).
+This workspace contains the local homepage and estimate form prototype. See the [implementation plan](docs/implementation-plan.md) and the [reference audit](docs/reference-audit.md).
 
 ## Preview on this computer
 
@@ -23,10 +23,14 @@ To inspect the production output locally:
 
 ```powershell
 npm.cmd run typecheck
+npm.cmd run lint
+npm.cmd test
 npm.cmd run build
 npm.cmd run preview -- --strictPort
 ```
 
 Open [http://127.0.0.1:4173](http://127.0.0.1:4173). The deployable directory is `build/client`. The prototype carries a noindex directive for review.
+
+Choose **Request an estimate** on the homepage or open [the local estimate form](http://127.0.0.1:4173/contact). Use sample information. The prototype neither sends nor saves entries.
 
 Service descriptions live in `app/content/home.ts`. Homepage copy and sections live in `app/routes/home.tsx`, and navigation labels and the temporary wordmark live in `app/components/home-header.tsx`.

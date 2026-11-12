@@ -1,6 +1,6 @@
 # Springwood Millwork homepage and services copy
 
-Owner review draft. The prototype currently serves only the homepage. The Services page and inquiry workflow described here are proposed for a later implementation round.
+Copy handoff for the local homepage. The full Services page draft and active inquiry copy are reserved for their approved implementation scope.
 
 ## Confirmed business facts
 
@@ -8,20 +8,20 @@ Springwood Millwork is based in Toronto, Ontario and serves the Greater Toronto 
 
 The draft speaks to homeowners planning rooms they use every day and commercial prospects planning interiors for staff and visitors. Use plain, specific language and a consistent primary action, **Request an estimate**.
 
-## Homepage draft
+## Homepage copy handoff
 
 | Section | Proposed copy |
 | --- | --- |
 | Hero location | Greater Toronto Area |
-| Hero heading | Custom cabinetry and millwork for the way you use your space |
-| Hero introduction | Springwood Millwork manufactures and installs custom woodwork for homes and commercial interiors across the Greater Toronto Area. |
+| Hero heading | Custom millwork<br>Made to fit. |
+| Hero introduction | Custom cabinetry and architectural millwork for homes and commercial interiors. |
 | Hero and header action | Request an estimate |
-| Company heading | From home kitchens to commercial interiors |
-| Company body | A kitchen needs storage within reach. A reception desk needs room to work and a place to greet visitors. Springwood Millwork makes and installs cabinetry and architectural woodwork suited to the space and its purpose. |
+| Company heading | From kitchens to reception desks |
+| Company body | Based in Toronto, Springwood Millwork manufactures and installs cabinetry and architectural millwork across the Greater Toronto Area. We make custom woodwork for the rooms people live and work in. |
 | Services heading | What we make and install |
-| Services introduction | Explore cabinetry, architectural millwork and installation for your home or commercial space. |
 | Projects heading | Projects |
-| Projects empty state | Project photos and details will be added when available. |
+| Projects empty state heading | Project photos are pending approval. |
+| Projects empty state body | We’ll share project photos and details here once they’re approved for publication. |
 | Process heading | From manufacturing to installation |
 | Manufacturing | We manufacture the cabinetry or millwork for your project. |
 | Installation | We fit the finished pieces on site. |
@@ -29,11 +29,11 @@ The draft speaks to homeowners planning rooms they use every day and commercial 
 | Estimate body after form approval | Tell us what you’re planning and where the project is located. |
 | Estimate body in the local draft | The estimate form and public contact details are pending approval. |
 | Footer location | Toronto, Ontario · Serving the Greater Toronto Area |
-| Footer contacts in the local draft | [Public email pending approval] · [Public phone pending approval] |
+| Footer contacts in the local draft | Email and phone pending approval |
 
-Use the **Homepage summary** column below for the five service entries. The prototype’s estimate action points to the local draft section. Link to the approved inquiry route once it is available. When approved projects exist, use each project’s confirmed name, brief scope and genuine photo. The project card working fields are `[Approved project title]`, `[Verified work scope]`, and `[Approved photo and descriptive alt text]`.
+Set the hero headline as one H1, with “Made to fit.” on the accent line. Allow either phrase to wrap where space or text zoom requires. Use the **Homepage summary** column below for the five service entries. Keep the estimate action linked to `#estimate` while it leads to the draft section. When approved projects exist, use each project’s confirmed name, brief scope and genuine photo. The project card working fields are `[Approved project title]`, `[Verified work scope]`, and `[Approved photo and descriptive alt text]`.
 
-## Services page draft
+## Future Services page draft
 
 **Heading** Cabinetry, millwork and installation
 

@@ -1,6 +1,6 @@
-# Springwood homepage acceptance plan
+# Springwood homepage and local estimate acceptance plan
 
-Use this plan on the production build after the next implementation round. The [Phase 1 report](phase-1-homepage.md) records the earlier Chrome run. The cases below are pending on the next build.
+Use this plan on the local production build after integrating the homepage update and the estimate form at `/contact`. The [Phase 1 report](phase-1-homepage.md) records the earlier Chrome run. The cases below are pending on the integrated build.
 
 ## Reproduce the baseline
 
@@ -19,7 +19,7 @@ In a second PowerShell window, run the existing smoke script against the product
 node docs/qa/check-home.mjs http://127.0.0.1:4173/
 ```
 
-Run the script as written while the homepage uses prototype fragment targets and the draft contact label. When approved navigation changes to page routes, update the expected destinations and labels as part of that change and verify direct loads, refresh, and back navigation. Add Firefox and WebKit coverage for the critical flows with Playwright-managed browsers. The existing script always uses Chromium with a Chrome-family channel.
+The Phase 1 script expects the old `#estimate` fragment and draft footer label. Update those assertions when the estimate links move to `/contact`, while retaining assertions for the remaining homepage fragments. Verify direct loads, refresh and back navigation. Add Firefox and WebKit coverage for the critical flows with Playwright-managed browsers. The Phase 1 script uses Chromium with a Chrome-family channel.
 
 ## Responsive matrix
 
@@ -39,10 +39,10 @@ Run the critical navigation, estimate and layout checks at 390 and 1440 widths i
 | --- | --- | --- |
 | Load and rendering | Existing smoke | Root returns 200. No page errors, failed requests, broken images or unexpected error responses. Approved local fonts load and the page remains readable with fallback fonts. |
 | Page structure | Existing smoke plus manual | Document language is `en-CA`. One main landmark and one descriptive H1. Header, main and footer read in a logical order, with nonempty page title and description. |
-| Links and history | Existing smoke plus manual | Every rendered anchor has a valid target. Header, wordmark, hero and footer links reach their intended destinations. Load a deep fragment directly, refresh it and verify back navigation after visiting another section. |
-| Content integrity | Manual | Show the five approved service categories, GTA service area, honest project empty state and draft contact destination. Check claims and photography against owner approval. Confirm that decorative hero geometry never reads as a finished project. |
+| Links and history | Adapted smoke plus manual | Every rendered anchor has a valid target. Header, hero, mobile menu and footer estimate links reach `/contact`. Load `/contact` and a home fragment directly and refresh each. Navigate back to the home page and verify its navigation and estimate action are still operable. |
+| Content integrity | Manual | Show the five approved service categories, GTA service area and honest project empty state. Check claims and photography against owner approval. Confirm that decorative hero geometry never reads as a finished project. |
 | Keyboard regressions | Existing smoke plus manual | First Tab reveals the skip link and Enter moves focus to main. Open mobile navigation with Enter or Space, traverse links, and close with Escape to restore focus. Selecting a section closes the menu and places focus at the destination. |
-| Pre-rendered output | Existing smoke plus source check | With JavaScript disabled, headline, services and estimate link remain available. Review output retains `noindex` during this round. |
+| Pre-rendered output | Adapted smoke plus source check | With JavaScript disabled, homepage headline, services and estimate link remain available, and `/contact` renders its heading and preview context on a direct load. Confirm script-disabled form interaction never submits values to the URL or network. Review output retains `noindex` during this round. |
 
 ## WCAG 2.2 AA checks
 
@@ -56,15 +56,15 @@ Use an axe scan in desktop default, mobile menu closed and mobile menu open stat
 | Screen reader | In NVDA with Chrome or Edge, navigate by landmarks and headings. Listen for meaningful link and control names, the menu’s expanded state, and the destination after navigation. Decorative illustration stays out of the reading order. See 1.1.1, 1.3.1, 2.4.4 and 4.1.2. |
 | Motion preference | With reduced motion enabled, the hero stays still and movement is never necessary to use the page. Compare interaction feedback with the default setting. |
 
-## Estimate form cases for the approved implementation round
+## Local estimate form cases
 
-The prototype’s estimate action leads to its draft contact section. When the form is introduced, check the agreed destination and run these cases with synthetic data and intercepted responses.
+Test `/contact` in a fresh browser context with synthetic values. Attach a request listener before submitting and compare the context’s cookies, local storage and session storage before and after submission.
 
-- Submit empty required fields and a malformed email. Confirm visible field-specific messages, programmatic associations, useful focus and no outbound request.
-- Send valid data with and without the optional phone field. Confirm the payload matches the static form definition, progress is announced, and repeated clicks while pending issue one request.
-- Simulate network failure and a non-success response. Confirm entered values remain, an accessible error is announced, and retry works. Confirm success appears only after the expected response.
-- Exercise keyboard and screen reader interaction at a narrow width. Verify visible labels, required-field instructions, readable status, and reachable privacy and approved fallback contact content. See 3.3.1, 3.3.2 and 4.1.3. [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
-- Record external delivery as pending until separately authorized staging verification confirms receipt in the agreed dashboard or inbox.
+- Submit empty required fields, whitespace-only values and a malformed email. Confirm field-specific messages, programmatic associations, useful focus and preserved valid values. Correct the errors and verify that the form accepts the corrected values.
+- Submit valid data with and without the optional phone field. Confirm a visible and announced local success state that explains the preview outcome. Repeated activation must preserve a coherent state.
+- Check invalid and valid attempts for zero submission requests, no form values in the URL, and no form values added to browser storage or cookies. Reload and confirm the values and success state reset. Distinguish initial page asset requests from requests triggered by submission.
+- Exercise keyboard and screen-reader interaction at 390 px and inspect the layout at 320 px and desktop width. Verify visible labels, required-field instructions, error announcements, and readable status. See 3.3.1, 3.3.2 and 4.1.3. [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
+- Keep delivery verification for the separately authorized live integration. That phase adds transport failure and retry, duplicate request prevention, payload agreement with the static form definition, and confirmation of receipt in the approved dashboard or inbox.
 
 ## Acceptance evidence
 

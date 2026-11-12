@@ -8,6 +8,8 @@
   "scripts": {
     "dev": "react-router dev",
     "typecheck": "react-router typegen && tsc --noEmit",
+    "lint": "eslint app docs/qa/*.mjs *.config.*",
+    "test": "node --test app/features/inquiry/estimate-validation.test.mjs",
     "build": "react-router build",
     "preview": "vite preview"
   },
@@ -27,8 +29,10 @@
     "@types/node": "^24.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "eslint": "10.14.0",
     "tailwindcss": "4.3.5",
     "typescript": "~5.9.3",
+    "typescript-eslint": "8.72.2",
     "vite": "8.3.8"
   }
 }

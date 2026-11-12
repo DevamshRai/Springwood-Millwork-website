@@ -8,9 +8,9 @@ const sections = [
   { href: "#process", label: "Our process" },
 ];
 
-export function Wordmark() {
+export function Wordmark({ href = "#top" }: { href?: string }) {
   return (
-    <a className="wordmark" href="#top" aria-label="Springwood Millwork home">
+    <a className="wordmark" href={href} aria-label="Springwood Millwork home">
       <span>Springwood</span>
       <span>Millwork</span>
     </a>

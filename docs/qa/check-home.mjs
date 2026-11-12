@@ -21,7 +21,7 @@ async function check(label, callback) {
 }
 
 try {
-  for (const width of [320, 390, 640, 768, 801, 1024, 1440]) {
+  for (const width of [320, 375, 376, 390, 640, 641, 768, 800, 801, 1024, 1440]) {
     const page = await browser.newPage({ viewport: { width, height: width === 1440 ? 1000 : 844 } });
     const issues = [];
     page.on("console", (message) => {
@@ -46,8 +46,8 @@ try {
     });
 
     if (width === 390 || width === 1440) {
-      await page.screenshot({ path: `${directory}/home-${width}.png`, fullPage: true });
-      await page.screenshot({ path: `${directory}/home-${width}-viewport.png` });
+      await page.screenshot({ path: `${directory}/phase-2-home-${width}.png`, fullPage: true });
+      await page.screenshot({ path: `${directory}/phase-2-home-${width}-viewport.png` });
       await check(`${width}px semantic shell and links`, async () => {
         assert.equal(await page.locator("html").getAttribute("lang"), "en-CA");
         assert.equal(await page.getByRole("main").count(), 1);
@@ -67,10 +67,12 @@ try {
         assert.equal(await page.evaluate(() => document.activeElement.id), "main");
       });
 
-      await check(`${width}px hero estimate link reaches the draft contact section`, async () => {
+      await check(`${width}px hero estimate link opens the contact route`, async () => {
         await page.locator(".hero").getByRole("link", { name: "Request an estimate" }).click();
-        assert.equal(new URL(page.url()).hash, "#estimate");
-        assert.ok(await page.locator("#estimate").getByRole("heading", { name: "Request an estimate" }).isVisible());
+        assert.equal(new URL(page.url()).pathname, "/contact");
+        await page.getByRole("heading", { level: 1, name: "Request an estimate" }).waitFor();
+        await page.goBack();
+        await page.locator(".hero").getByRole("heading", { level: 1 }).waitFor();
       });
     }
 
@@ -83,6 +85,7 @@ try {
         await trigger.focus();
         await page.keyboard.press("Enter");
         assert.equal(await menu.getAttribute("open"), "");
+        await page.screenshot({ path: `${directory}/phase-2-home-390-menu.png` });
         await page.keyboard.press("Tab");
         assert.equal(await page.evaluate(() => document.activeElement.textContent.trim()), "Services");
         await page.keyboard.press("Escape");
@@ -90,7 +93,16 @@ try {
         assert.equal(await trigger.evaluate((element) => element === document.activeElement), true);
       });
 
+      await check("390px mobile menu estimate link opens the contact route", async () => {
+        const menu = page.locator(".mobile-menu");
+        await menu.locator("summary").click();
+        await menu.getByRole("link", { name: "Request an estimate" }).click();
+        await page.getByRole("heading", { level: 1, name: "Request an estimate" }).waitFor();
+        assert.equal(new URL(page.url()).pathname, "/contact");
+      });
+
       await check("390px keyboard menu selection closes the menu and keeps focus in context", async () => {
+        await page.goto(origin);
         const menu = page.locator(".mobile-menu");
         const trigger = menu.locator("summary");
         await trigger.focus();
@@ -111,13 +123,48 @@ try {
           await nav.getByRole("link", { name }).click();
           assert.equal(new URL(page.url()).hash, hash);
         }
-        await page.getByRole("contentinfo").getByRole("link", { name: "Contact (draft)" }).click();
-        assert.equal(new URL(page.url()).hash, "#estimate");
+        await page.getByRole("contentinfo").locator('a[href="/contact"]').click();
+        assert.equal(new URL(page.url()).pathname, "/contact");
+        await page.getByRole("heading", { level: 1, name: "Request an estimate" }).waitFor();
+        await page.goBack();
+        await page.getByRole("banner").getByRole("link", { name: "Request an estimate" }).click();
+        await page.getByRole("heading", { level: 1, name: "Request an estimate" }).waitFor();
+        assert.equal(new URL(page.url()).pathname, "/contact");
+        await page.goBack();
       });
 
       await check("approved Instrument font faces are loaded", async () => {
         const families = await page.evaluate(() => [...document.fonts].filter((font) => font.status === "loaded").map((font) => font.family.replaceAll('"', "")));
         assert.ok(families.includes("Instrument Serif") && families.includes("Instrument Sans Variable"), `loaded font faces: ${families.join(", ") || "none"}`);
+      });
+
+      await check("homepage text contrast meets sampled WCAG thresholds", async () => {
+        const samples = [
+          { foreground: ".hero h1", background: ".hero", minimum: 3 },
+          { foreground: ".hero h1 em", background: ".hero", minimum: 3 },
+          { foreground: ".hero .eyebrow", background: ".hero", minimum: 4.5 },
+          { foreground: ".hero a", background: ".hero a", minimum: 4.5 },
+          { foreground: "#services li p", background: "#services", minimum: 4.5 },
+          { foreground: "#projects p", background: "#projects", minimum: 4.5 },
+          { foreground: "footer p", background: "footer", minimum: 4.5 },
+        ];
+        const results = await page.evaluate((pairs) => {
+          function luminance(color) {
+            const channels = color.match(/[\d.]+/g).slice(0, 3).map((channel) => Number(channel) / 255);
+            const linear = channels.map((channel) => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4);
+            return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+          }
+
+          return pairs.map(({ foreground, background, minimum }) => {
+            const foregroundColor = luminance(getComputedStyle(document.querySelector(foreground)).color);
+            const backgroundColor = luminance(getComputedStyle(document.querySelector(background)).backgroundColor);
+            const ratio = (Math.max(foregroundColor, backgroundColor) + 0.05) / (Math.min(foregroundColor, backgroundColor) + 0.05);
+            return { foreground, ratio, minimum };
+          });
+        }, samples);
+        for (const { foreground, ratio, minimum } of results) {
+          assert.ok(ratio >= minimum, `${foreground} contrast ${ratio.toFixed(2)}:1 below ${minimum}:1`);
+        }
       });
     }
     await page.close();
@@ -129,7 +176,9 @@ try {
     assert.ok(await staticPage.getByRole("heading", { level: 1 }).isVisible());
     assert.equal(await staticPage.locator('meta[name="robots"]').getAttribute("content"), "noindex");
     await staticPage.locator(".hero").getByRole("link", { name: "Request an estimate" }).click();
-    assert.equal(new URL(staticPage.url()).hash, "#estimate");
+    assert.equal(new URL(staticPage.url()).pathname, "/contact");
+    assert.ok(await staticPage.getByRole("heading", { level: 1, name: "Request an estimate" }).isVisible());
+    assert.equal(await staticPage.locator('meta[name="robots"]').getAttribute("content"), "noindex");
   });
 } finally {
   await browser.close();

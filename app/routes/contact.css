@@ -1,0 +1,16 @@
+.estimate-content {
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.estimate-content h1 {
+  font: 400 clamp(3rem, 8vw, 6rem)/1 var(--display);
+  margin-bottom: 1rem;
+}
+
+.estimate-preview {
+  padding: 0.85rem 1rem;
+  margin-block: 1.25rem 1.75rem;
+  background: #dce2d4;
+  border-inline-start: 2px solid var(--pine);
+}
