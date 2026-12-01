@@ -66,7 +66,7 @@ export default function Contact() {
           </div>
         </section>
       </main>
-      <SiteFooter fromContact />
+      <SiteFooter />
     </div>
   );
 }

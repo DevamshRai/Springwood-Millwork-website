@@ -1,6 +1,6 @@
 # Homepage design system
 
-Status: Corrected homepage ready for visual review after QA.
+Status — Concept B selected by the owner. Phase 3 extends the same system across the local site. Final public content and release visuals await owner review.
 
 ## Reference observations
 
@@ -13,15 +13,15 @@ See the [expanded browser audit](reference-audit.md) for desktop and mobile scre
 
 ## Springwood visual direction
 
-Use full-width architectural photography with a dark scrim, oversized display type, and alternating cream and charcoal sections. Springwood’s text wordmark and original copy identify the business. Home and Contact share their wordmark, navigation, footer and palette in `app/brand.css`. [Visual refinement handoff](visual-refinement.md)
+Concept B, Material and Craftsmanship, is the selected Springwood direction. Warm cream and walnut surfaces, Georgia editorial headlines and DM Sans body text are implemented in `app/brand.css`. Every route reuses the same wordmark, header, footer and tokens. New pages use ruled content rows and readable text measures. [Phase 3 responsive handoff](phase3-responsive-spec.md)
 
 | Element | Proposed specification |
 | --- | --- |
 | Measured reference surfaces | Cream `#F2EFE6`, proof strip `#D8D2C5`, gallery pale `#E7E2D6`, footer `#F6F4ED`, dark `#101111`, and dark secondary `#17191B`. The scrolled header is `rgba(241,238,230,.97)`. |
 | Measured reference text and actions | White `#FFFFFF`, large red accent `#FF5459`, reference action red `#EC2229` and reference hover `#FF3037`. |
-| Springwood adjustments | Buttons use `#CC1D26` and a darker `#A91A20` hover for readable white labels. Muted text uses `#55534D`. Light and dark borders use `#CBC6B9` and `#4D4F4E`. These are Springwood choices. |
-| Typography | Self-hosted DM Sans Variable for headings, text and controls. Italic Georgia carries display emphasis. Use large fluid headings and regular body text. |
-| Layout | Use 18 px gutters on compact screens and up to 68 px on desktop. Keep one primary navigation presentation per width. |
+| Selected Springwood Concept B | Cream `#E8D5B8`, dark walnut `#2B1A12`, accent `#744122`, hover `#59301A`, sand/footer `#CFB38E`, warm white `#FFF8EB`, muted `#554331`, rule `#A4896D`. These are Springwood tokens, distinct from the historical measured reference palette above. |
+| Typography | Georgia for editorial page headings and DM Sans Variable for body copy, navigation and controls. Both derive from shared brand tokens. Use fluid headings and regular body text. |
+| Layout | Use 18 px gutters on compact screens and up to 68 px on desktop. Keep one primary navigation presentation per width. Navigation changes to a native disclosure through 800 px. Contact fields stack through 800 px and use two columns from 801 px. |
 | Photography | The local review uses labelled illustrative photos in the hero, company and closing estimate sections. Portfolio cards require approved Springwood images and descriptions. [Local image sources](demo-images/README.md) |
 | Interaction | Six-second slideshow with a counter and labelled previous, next and pause controls. Support keyboard navigation and honour reduced motion. |
 
@@ -36,3 +36,7 @@ Use full-width architectural photography with a dark scrim, oversized display ty
 | Process steps | Our Process and optional Home summary |
 | Inquiry form, field, error summary and submission status | Contact |
 | Not-found page | Invalid URLs and unavailable project slugs |
+
+## Phase 3 page system
+
+InteriorPage, PageIntro and EstimateSection in app/components/interior-page.tsx share the existing shell. app/routes/interior.css styles the Services, Projects, detail, About, Process and error views. Project cards reuse ProjectGallery. Approved projects remain empty; no stock imagery is used as portfolio work. Detailed process information is marked for owner confirmation in local review.

@@ -1,0 +1,43 @@
+.springwood-interior .interior-main { min-width: 0; }
+.springwood-interior :is(h1, h2, h3) { font-family: var(--brand-serif); font-weight: 400; }
+.springwood-interior h1 { max-width: 19ch; font-size: clamp(2.75rem, 6.5vw, 6rem); line-height: 1.02; margin-block: 1.25rem; }
+.springwood-interior h2 { font-size: clamp(2rem, 4vw, 4rem); line-height: 1.08; margin: 0; }
+.springwood-interior h3 { font-size: clamp(1.75rem, 3vw, 3rem); line-height: 1.1; margin: 0; }
+.springwood-interior p { max-width: 62ch; margin: 0; }
+.springwood-interior p + p { margin-top: 1rem; }
+.interior-intro { padding-block: clamp(48px, 7vw, 96px); }
+.interior-eyebrow { color: var(--home-muted); font-size: 1rem; }
+.interior-lede { max-width: 62ch; color: var(--home-muted); font-size: clamp(1.0625rem, 1.6vw, 1.25rem); }
+.interior-intro > .home-action { margin-top: 1.75rem; }
+.interior-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+.interior-row { padding-block: clamp(28px, 4vw, 48px); border-top: 1px solid var(--home-rule); }
+.interior-row > :last-child { align-self: center; }
+.interior-row p { color: var(--home-muted); }
+.interior-rows { padding-bottom: clamp(40px, 6vw, 80px); }
+.interior-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.75rem; }
+.interior-link { display: inline-flex; align-items: center; min-height: 44px; gap: 0.5em; text-decoration: underline; text-underline-offset: 0.25em; }
+.interior-link:hover { text-decoration-thickness: 2px; }
+.interior-estimate { padding-block: clamp(40px, 6vw, 80px); background: var(--home-white); }
+.interior-estimate p { color: var(--home-muted); }
+.interior-about { margin-bottom: clamp(40px, 6vw, 80px); }
+.interior-preparation > h2 { margin-bottom: 1.5rem; }
+.interior-review-note { padding: 1.25rem; background: var(--home-white); border-inline-start: 3px solid var(--brand-accent); margin-bottom: 2rem; color: var(--home-muted); }
+.interior-projects { padding-bottom: clamp(40px, 6vw, 80px); }
+.interior-projects-heading { margin-bottom: 2rem !important; }
+.interior-project-intro > .interior-link { margin-bottom: 0.5rem; }
+.interior-project-facts { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; margin: 2rem 0 0; }
+.interior-project-facts dt { color: var(--home-muted); font-size: 0.875rem; }
+.interior-project-facts dd { margin: 0.25rem 0 0; }
+.interior-project-body { padding-bottom: clamp(40px, 6vw, 80px); }
+.interior-project-cover, .interior-detail-gallery img { display: block; width: 100%; height: auto; }
+.interior-project-body > .interior-row { margin-top: clamp(40px, 6vw, 80px); }
+.interior-detail-gallery { display: grid; gap: clamp(24px, 4vw, 48px); }
+
+@media (min-width: 801px) {
+  .interior-split { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(24px, 4vw, 48px); }
+}
+
+@media (max-width: 800px) {
+  .springwood-interior .project-gallery { grid-template-columns: minmax(0, 1fr); }
+  .springwood-interior .project-gallery li:nth-child(n) { grid-column: auto; }
+}

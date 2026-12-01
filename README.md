@@ -18,7 +18,7 @@ The development homepage shows licensed illustrative photos for local review. Se
 For this review, the verified Node 24 runtime was downloaded into a temporary folder. If Windows still reports Node 22 and the temporary download is present, use this line in the same PowerShell window before the commands above:
 
 ```powershell
-$env:Path = (Join-Path $env:TEMP 'springwood-node-24.22.3/node-v24.22.3-win-x64') + ';' + $env:Path
+$env:Path = (Join-Path $env:TEMP 'springwood-phase3-node/node-v24.22.3-win-x64') + ';' + $env:Path
 ```
 
 To inspect the production output locally:
@@ -47,3 +47,9 @@ npm.cmd run preview -- --strictPort
 A regular build uses the dark hero without demo photos until Springwood images are approved.
 
 Service descriptions live in `app/content/home.ts`. Homepage copy and sections live in `app/routes/home.tsx`, and navigation labels and the temporary wordmark live in `app/components/home-header.tsx`.
+
+## Phase 3 local structure
+
+Home, Services, Projects, About, Our Process and Contact are available. The project detail template reads only approved records; the portfolio is currently empty. Unknown URLs return the branded static 404 in production preview. The local form checks sample entries only.
+
+After building, run `node docs/qa/check-phase3.mjs http://127.0.0.1:4198/` against the preview on port 4198. See docs/phase3-completion.md and docs/qa/phase3-results.md for the verified commands and page captures.

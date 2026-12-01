@@ -60,6 +60,7 @@ html, body { overflow-x: clip; }
 .springwood-site .header-layout { min-height: 84px; }
 .springwood-site .wordmark span:first-child { font-weight: 750; letter-spacing: -0.07em; }
 .springwood-site .wordmark span:last-child { font-weight: 600; }
+.springwood-site .wordmark { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 .springwood-site .skip-link { color: var(--home-dark); }
 .springwood-site .desktop-nav {
   gap: clamp(1.1rem, 2.7vw, 3rem);
@@ -96,6 +97,7 @@ html, body { overflow-x: clip; }
 .home-footer-grid nav { display: grid; align-content: start; justify-items: start; }
 .home-footer-grid nav a, .home-footer-contact > a { display: inline-flex; align-items: center; min-height: 44px; gap: 0.4em; font-weight: 650; }
 .home-footer a:hover { text-decoration: underline; }
+.springwood-site nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 0.35em; }
 .home-footer-end { border-top: 1px solid var(--home-rule); padding-block: 1rem; color: var(--home-muted); font-size: 0.8125rem; }
 
 .springwood-site .home-header[data-variant="light"] {
@@ -111,15 +113,19 @@ html, body { overflow-x: clip; }
 
 @media (max-width: 800px) {
   .springwood-site { --home-gutter: 18px; }
-  .springwood-site .header-layout { min-height: 68px; }
+  .springwood-site .header-layout { min-height: 68px; flex-wrap: wrap; }
   .springwood-site .header-estimate { display: none; }
   .springwood-site .mobile-menu summary { border: 1px solid currentColor; border-radius: 999px; padding-inline: 0.8rem; }
   .springwood-site .mobile-menu nav { max-height: calc(100svh - 68px); overflow: auto; color: var(--home-dark); }
   .springwood-site .mobile-menu nav a:last-child { color: var(--brand-accent); font-weight: 750; }
+  .static-error .header-layout { flex-wrap: wrap; }
+  .static-error .mobile-menu[open] { width: 100%; }
+  .static-error .mobile-menu[open] summary { width: fit-content; margin-inline-start: auto; }
+  .static-error .mobile-menu[open] nav { position: static; max-height: none; padding: 0.5rem 0; }
 }
 
 @media (max-width: 640px) {
-  .home-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-footer-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
   .home-footer-grid > :first-child { grid-column: 1 / -1; }
 }
 

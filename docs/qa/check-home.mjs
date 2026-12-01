@@ -2,13 +2,34 @@ import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
+import { launchQaBrowser, waitForPageReady } from "./browser.mjs";
 
 const origin = process.argv[2] ?? "http://127.0.0.1:4173";
 const channel = process.env.QA_CHROME_CHANNEL || "chrome";
 const directory = fileURLToPath(new URL("./", import.meta.url));
 await mkdir(directory, { recursive: true });
-const browser = await chromium.launch({ channel });
+const automation = await launchQaBrowser(chromium, { channel });
+const { browser } = automation;
 const failures = [];
+const contexts = new Map();
+console.log(`ENV ${process.version} browser ${browser.version()} PID ${process.pid}`);
+
+async function newPage(options = {}) {
+  const { viewport, ...contextOptions } = options;
+  const key = JSON.stringify(contextOptions);
+  if (!contexts.has(key)) contexts.set(key, await browser.newContext(contextOptions));
+  const page = await contexts.get(key).newPage();
+  page.setDefaultNavigationTimeout(30_000);
+  if (viewport) await page.setViewportSize(viewport);
+  return page;
+}
+
+async function closePage(page) {
+  let timer;
+  try {
+    await Promise.race([page.close(), new Promise((_, reject) => { timer = setTimeout(() => reject(new Error("QA page teardown timed out")), 10_000); })]);
+  } finally { clearTimeout(timer); }
+}
 const captureScreenshots = !process.argv.includes("--no-screenshots");
 
 async function check(label, callback) {
@@ -23,7 +44,8 @@ async function check(label, callback) {
 
 try {
   for (const width of [320, 375, 376, 390, 640, 641, 768, 800, 801, 1024, 1440]) {
-    const page = await browser.newPage({ viewport: { width, height: width === 1440 ? 1000 : 844 } });
+    const page = await newPage({ viewport: { width, height: width === 1440 ? 1000 : 844 } });
+    await page.route("https://www.openstreetmap.org/export/embed.html?*", route => route.fulfill({ contentType: "text/html", body: '<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }));
     const issues = [];
     page.on("console", (message) => {
       if (message.type() === "error") issues.push(`${message.text()} ${message.location().url}`.trim());
@@ -37,9 +59,9 @@ try {
     });
 
     await check(`${width}px renders without overflow or broken assets`, async () => {
-      const response = await page.goto(origin, { waitUntil: "networkidle" });
+      const response = await page.goto(origin, { waitUntil: "domcontentloaded" });
+      await waitForPageReady(page);
       assert.equal(response.status(), 200);
-      await page.evaluate(() => document.fonts.ready);
       const layout = await page.evaluate(() => ({
         scrollWidth: document.documentElement.scrollWidth,
         width: document.documentElement.clientWidth,
@@ -84,6 +106,7 @@ try {
     if (width === 390) {
       await check("390px mobile menu opens by keyboard and Escape restores focus", async () => {
         await page.goto(origin);
+        await waitForPageReady(page);
         const menu = page.locator(".mobile-menu");
         const trigger = menu.locator("summary");
         assert.equal(await page.getByRole("navigation", { name: "Main navigation" }).count(), 0);
@@ -106,29 +129,31 @@ try {
         assert.equal(new URL(page.url()).pathname, "/contact");
       });
 
-      await check("390px keyboard menu selection closes the menu and keeps focus in context", async () => {
+      await check("390px keyboard menu selection closes the menu and opens Projects", async () => {
         await page.goto(origin);
+        await waitForPageReady(page);
         const menu = page.locator(".mobile-menu");
         const trigger = menu.locator("summary");
         await trigger.focus();
         await page.keyboard.press("Enter");
         await page.keyboard.press("Tab");
         await page.keyboard.press("Enter");
-        assert.equal(new URL(page.url()).hash, "#projects");
+        await page.waitForURL("**/projects");
+        assert.equal(new URL(page.url()).pathname, "/projects");
         assert.equal(await menu.getAttribute("open"), null);
-        const active = await page.evaluate(() => ({ tag: document.activeElement.tagName, inDestination: Boolean(document.activeElement.closest("#projects")) }));
-        assert.ok(active.inDestination, `focus is ${active.tag} after selecting Projects`);
+        assert.ok(await page.getByRole("heading", { level: 1 }).isVisible());
       });
     }
 
     if (width === 1440) {
-      await check("desktop navigation and footer links reach the expected sections", async () => {
+      await check("desktop navigation and footer links reach standalone routes", async () => {
         const nav = page.getByRole("navigation", { name: "Main navigation" });
-        for (const [name, hash] of [["Services", "#services"], ["Projects", "#projects"], ["About", "#about"], ["Our process", "#process"]]) {
+        for (const [name, path] of [["Services", "/services"], ["Projects", "/projects"], ["About", "/about"], ["Our process", "/our-process"]]) {
           const link = nav.getByRole("link", { name });
           await link.focus();
           await link.press("Enter");
-          assert.equal(new URL(page.url()).hash, hash);
+          await page.waitForURL(`**${path}`);
+          assert.equal(new URL(page.url()).pathname, path);
         }
         await page.getByRole("contentinfo").locator('a[href="/contact"]').click();
         assert.equal(new URL(page.url()).pathname, "/contact");
@@ -140,6 +165,8 @@ try {
         await page.getByRole("heading", { level: 1, name: "Request an estimate" }).waitFor();
         assert.equal(new URL(page.url()).pathname, "/contact");
         await page.goBack();
+        await page.goto(origin, { waitUntil: "domcontentloaded" });
+        await waitForPageReady(page);
       });
 
       await check("DM Sans is loaded", async () => {
@@ -174,12 +201,14 @@ try {
         }
       });
     }
-    await page.close();
+    await closePage(page);
   }
 
-  const staticPage = await browser.newPage({ javaScriptEnabled: false });
+  const staticPage = await newPage({ javaScriptEnabled: false });
+  await staticPage.route("https://www.openstreetmap.org/export/embed.html?*", route => route.fulfill({ contentType: "text/html", body: '<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }));
   await check("pre-rendered heading, anchor and preview noindex are present with JavaScript disabled", async () => {
     await staticPage.goto(origin);
+    await waitForPageReady(staticPage);
     assert.ok(await staticPage.getByRole("heading", { level: 1 }).isVisible());
     assert.equal(await staticPage.locator('meta[name="robots"]').getAttribute("content"), "noindex");
     await staticPage.locator(".home-hero").getByRole("link", { name: "Request an estimate" }).click();
@@ -188,7 +217,7 @@ try {
     assert.equal(await staticPage.locator('meta[name="robots"]').getAttribute("content"), "noindex");
   });
 } finally {
-  await browser.close();
+  await automation.close();
 }
 
 if (failures.length) process.exitCode = 1;

@@ -1,13 +1,34 @@
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
+import { launchQaBrowser, waitForPageReady } from "./browser.mjs";
 
 const origin = process.argv[2] ?? "http://127.0.0.1:4173/";
 const output = fileURLToPath(new URL("./", import.meta.url));
 const screenshotPrefix = process.env.QA_SCREENSHOT_PREFIX ?? "correction-";
 const captureScreenshots = !process.argv.includes("--no-screenshots");
-const browser = await chromium.launch({ channel: process.env.QA_CHROME_CHANNEL || "chrome" });
+const automation = await launchQaBrowser(chromium, { channel: process.env.QA_CHROME_CHANNEL || "chrome" });
+const { browser } = automation;
 const failures = [];
+const contexts = new Map();
+console.log(`ENV ${process.version} browser ${browser.version()} PID ${process.pid}`);
+
+async function newPage(options = {}) {
+  const { viewport, ...contextOptions } = options;
+  const key = JSON.stringify(contextOptions);
+  if (!contexts.has(key)) contexts.set(key, await browser.newContext(contextOptions));
+  const page = await contexts.get(key).newPage();
+  page.setDefaultNavigationTimeout(30_000);
+  if (viewport) await page.setViewportSize(viewport);
+  return page;
+}
+
+async function closePage(page) {
+  let timer;
+  try {
+    await Promise.race([page.close(), new Promise((_, reject) => { timer = setTimeout(() => reject(new Error("QA page teardown timed out")), 10_000); })]);
+  } finally { clearTimeout(timer); }
+}
 
 async function check(label, callback) {
   try {
@@ -20,10 +41,19 @@ async function check(label, callback) {
 }
 
 async function openHome(page) {
-  const response = await page.goto(origin, { waitUntil: "networkidle" });
+  const response = await page.goto(origin, { waitUntil: "domcontentloaded" });
+  await waitForPageReady(page);
   assert.equal(response.status(), 200);
-  await page.evaluate(() => document.fonts.ready);
   await page.getByRole("heading", { level: 1 }).waitFor();
+  // Observe the existing media-query effect before interacting with native controls.
+  // Loading the document alone does not finish the development client's async imports.
+  const reducedMotion = await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
+  if (reducedMotion) await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.getByRole("button", { name: "Pause slideshow" }).waitFor();
+  if (reducedMotion) {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.getByRole("button", { name: "Play slideshow" }).waitFor();
+  }
 }
 
 function observeErrors(page) {
@@ -80,7 +110,8 @@ try {
     { width: 390, height: 844 },
   ]) {
     const size = `${viewport.width}x${viewport.height}`;
-    const page = await browser.newPage({ viewport, reducedMotion: "reduce" });
+    const page = await newPage({ viewport, reducedMotion: "reduce" });
+    await page.route("https://www.openstreetmap.org/export/embed.html?*", route => route.fulfill({ contentType: "text/html", body: '<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }));
     page.setDefaultTimeout(8000);
     const errors = observeErrors(page);
 
@@ -127,7 +158,8 @@ try {
       await carousel(page).hero.getByRole("link", { name: /estimate/i }).click();
       assert.equal(new URL(page.url()).pathname, "/contact");
       await page.getByRole("heading", { name: "Request an estimate", level: 1 }).waitFor();
-      await page.waitForLoadState("networkidle");
+      await page.waitForLoadState("load");
+      await page.waitForFunction(() => document.querySelector(".estimate-form fieldset")?.disabled === false);
       assert.deepEqual(errors, []);
     });
 
@@ -169,15 +201,16 @@ try {
         await menu.getByRole("link", { name: /estimate/i }).click();
         assert.equal(new URL(page.url()).pathname, "/contact");
         await page.getByRole("heading", { name: "Request an estimate", level: 1 }).waitFor();
-        await page.waitForLoadState("networkidle");
+        await page.waitForLoadState("load");
+      await page.waitForFunction(() => document.querySelector(".estimate-form fieldset")?.disabled === false);
         assert.deepEqual(errors, []);
       });
     }
-    await page.close();
+    await closePage(page);
   }
 
   await check("three slides autoplay, wrap, pause by explicit control and restart", async () => {
-    const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "no-preference" });
+    const page = await newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "no-preference" });
     const errors = observeErrors(page);
     await page.clock.install();
     await openHome(page);
@@ -198,11 +231,11 @@ try {
     await page.clock.fastForward(6600);
     await assertSlide(controls, 2);
     assert.deepEqual(errors, []);
-    await page.close();
+    await closePage(page);
   });
 
   await check("keyboard controls change slides, wrap backwards and pause automatic rotation", async () => {
-    const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "no-preference" });
+    const page = await newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "no-preference" });
     await page.clock.install();
     await openHome(page);
     const controls = carousel(page);
@@ -218,11 +251,11 @@ try {
     await page.clock.fastForward(13200);
     await assertSlide(controls, 1);
     assert.equal(await controls.play.count(), 1);
-    await page.close();
+    await closePage(page);
   });
 
   await check("hover pauses automatic rotation and leaving the hero resumes it", async () => {
-    const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "no-preference" });
+    const page = await newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "no-preference" });
     await page.clock.install();
     await openHome(page);
     const controls = carousel(page);
@@ -233,11 +266,11 @@ try {
     await page.mouse.move(10, 850);
     await page.clock.fastForward(6600);
     await assertSlide(controls, 2);
-    await page.close();
+    await closePage(page);
   });
 
   await check("reduced motion starts paused and allows manual navigation", async () => {
-    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+    const page = await newPage({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
     await page.clock.install();
     await openHome(page);
     const controls = carousel(page);
@@ -246,10 +279,10 @@ try {
     assert.equal(await controls.play.count(), 1);
     await controls.next.click();
     await assertSlide(controls, 2);
-    await page.close();
+    await closePage(page);
   });
 } finally {
-  await browser.close();
+  await automation.close();
 }
 
 if (failures.length) process.exitCode = 1;

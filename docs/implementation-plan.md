@@ -1,6 +1,6 @@
 # Springwood Millwork implementation plan
 
-Status: Proposed. Implementation begins after owner approval.
+Status — Phase 3 local structure work authorized on December 1, 2026. Original milestone acceptance below remains the full release target. Current outcomes and remaining release gates are tracked in docs/phase3-completion.md.
 
 **Goal** Build an original, accessible site that shows Springwood’s capabilities and gives GTA prospects a straightforward way to request an estimate.
 

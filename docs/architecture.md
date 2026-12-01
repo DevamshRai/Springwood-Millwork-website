@@ -1,8 +1,8 @@
 # Project architecture
 
-Status: Proposed for owner approval.
+Status — Phase 3 local structure implementation authorized, December 1, 2026. Publishing and live inquiry delivery require separate approval.
 
-The owner authorized the homepage prototype on November 11, 2026. It implements the root route only. The remaining route inventory and estimate form below describe later phases.
+The site implements Home, Services, Projects, project detail template, About, Our Process, Contact and a branded not-found view. Approved project records remain empty. The estimate form remains a local checker.
 
 ## Local environment
 
@@ -26,9 +26,9 @@ Versions checked on November 11, 2026. Recheck the current compatible patch rele
 
 Use React and React Router with TypeScript, Vite, Tailwind’s Vite integration, and a static Netlify deploy. Pre-render the known routes at build time so each page has readable HTML, its own title and description, and crawlable links. Use React Router’s framework static pre-rendering with server rendering disabled at runtime. Keep business content in tracked modules so adding projects and updating approved copy requires no database or CMS.
 
-Framework Mode adds route registration and a build configuration, but handles static HTML generation and project URL expansion using the same router. A client-only Vite setup would need a second step to generate route HTML and metadata. The prototype keeps the approved Framework Mode and pre-renders one page. Publish only `build/client` when authorized. The build also generates a fallback file. No catch-all rewrite is configured.
+Framework Mode adds route registration and a build configuration, but handles static HTML generation and project URL expansion using the same router. A client-only Vite setup would need a second step to generate route HTML and metadata. Phase 3 keeps Framework Mode and pre-renders the six fixed public routes, the 404 template, and each approved project URL. Publish only `build/client` when authorized. The build also generates a fallback file. No catch-all rewrite is configured.
 
-| Route | Proposed route module |
+| Route | Implemented route module |
 | --- | --- |
 | `/` | `app/routes/home.tsx` |
 | `/services` | `app/routes/services.tsx` |
@@ -37,8 +37,9 @@ Framework Mode adds route registration and a build configuration, but handles st
 | `/about` | `app/routes/about.tsx` |
 | `/our-process` | `app/routes/our-process.tsx` |
 | `/contact` | `app/routes/contact.tsx` |
+| unmatched URL and `/404` | `app/routes/not-found.tsx` |
 
-- `app/root.tsx` owns the document shell, navigation, footer and route errors. `app/routes.ts` owns route registration. `app/styles.css` holds shared design tokens.
+- `app/root.tsx` owns the document shell and review noindex policy. Shared header/footer own route-aware navigation. `app/routes.ts` owns route registration. `app/brand.css` holds Concept B tokens and `app/styles.css` supplies base styles.
 - `app/components/` holds reusable UI. `app/content/` holds services, company information and approved project records. `app/features/inquiry/` owns inquiry fields, validation and submission states.
 - Each approved project needs a unique slug, public title, scope, summary, cover, and approved image records with alt text and dimensions. The published project collection drives cards, detail pre-rendering and the sitemap. Validate duplicate slugs and asset references at build time. Ship a branded static `404.html`. Verify that unknown direct requests return HTTP 404 without a blanket success-status rewrite.
 - Produce titles, descriptions and social metadata per route. Generate sitemap and canonicals from the approved domain and actual public routes. Use slashless paths except for the root, subject to confirming Netlify’s deployed redirects. Apply the verified policy to internal links and the sitemap. Add a staging noindex header and keep drafts out of public build output. Place the approved privacy notice inline on Contact unless the owner needs a standalone policy.
@@ -56,3 +57,11 @@ Test locally using synthetic data and intercepted responses. After account and s
 - [Netlify spam filters](https://docs.netlify.com/manage/forms/spam-filters/)
 - [Netlify notifications](https://docs.netlify.com/manage/forms/notifications/)
 - [React Router pre-rendering](https://reactrouter.com/how-to/pre-rendering)
+
+## Phase 3 static output and project contract
+
+app/content/projects.ts holds the owner-approved portfolio contract. Keep unpublished drafts outside application modules. The collection currently contains zero records. Approved records require valid unique slugs, copy and local images with dimensions and descriptive alternatives. scripts/finalize-static.mjs checks referenced public files before completing the build. Synthetic fixtures live only in tests.
+
+The build finalizer creates build/client/404.html from the prerendered /404 template and removes route-specific scripts. The error document uses native disclosure navigation and ordinary recovery links, so it can be served at any unknown URL without hydrating a mismatched route payload. The local Vite production preview serves this document with HTTP 404 for missing pages and unpublished slugs, and rewrites valid slashless requests to their static directories. Development routing can render the branded fallback with a different HTTP status; production-preview status checks are the local acceptance source. Actual hosting behavior still requires authorized deployment verification.
+
+Node 24.22.3 is pinned. Phase 3 verified the official Windows archive against its published SHA-256. Local invocation uses the downloaded temporary runtime without replacing system Node. ESLint and typescript-eslint were updated within their existing major versions, and cross-spawn was refreshed within its allowed semver range. See the Phase 3 completion record for exact versions and checks.

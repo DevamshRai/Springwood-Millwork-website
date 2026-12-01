@@ -1,15 +1,15 @@
-import type { PublishedProject } from "../components/project-gallery";
+import { approvedProjects } from "./projects";
 
 export const estimateHref = "/contact";
 
 export const siteNav = [
-  { href: "#projects", label: "Projects" },
-  { href: "#services", label: "Services" },
-  { href: "#about", label: "About" },
-  { href: "#process", label: "Our process" },
+  { href: "/projects", label: "Projects" },
+  { href: "/services", label: "Services" },
+  { href: "/about", label: "About" },
+  { href: "/our-process", label: "Our process" },
 ];
 
-export const publishedProjects: readonly PublishedProject[] = [];
+export const publishedProjects = approvedProjects;
 
 export const processSteps = [
   { title: "Tell us about the space", description: "Share the project type, location and what you need." },

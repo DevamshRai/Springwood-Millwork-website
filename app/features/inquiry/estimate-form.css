@@ -71,7 +71,7 @@
   background: var(--home-cream);
 }
 
-@media (min-width: 560px) {
+@media (min-width: 801px) {
   .estimate-form fieldset {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;

@@ -1,0 +1,203 @@
+ENV {"origin":"http://127.0.0.1:4198/","engine":"chromium","version":"158.0.4370.45","node":"v24.22.3","pid":38972}
+PASS / static HTTP, metadata and readable no-JavaScript content
+PASS /services static HTTP, metadata and readable no-JavaScript content
+PASS /projects static HTTP, metadata and readable no-JavaScript content
+PASS /about static HTTP, metadata and readable no-JavaScript content
+PASS /our-process static HTTP, metadata and readable no-JavaScript content
+PASS /contact static HTTP, metadata and readable no-JavaScript content
+PASS /404 static HTTP, metadata and readable no-JavaScript content
+PASS /projects/unapproved static HTTP, metadata and readable no-JavaScript content
+PASS /not-a-page static HTTP, metadata and readable no-JavaScript content
+PASS / 320x844 shell, reflow, assets and browser errors
+PASS /services 320x844 shell, reflow, assets and browser errors
+PASS /projects 320x844 shell, reflow, assets and browser errors
+PASS /about 320x844 shell, reflow, assets and browser errors
+PASS /our-process 320x844 shell, reflow, assets and browser errors
+PASS /contact 320x844 shell, reflow, assets and browser errors
+PASS /404 320x844 shell, reflow, assets and browser errors
+PASS /projects/unapproved 320x844 shell, reflow, assets and browser errors
+PASS /not-a-page 320x844 shell, reflow, assets and browser errors
+PASS / 390x844 shell, reflow, assets and browser errors
+PASS /services 390x844 shell, reflow, assets and browser errors
+PASS /projects 390x844 shell, reflow, assets and browser errors
+PASS /about 390x844 shell, reflow, assets and browser errors
+PASS /our-process 390x844 shell, reflow, assets and browser errors
+PASS /contact 390x844 shell, reflow, assets and browser errors
+PASS /404 390x844 shell, reflow, assets and browser errors
+PASS /projects/unapproved 390x844 shell, reflow, assets and browser errors
+PASS /not-a-page 390x844 shell, reflow, assets and browser errors
+PASS / 700x390 shell, reflow, assets and browser errors
+PASS /services 700x390 shell, reflow, assets and browser errors
+PASS /projects 700x390 shell, reflow, assets and browser errors
+PASS /about 700x390 shell, reflow, assets and browser errors
+PASS /our-process 700x390 shell, reflow, assets and browser errors
+PASS /contact 700x390 shell, reflow, assets and browser errors
+PASS /404 700x390 shell, reflow, assets and browser errors
+PASS /projects/unapproved 700x390 shell, reflow, assets and browser errors
+PASS /not-a-page 700x390 shell, reflow, assets and browser errors
+PASS / 768x1024 shell, reflow, assets and browser errors
+PASS /services 768x1024 shell, reflow, assets and browser errors
+PASS /projects 768x1024 shell, reflow, assets and browser errors
+PASS /about 768x1024 shell, reflow, assets and browser errors
+PASS /our-process 768x1024 shell, reflow, assets and browser errors
+PASS /contact 768x1024 shell, reflow, assets and browser errors
+PASS /404 768x1024 shell, reflow, assets and browser errors
+PASS /projects/unapproved 768x1024 shell, reflow, assets and browser errors
+PASS /not-a-page 768x1024 shell, reflow, assets and browser errors
+PASS / 800x844 shell, reflow, assets and browser errors
+PASS /services 800x844 shell, reflow, assets and browser errors
+PASS /projects 800x844 shell, reflow, assets and browser errors
+PASS /about 800x844 shell, reflow, assets and browser errors
+PASS /our-process 800x844 shell, reflow, assets and browser errors
+PASS /contact 800x844 shell, reflow, assets and browser errors
+PASS /404 800x844 shell, reflow, assets and browser errors
+PASS /projects/unapproved 800x844 shell, reflow, assets and browser errors
+PASS /not-a-page 800x844 shell, reflow, assets and browser errors
+PASS / 801x844 shell, reflow, assets and browser errors
+PASS /services 801x844 shell, reflow, assets and browser errors
+PASS /projects 801x844 shell, reflow, assets and browser errors
+PASS /about 801x844 shell, reflow, assets and browser errors
+PASS /our-process 801x844 shell, reflow, assets and browser errors
+PASS /contact 801x844 shell, reflow, assets and browser errors
+PASS /404 801x844 shell, reflow, assets and browser errors
+PASS /projects/unapproved 801x844 shell, reflow, assets and browser errors
+PASS /not-a-page 801x844 shell, reflow, assets and browser errors
+PASS / 1440x900 shell, reflow, assets and browser errors
+PASS /services 1440x900 shell, reflow, assets and browser errors
+PASS /projects 1440x900 shell, reflow, assets and browser errors
+PASS /about 1440x900 shell, reflow, assets and browser errors
+PASS /our-process 1440x900 shell, reflow, assets and browser errors
+PASS /contact 1440x900 shell, reflow, assets and browser errors
+PASS /404 1440x900 shell, reflow, assets and browser errors
+PASS /projects/unapproved 1440x900 shell, reflow, assets and browser errors
+PASS /not-a-page 1440x900 shell, reflow, assets and browser errors
+PASS 1440 header/footer standalone navigation, current page, refresh and back/forward
+PASS / 700x390 keyboard skip/menu focus exit, reverse and Escape
+PASS /services 700x390 keyboard skip/menu focus exit, reverse and Escape
+PASS /projects 700x390 keyboard skip/menu focus exit, reverse and Escape
+PASS /about 700x390 keyboard skip/menu focus exit, reverse and Escape
+PASS /our-process 700x390 keyboard skip/menu focus exit, reverse and Escape
+PASS /contact 700x390 keyboard skip/menu focus exit, reverse and Escape
+PASS 200% text enlargement at 320px retains readable route content and controls
+PASS scriptless404 native disclosure, keyboard focus and recovery work at700x390
+PASS interior text and action contrast meet sampled WCAG AA thresholds
+PASS isolated synthetic project fixture renders the positive detail template
+TOTAL 83 passed / 0 failed
+PASS owned browser process cleanup
+ENV v24.22.3 browser 158.0.4370.45 PID 18848
+PASS 320px renders without overflow or broken assets
+PASS 375px renders without overflow or broken assets
+PASS 376px renders without overflow or broken assets
+PASS 390px renders without overflow or broken assets
+PASS 390px semantic shell and links
+PASS 390px keyboard skip link moves focus to main
+PASS 390px hero estimate link opens the contact route
+PASS 390px mobile menu opens by keyboard and Escape restores focus
+PASS 390px mobile menu estimate link opens the contact route
+PASS 390px keyboard menu selection closes the menu and opens Projects
+PASS 640px renders without overflow or broken assets
+PASS 641px renders without overflow or broken assets
+PASS 768px renders without overflow or broken assets
+PASS 800px renders without overflow or broken assets
+PASS 801px renders without overflow or broken assets
+PASS 1024px renders without overflow or broken assets
+PASS 1440px renders without overflow or broken assets
+PASS 1440px semantic shell and links
+PASS 1440px keyboard skip link moves focus to main
+PASS 1440px hero estimate link opens the contact route
+PASS desktop navigation and footer links reach standalone routes
+PASS DM Sans is loaded
+PASS homepage text contrast meets sampled WCAG thresholds
+PASS pre-rendered heading, anchor and preview noindex are present with JavaScript disabled
+PASS owned browser process cleanup
+ENV v24.22.3 browser 158.0.4370.45 PID 28932
+PASS 320px direct contact load, semantics, labels and reflow
+PASS 390px direct contact load, semantics, labels and reflow
+PASS 390px rejects blank, whitespace-only and malformed input, then accepts corrected sample
+PASS 390px reload resets local preview and home link works
+PASS 1440px direct contact load, semantics, labels and reflow
+PASS 1440px rejects blank, whitespace-only and malformed input, then accepts corrected sample
+PASS 1440px reload resets local preview and home link works
+PASS contact remains readable with JavaScript disabled and cannot submit
+PASS owned browser process cleanup
+ENV v24.22.3 browser 158.0.4370.45 PID 50436
+PASS 320px Home layout, shared landmarks and assets
+PASS 320px Contact layout, shared landmarks and links
+PASS 390px Home layout, shared landmarks and assets
+PASS 390px Contact layout, shared landmarks and links
+PASS 390px shared header and footer reach standalone routes and estimate
+PASS 640px Home layout, shared landmarks and assets
+PASS 640px Contact layout, shared landmarks and links
+PASS 768px Home layout, shared landmarks and assets
+PASS 768px Contact layout, shared landmarks and links
+PASS 800px Home layout, shared landmarks and assets
+PASS 800px Contact layout, shared landmarks and links
+PASS 801px Home layout, shared landmarks and assets
+PASS 801px Contact layout, shared landmarks and links
+PASS 1024px Home layout, shared landmarks and assets
+PASS 1024px Contact layout, shared landmarks and links
+PASS 1440px Home layout, shared landmarks and assets
+PASS 1440px Contact layout, shared landmarks and links
+PASS 1440px shared header and footer reach standalone routes and estimate
+PASS owned browser process cleanup
+ENV v24.22.3 browser 158.0.4370.45 PID 11348
+MEASURE 1440x900 {"documentWidth":1440,"hero":{"width":1440,"height":900,"top":0},"header":{"height":84,"top":0},"heading":{"x":67.6875,"y":390.796875,"right":1078.78125,"bottom":606.203125},"sections":["home-hero home-hero--demo","about","services","projects","process","estimate"],"brokenImages":[]}
+PASS 1440x900 captures first hero slide and page without overflow or asset errors
+PASS 1440x900 heading hierarchy, landmarks, keyboard skip and estimate navigation
+PASS desktop header hides on downward scroll and reappears on a cream surface
+MEASURE 768x1024 {"documentWidth":768,"hero":{"width":768,"height":942,"top":0},"header":{"height":68,"top":0},"heading":{"x":18,"y":580.40625,"right":569.5,"bottom":703.4375},"sections":["home-hero home-hero--demo","about","services","projects","process","estimate"],"brokenImages":[]}
+PASS 768x1024 captures first hero slide and page without overflow or asset errors
+PASS 768x1024 heading hierarchy, landmarks, keyboard skip and estimate navigation
+MEASURE 390x844 {"documentWidth":390,"hero":{"width":390,"height":776,"top":0},"header":{"height":68,"top":0},"heading":{"x":18,"y":457.609375,"right":372,"bottom":547.859375},"sections":["home-hero home-hero--demo","about","services","projects","process","estimate"],"brokenImages":[]}
+PASS 390x844 captures first hero slide and page without overflow or asset errors
+PASS 390x844 heading hierarchy, landmarks, keyboard skip and estimate navigation
+FAIL mobile menu is accessible by keyboard and estimate link works by pointer: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'net::ERR_ABORTED http://127.0.0.1:5198/node_modules/.vite/deps/react-dom_client.js?v=672f2524',
++   'net::ERR_ABORTED http://127.0.0.1:5198/node_modules/.vite/deps/react-dom-ZMGL_rwe.js?v=37841d27',
++   "A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:\n" +
++     '\n' +
++     "- A server/client branch `if (typeof window !== 'undefined')`.\n" +
++     "- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.\n" +
++     "- Date formatting in a user's locale which doesn't match the server.\n" +
++     '- External changing data without sending a snapshot of it along with the HTML.\n' +
++     '- Invalid HTML tag nesting.\n' +
++     '\n' +
++     'It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.\n' +
++     '\n' +
++     '%s%s https://react.dev/link/hydration-mismatch \n' +
++     '\n' +
++     '  ...\n' +
++     '    <body>\n' +
++     '      <WithComponentProps>\n' +
++     '        <App params={{}} loaderData={null} actionData={undefined} matches={[...]}>\n' +
++     '          <Outlet>\n' +
++     '            <RenderedRoute match={{params:{}, ...}} routeContext={{outlet:null, ...}}>\n' +
++     '              <WithComponentProps>\n' +
++     '                <Home params={{}} loaderData={null} actionData={undefined} matches={[...]}>\n' +
++     '                  <div id="top" className="springwood...">\n' +
++     '                    <HomeHeader>\n' +
++     '                      <header className="site-heade..." data-variant="overlay" data-scroll-state="top">\n' +
++     '                        <a>\n' +
++     '                        <div className="container ...">\n' +
++     '                          <Wordmark>\n' +
++     '                          <nav>\n' +
++     '                          <a>\n' +
++     '                          <details\n' +
++     '                            className="mobile-menu"\n' +
++     '                            onKeyDown={function dismissMenu}\n' +
++     '                            onBlur={function closeOnBlur}\n' +
++     '-                           open=""\n' +
++     '                          >\n' +
++     '                    ...\n' +
++     '      ...\n'
++ ]
+- []
+
+PASS three slides autoplay, wrap, pause by explicit control and restart
+PASS keyboard controls change slides, wrap backwards and pause automatic rotation
+PASS hover pauses automatic rotation and leaving the hero resumes it
+PASS reduced motion starts paused and allows manual navigation
+PASS owned browser process cleanup

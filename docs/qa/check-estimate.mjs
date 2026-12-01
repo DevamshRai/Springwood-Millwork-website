@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
+import { launchQaBrowser, waitForPageReady } from "./browser.mjs";
 
 const origin = process.argv[2] ?? "http://127.0.0.1:4173/";
 const contact = new URL("/contact", origin).href;
@@ -8,8 +9,28 @@ const directory = fileURLToPath(new URL("./", import.meta.url));
 const screenshotPrefix = process.env.QA_SCREENSHOT_PREFIX ?? "phase-2-contact-";
 const captureScreenshots = !process.argv.includes("--no-screenshots");
 const useLiveMap = process.argv.includes("--live-map");
-const browser = await chromium.launch({ channel: process.env.QA_CHROME_CHANNEL || "chrome" });
+const automation = await launchQaBrowser(chromium, { channel: process.env.QA_CHROME_CHANNEL || "chrome" });
+const { browser } = automation;
 const failures = [];
+const contexts = new Map();
+console.log(`ENV ${process.version} browser ${browser.version()} PID ${process.pid}`);
+
+async function newPage(options = {}) {
+  const { viewport, ...contextOptions } = options;
+  const key = JSON.stringify(contextOptions);
+  if (!contexts.has(key)) contexts.set(key, await browser.newContext(contextOptions));
+  const page = await contexts.get(key).newPage();
+  page.setDefaultNavigationTimeout(30_000);
+  if (viewport) await page.setViewportSize(viewport);
+  return page;
+}
+
+async function closePage(page) {
+  let timer;
+  try {
+    await Promise.race([page.close(), new Promise((_, reject) => { timer = setTimeout(() => reject(new Error("QA page teardown timed out")), 10_000); })]);
+  } finally { clearTimeout(timer); }
+}
 
 async function check(label, callback) {
   try {
@@ -68,7 +89,7 @@ async function stubMap(page) {
 
 try {
   for (const width of [320, 390, 1440]) {
-    const page = await browser.newPage({ viewport: { width, height: width === 1440 ? 1000 : 844 } });
+    const page = await newPage({ viewport: { width, height: width === 1440 ? 1000 : 844 } });
     if (!useLiveMap) await stubMap(page);
     const issues = [];
     page.on("pageerror", (error) => issues.push(error.message));
@@ -80,7 +101,8 @@ try {
     });
 
     await check(`${width}px direct contact load, semantics, labels and reflow`, async () => {
-      const response = await page.goto(contact, { waitUntil: "networkidle" });
+      const response = await page.goto(contact, { waitUntil: "domcontentloaded" });
+      await waitForPageReady(page);
       assert.equal(response.status(), 200);
       await page.getByRole("heading", { level: 1, name: "Request an estimate" }).waitFor();
       assert.equal(await page.getByRole("main").count(), 1);
@@ -144,7 +166,8 @@ try {
 
       await check(`${width}px reload resets local preview and home link works`, async () => {
         await page.unroute("**/*");
-        await page.reload({ waitUntil: "networkidle" });
+        await page.reload({ waitUntil: "domcontentloaded" });
+        await waitForPageReady(page);
         assert.equal(await field(page, "name").inputValue(), "");
         assert.equal(await field(page, "details").inputValue(), "");
         assert.equal(await page.getByRole("status").filter({ hasText: /preview|sample|success|saved|sent/i }).count(), 0);
@@ -153,12 +176,14 @@ try {
         assert.deepEqual(issues, []);
       });
     }
-    await page.close();
+    await closePage(page);
   }
 
   await check("contact remains readable with JavaScript disabled and cannot submit", async () => {
-    const page = await browser.newPage({ javaScriptEnabled: false });
-    await page.goto(contact, { waitUntil: "networkidle" });
+    const page = await newPage({ javaScriptEnabled: false });
+    if (!useLiveMap) await stubMap(page);
+    await page.goto(contact, { waitUntil: "domcontentloaded" });
+    await waitForPageReady(page);
     await page.getByRole("heading", { level: 1, name: "Request an estimate" }).waitFor();
     assert.equal(await page.locator('meta[name="robots"]').getAttribute("content"), "noindex");
     const submit = page.getByRole("button", { name: /estimate|submit|preview/i });
@@ -168,10 +193,10 @@ try {
     await page.getByText("Enable JavaScript to try the local estimate form.").waitFor();
     assert.equal(page.url(), contact);
     assert.deepEqual(requests, []);
-    await page.close();
+    await closePage(page);
   });
 } finally {
-  await browser.close();
+  await automation.close();
 }
 
 if (failures.length) process.exitCode = 1;

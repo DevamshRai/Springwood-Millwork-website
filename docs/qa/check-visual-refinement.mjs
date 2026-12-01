@@ -1,11 +1,33 @@
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
+import { launchQaBrowser, waitForPageReady } from "./browser.mjs";
 
 const base = process.argv[2] ?? "http://127.0.0.1:5174/";
 const output = fileURLToPath(new URL("./", import.meta.url));
-const browser = await chromium.launch({ channel: process.env.QA_CHROME_CHANNEL || "chrome" });
+const automation = await launchQaBrowser(chromium, { channel: process.env.QA_CHROME_CHANNEL || "chrome" });
+const { browser } = automation;
 const failures = [];
+const contexts = new Map();
+console.log(`ENV ${process.version} browser ${browser.version()} PID ${process.pid}`);
+
+async function newPage(options = {}) {
+  const { viewport, ...contextOptions } = options;
+  const key = JSON.stringify(contextOptions);
+  if (!contexts.has(key)) contexts.set(key, await browser.newContext(contextOptions));
+  const page = await contexts.get(key).newPage();
+  page.setDefaultNavigationTimeout(30_000);
+  if (viewport) await page.setViewportSize(viewport);
+  return page;
+}
+
+async function closePage(page) {
+  let timer;
+  try {
+    await Promise.race([page.close(), new Promise((_, reject) => { timer = setTimeout(() => reject(new Error("QA page teardown timed out")), 10_000); })]);
+  } finally { clearTimeout(timer); }
+}
+const captureScreenshots = !process.argv.includes("--no-screenshots");
 
 async function check(label, callback) {
   try {
@@ -18,9 +40,9 @@ async function check(label, callback) {
 }
 
 async function open(page, path) {
-  const response = await page.goto(new URL(path, base).href, { waitUntil: "networkidle" });
+  const response = await page.goto(new URL(path, base).href, { waitUntil: "domcontentloaded" });
+  await waitForPageReady(page);
   assert.equal(response.status(), 200);
-  await page.evaluate(() => document.fonts.ready);
 }
 
 function observeErrors(page) {
@@ -78,7 +100,7 @@ async function checkLinks(page, homeTargets) {
       continue;
     }
     assert.equal(link.origin, new URL(base).origin);
-    assert.ok(["/", "/contact"].includes(link.pathname), `unexpected local link to ${link.pathname}`);
+    assert.ok(["/", "/contact", "/projects", "/services", "/about", "/our-process"].includes(link.pathname), `unexpected local link to ${link.pathname}`);
     if (!link.hash) continue;
     const id = decodeURIComponent(link.hash.slice(1));
     const exists = link.pathname === "/" ? homeTargets.includes(id) : id === "main";
@@ -103,6 +125,7 @@ async function decodeImages(page) {
 }
 
 async function capture(page, route, width, height) {
+  if (!captureScreenshots) return;
   await page.evaluate(() => {
     document.activeElement?.blur();
     window.scrollTo(0, 0);
@@ -135,7 +158,8 @@ try {
   for (const width of [320, 390, 640, 768, 800, 801, 1024, 1440]) {
     const height = width === 1440 ? 900 : 844;
     const captureWidth = width === 390 || width === 1440;
-    const page = await browser.newPage({ viewport: { width, height }, reducedMotion: "reduce" });
+    const page = await newPage({ viewport: { width, height }, reducedMotion: "reduce" });
+    await page.route("https://www.openstreetmap.org/export/embed.html?*", route => route.fulfill({ contentType: "text/html", body: '<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }));
     page.setDefaultTimeout(8000);
     const errors = observeErrors(page);
     let homeTargets = [];
@@ -176,7 +200,7 @@ try {
     });
 
     if (captureWidth) {
-      await check(`${width}px shared header and footer reach homepage anchors and estimate route`, async () => {
+      await check(`${width}px shared header and footer reach standalone routes and estimate`, async () => {
         await open(page, "/contact");
         const header = page.getByRole("banner");
         if (width <= 800) {
@@ -190,25 +214,24 @@ try {
           await summary.press("Enter");
         }
         await header.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Projects" }).click();
-        await page.waitForLoadState("networkidle");
-        assert.equal(new URL(page.url()).pathname, "/");
-        assert.equal(new URL(page.url()).hash, "#projects");
-        assert.equal(await page.evaluate(() => document.activeElement.id), "projects");
+        await page.waitForLoadState("load");
+        assert.equal(new URL(page.url()).pathname, "/projects");
+        assert.ok(await page.getByRole("heading", { level: 1 }).isVisible());
         await page.getByRole("contentinfo").getByRole("link", { name: "Contact" }).click();
-        await page.waitForLoadState("networkidle");
+        await page.waitForLoadState("load");
         assert.equal(new URL(page.url()).pathname, "/contact");
         await page.getByRole("contentinfo").getByRole("link", { name: "Our process" }).click();
-        await page.waitForLoadState("networkidle");
-        assert.equal(new URL(page.url()).hash, "#process");
-        assert.equal(await page.evaluate(() => document.activeElement.id), "process");
+        await page.waitForLoadState("load");
+        assert.equal(new URL(page.url()).pathname, "/our-process");
+        assert.ok(await page.getByRole("heading", { level: 1 }).isVisible());
         assert.deepEqual(errors, []);
       });
     }
 
-    await page.close();
+    await closePage(page);
   }
 } finally {
-  await browser.close();
+  await automation.close();
 }
 
 if (failures.length) process.exitCode = 1;

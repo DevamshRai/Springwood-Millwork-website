@@ -10,6 +10,7 @@
     "rootDirs": [".", "./.react-router/types"],
     "strict": true,
     "skipLibCheck": true,
-    "noEmit": true
+    "noEmit": true,
+    "allowImportingTsExtensions": true
   }
 }
