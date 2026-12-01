@@ -1,0 +1,204 @@
+
+> build
+> react-router build && node scripts/finalize-static.mjs
+
+Using Vite Environment API
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 133 modules transformed.
+rendering chunks...
+computing gzip size...
+build/client/.vite/manifest.json                                    5.62 kB │ gzip:  0.88 kB
+build/client/assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2   18.22 kB
+build/client/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2       36.93 kB
+build/client/assets/project-gallery-DTa6JpGQ.css                    0.80 kB │ gzip:  0.38 kB
+build/client/assets/interior-page-D-kLnAKL.css                      2.64 kB │ gzip:  0.85 kB
+build/client/assets/contact-kPwnY3H8.css                            3.30 kB │ gzip:  1.12 kB
+build/client/assets/home-BAGOKPex.css                               6.62 kB │ gzip:  1.87 kB
+build/client/assets/root-CKGScQ9I.css                              36.05 kB │ gzip:  7.78 kB
+build/client/assets/not-found-BaM1WVtW.js                           0.06 kB │ gzip:  0.07 kB
+build/client/assets/project-gallery-C3bQDXDI.js                     0.70 kB │ gzip:  0.43 kB
+build/client/assets/not-found-VuH5K2dt.js                           1.26 kB │ gzip:  0.66 kB
+build/client/assets/about-Q96Ot4ZE.js                               1.30 kB │ gzip:  0.61 kB
+build/client/assets/interior-page-Dy4R4r1d.js                       1.35 kB │ gzip:  0.49 kB
+build/client/assets/projects-BvqIjXAH.js                            1.71 kB │ gzip:  0.74 kB
+build/client/assets/services-x1LACgSg.js                            1.85 kB │ gzip:  0.71 kB
+build/client/assets/our-process-B8JHKUcX.js                         1.98 kB │ gzip:  0.86 kB
+build/client/assets/project-detail-BXUsSDnM.js                      2.30 kB │ gzip:  0.95 kB
+build/client/assets/home-C3c44ibV.js                                3.37 kB │ gzip:  1.03 kB
+build/client/assets/seo-BS2oocBl.js                                 3.71 kB │ gzip:  1.68 kB
+build/client/assets/site-footer-CdPwdCoL.js                         4.27 kB │ gzip:  1.59 kB
+build/client/assets/contact-CJYRZF_L.js                            10.00 kB │ gzip:  3.73 kB
+build/client/assets/root-Ctuhip8s.js                               10.74 kB │ gzip:  4.30 kB
+build/client/assets/jsx-runtime-CJV-syaO.js                       123.38 kB │ gzip: 40.40 kB
+build/client/assets/entry.client-9nl---km.js                      223.05 kB │ gzip: 69.76 kB
+
+✓ built in 510ms
+vite v8.3.8 building ssr environment for production...
+transforming...
+✓ 34 modules transformed.
+rendering chunks...
+
+✓ 3 assets cleaned from React Router server build.
+build\client\assets\dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2
+build\client\assets\dm-sans-latin-wght-normal-Xz1IZZA0.woff2
+build\server\assets\server-build-BQTYES5S.css
+
+computing gzip size...
+build/server/.vite/manifest.json                                   0.87 kB │ gzip:  0.27 kB
+build/server/assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2  18.22 kB
+build/server/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2      36.93 kB
+build/server/assets/server-build-BQTYES5S.css                     49.42 kB │ gzip: 10.43 kB
+build/server/index.js                                             61.92 kB │ gzip: 13.58 kB
+
+✓ built in 239ms
+Prerender (html): / -> build\client\index.html
+Prerender (html): /contact -> build\client\contact\index.html
+Prerender (html): /services -> build\client\services\index.html
+Prerender (html): /projects -> build\client\projects\index.html
+Prerender (html): /about -> build\client\about\index.html
+Prerender (html): /our-process -> build\client\our-process\index.html
+Prerender (html): /404 -> build\client\404\index.html
+Prerender (html): SPA Fallback -> build\client\__spa-fallback.html
+Static 404 document generated with native navigation and no route-specific script payload.
+Release output prepared: staging, indexing disabled, inquiries staging.
+
+> build
+> react-router build && node scripts/finalize-static.mjs
+
+Using Vite Environment API
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 133 modules transformed.
+rendering chunks...
+computing gzip size...
+build/client/.vite/manifest.json                                    5.62 kB │ gzip:  0.89 kB
+build/client/assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2   18.22 kB
+build/client/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2       36.93 kB
+build/client/assets/project-gallery-DTa6JpGQ.css                    0.80 kB │ gzip:  0.38 kB
+build/client/assets/interior-page-D-kLnAKL.css                      2.64 kB │ gzip:  0.85 kB
+build/client/assets/contact-kPwnY3H8.css                            3.30 kB │ gzip:  1.12 kB
+build/client/assets/home-BAGOKPex.css                               6.62 kB │ gzip:  1.87 kB
+build/client/assets/root-CKGScQ9I.css                              36.05 kB │ gzip:  7.78 kB
+build/client/assets/not-found-B2fWwWEW.js                           0.06 kB │ gzip:  0.07 kB
+build/client/assets/project-gallery-C3bQDXDI.js                     0.70 kB │ gzip:  0.43 kB
+build/client/assets/not-found-kdjGYdDm.js                           1.26 kB │ gzip:  0.66 kB
+build/client/assets/about-DP05mYlC.js                               1.30 kB │ gzip:  0.61 kB
+build/client/assets/interior-page-CSQyK6Rf.js                       1.35 kB │ gzip:  0.49 kB
+build/client/assets/projects-C_7cMZ_E.js                            1.71 kB │ gzip:  0.74 kB
+build/client/assets/services-DSFxm7w6.js                            1.85 kB │ gzip:  0.71 kB
+build/client/assets/our-process-BnyXtG6s.js                         1.98 kB │ gzip:  0.86 kB
+build/client/assets/project-detail-Bx76VLwH.js                      2.30 kB │ gzip:  0.95 kB
+build/client/assets/home-DVwUAJTo.js                                3.37 kB │ gzip:  1.03 kB
+build/client/assets/seo-z5haj7gu.js                                 3.71 kB │ gzip:  1.68 kB
+build/client/assets/site-footer-CrrmjRqL.js                         4.27 kB │ gzip:  1.59 kB
+build/client/assets/contact-B3XKLgMx.js                            10.00 kB │ gzip:  3.73 kB
+build/client/assets/root-DCVmM7eQ.js                               10.74 kB │ gzip:  4.30 kB
+build/client/assets/jsx-runtime-CJV-syaO.js                       123.38 kB │ gzip: 40.40 kB
+build/client/assets/entry.client-9nl---km.js                      223.05 kB │ gzip: 69.76 kB
+
+✓ built in 474ms
+vite v8.3.8 building ssr environment for production...
+transforming...
+✓ 34 modules transformed.
+rendering chunks...
+
+✓ 3 assets cleaned from React Router server build.
+build\client\assets\dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2
+build\client\assets\dm-sans-latin-wght-normal-Xz1IZZA0.woff2
+build\server\assets\server-build-BQTYES5S.css
+
+computing gzip size...
+build/server/.vite/manifest.json                                   0.87 kB │ gzip:  0.27 kB
+build/server/assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2  18.22 kB
+build/server/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2      36.93 kB
+build/server/assets/server-build-BQTYES5S.css                     49.42 kB │ gzip: 10.43 kB
+build/server/index.js                                             61.92 kB │ gzip: 13.58 kB
+
+✓ built in 263ms
+Prerender (html): / -> build\client\index.html
+Prerender (html): /contact -> build\client\contact\index.html
+Prerender (html): /services -> build\client\services\index.html
+Prerender (html): /projects -> build\client\projects\index.html
+Prerender (html): /about -> build\client\about\index.html
+Prerender (html): /our-process -> build\client\our-process\index.html
+Prerender (html): /404 -> build\client\404\index.html
+Prerender (html): SPA Fallback -> build\client\__spa-fallback.html
+Static 404 document generated with native navigation and no route-specific script payload.
+Release output prepared: production, indexing approved, inquiries production.
+
+> build
+> react-router build && node scripts/finalize-static.mjs
+
+Using Vite Environment API
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 133 modules transformed.
+rendering chunks...
+computing gzip size...
+build/client/.vite/manifest.json                                    5.62 kB │ gzip:  0.88 kB
+build/client/assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2   18.22 kB
+build/client/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2       36.93 kB
+build/client/assets/project-gallery-DTa6JpGQ.css                    0.80 kB │ gzip:  0.38 kB
+build/client/assets/interior-page-D-kLnAKL.css                      2.64 kB │ gzip:  0.85 kB
+build/client/assets/contact-kPwnY3H8.css                            3.30 kB │ gzip:  1.12 kB
+build/client/assets/home-BAGOKPex.css                               6.62 kB │ gzip:  1.87 kB
+build/client/assets/root-CKGScQ9I.css                              36.05 kB │ gzip:  7.78 kB
+build/client/assets/not-found-Cel8WTae.js                           0.06 kB │ gzip:  0.07 kB
+build/client/assets/project-gallery-C3bQDXDI.js                     0.70 kB │ gzip:  0.43 kB
+build/client/assets/not-found-C_s6NkRk.js                           1.26 kB │ gzip:  0.66 kB
+build/client/assets/about-2oVqBn5W.js                               1.30 kB │ gzip:  0.60 kB
+build/client/assets/interior-page-CGO7O1s6.js                       1.35 kB │ gzip:  0.50 kB
+build/client/assets/projects-B0LB1-ng.js                            1.71 kB │ gzip:  0.74 kB
+build/client/assets/services-PHz8Z1AP.js                            1.85 kB │ gzip:  0.72 kB
+build/client/assets/our-process-CddLSreC.js                         1.98 kB │ gzip:  0.86 kB
+build/client/assets/project-detail-Cg9SSKCO.js                      2.30 kB │ gzip:  0.95 kB
+build/client/assets/home-InUzHfqm.js                                3.37 kB │ gzip:  1.03 kB
+build/client/assets/seo-BBtobAfo.js                                 3.66 kB │ gzip:  1.67 kB
+build/client/assets/site-footer-Bw9DJ_PD.js                         4.27 kB │ gzip:  1.59 kB
+build/client/assets/contact-G0spA1Ch.js                            10.00 kB │ gzip:  3.73 kB
+build/client/assets/root-DsL3Kxe4.js                               10.74 kB │ gzip:  4.30 kB
+build/client/assets/jsx-runtime-CJV-syaO.js                       123.38 kB │ gzip: 40.40 kB
+build/client/assets/entry.client-9nl---km.js                      223.05 kB │ gzip: 69.76 kB
+
+✓ built in 499ms
+vite v8.3.8 building ssr environment for production...
+transforming...
+✓ 34 modules transformed.
+rendering chunks...
+
+✓ 3 assets cleaned from React Router server build.
+build\client\assets\dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2
+build\client\assets\dm-sans-latin-wght-normal-Xz1IZZA0.woff2
+build\server\assets\server-build-BQTYES5S.css
+
+computing gzip size...
+build/server/.vite/manifest.json                                   0.87 kB │ gzip:  0.27 kB
+build/server/assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2  18.22 kB
+build/server/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2      36.93 kB
+build/server/assets/server-build-BQTYES5S.css                     49.42 kB │ gzip: 10.43 kB
+build/server/index.js                                             61.87 kB │ gzip: 13.56 kB
+
+✓ built in 289ms
+Error: Prerender: Request failed for /: Prerender (html): Received a 500 status code from `entry.server.tsx` while prerendering the `/` path.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>Internal Server Error</pre>
+</body>
+</html>
+
+    at defaultHandleError (file:///C:/Users/Devamsh/Desktop/Coding/Website/node_modules/@react-router/dev/dist/vite.js:895:8)
+    at attempt (file:///C:/Users/Devamsh/Desktop/Coding/Website/node_modules/@react-router/dev/dist/vite.js:841:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async prerender (file:///C:/Users/Devamsh/Desktop/Coding/Website/node_modules/@react-router/dev/dist/vite.js:848:63)
+    at async default.concurrency.concurrency (file:///C:/Users/Devamsh/Desktop/Coding/Website/node_modules/@react-router/dev/dist/vite.js:865:8)
+    at async file:///C:/Users/Devamsh/Desktop/Coding/Website/node_modules/p-map/index.js:209:20
+    at async BasicMinimalPluginContext.handler (file:///C:/Users/Devamsh/Desktop/Coding/Website/node_modules/@react-router/dev/dist/vite.js:864:7)
+    at async Object.buildApp (file:///C:/Users/Devamsh/Desktop/Coding/Website/node_modules/vite/dist/node/chunks/node.js:35202:5)
+    at async build (file:///C:/Users/Devamsh/Desktop/Coding/Website/node_modules/@react-router/dev/dist/build-DjEus3HZ.js:40:3)
+    at async build (file:///C:/Users/Devamsh/Desktop/Coding/Website/node_modules/@react-router/dev/dist/cli/index.js:178:3)

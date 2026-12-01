@@ -3,6 +3,14 @@
   gap: 1.25rem;
 }
 
+.estimate-form__notice {
+  padding: 0.75rem 1rem;
+  border-inline-start: 2px solid var(--brand-accent);
+  background: var(--home-white);
+  color: var(--home-muted);
+}
+
+
 .estimate-form fieldset {
   display: grid;
   gap: 1.25rem;
@@ -81,3 +89,21 @@
 .estimate-form__field--wide { grid-column: 1 / -1; }
 
 .estimate-form__status:empty { margin-block-start: -1.25rem; }
+
+.estimate-form__honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.estimate-form .estimate-form__submit:disabled {
+  background: var(--home-white);
+  color: var(--home-muted);
+  border-color: var(--home-rule);
+  cursor: default;
+}

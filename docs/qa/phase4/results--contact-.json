@@ -1,0 +1,51 @@
+{
+  "origin": "http://127.0.0.1:4200/",
+  "browser": "158.0.4370.45",
+  "node": "v24.22.3",
+  "results": [
+    {
+      "label": "/contact static HTTP, metadata and readable no-JavaScript content",
+      "passed": true
+    },
+    {
+      "label": "/contact 320x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/contact 375x812 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/contact 390x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/contact 700x390 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/contact 768x1024 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/contact 800x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/contact 801x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/contact 1024x768 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/contact 1440x900 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/contact 700x390 keyboard skip/menu focus exit, reverse and Escape",
+      "passed": true
+    }
+  ]
+}

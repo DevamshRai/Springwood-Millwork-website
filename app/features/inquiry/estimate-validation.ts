@@ -21,6 +21,11 @@ export type EstimateValues = {
 
 export type EstimateErrors = Partial<Record<keyof EstimateValues, string>>;
 
+export const fieldLimits: Record<keyof EstimateValues, number> = {
+  name: 120, company: 200, email: 254, phone: 60, projectName: 200,
+  municipality: 120, projectType: 80, timeline: 120, details: 4000,
+};
+
 export function validateEstimate(values: EstimateValues): EstimateErrors {
   const errors: EstimateErrors = {};
 
@@ -37,6 +42,10 @@ export function validateEstimate(values: EstimateValues): EstimateErrors {
   if (!values.projectName.trim()) errors.projectName = "Enter the project name.";
   if (!projectTypes.includes(values.projectType)) errors.projectType = "Choose a project type.";
   if (!values.details.trim()) errors.details = "Describe what you would like made or installed.";
+
+  for (const key of Object.keys(fieldLimits) as (keyof EstimateValues)[]) {
+    if (values[key].length > fieldLimits[key]) errors[key] = `Use ${fieldLimits[key]} characters or fewer.`;
+  }
 
   return errors;
 }

@@ -1,3 +1,4 @@
+import { createSeoMeta } from "../seo";
 import { HomeHeader } from "../components/home-header";
 import { HomeSlideshow } from "../components/home-slideshow";
 import { ProjectGallery } from "../components/project-gallery";
@@ -11,10 +12,11 @@ const displayServices = showDemoPhotography
   : services;
 
 export function meta() {
-  return [
-    { title: "Springwood Millwork | Custom Cabinetry & Millwork in the GTA" },
-    { name: "description", content: "Springwood Millwork manufactures and installs custom cabinetry and architectural millwork for homes and commercial interiors in the Greater Toronto Area." },
-  ];
+  return createSeoMeta({
+    title: "Springwood Millwork | Custom Cabinetry & Millwork in the GTA",
+    description: "Springwood Millwork manufactures and installs custom cabinetry and architectural millwork for homes and commercial interiors in the Greater Toronto Area.",
+    path: "/",
+  });
 }
 
 function EstimateLink() {
@@ -108,7 +110,7 @@ export default function Home() {
         <section id="estimate" className={showDemoPhotography ? "home-estimate home-estimate--demo" : "home-estimate"} aria-labelledby="home-estimate-title" tabIndex={-1}>
           {showDemoPhotography && <img className="home-estimate-photo" src="/__demo/kitchen-1600.webp" srcSet="/__demo/kitchen-800.webp 800w, /__demo/kitchen-1600.webp 1600w" sizes="100vw" width={1600} height={2400} alt="" loading="lazy" />}
           <div className="container section home-split">
-            <h2 id="home-estimate-title">Bring us your brief.</h2>
+            <h2 id="home-estimate-title">Tell us about your project.</h2>
             <div>
               <p className="home-lead">Share what you need made or installed and where the project is located.</p>
               <EstimateLink />

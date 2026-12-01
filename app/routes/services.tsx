@@ -1,10 +1,12 @@
+import { createSeoMeta } from "../seo";
 import { EstimateSection, InteriorPage, PageIntro } from "../components/interior-page";
 
 export function meta() {
-  return [
-    { title: "Cabinetry & Millwork Services in the GTA | Springwood Millwork" },
-    { name: "description", content: "Explore custom cabinetry, architectural millwork, installation, residential kitchens, and reception desks and counters from Springwood Millwork in the GTA." },
-  ];
+  return createSeoMeta({
+    title: "Cabinetry & Millwork Services in the GTA | Springwood Millwork",
+    description: "Explore custom cabinetry, architectural millwork, installation, residential kitchens, and reception desks and counters from Springwood Millwork in the GTA.",
+    path: "/services",
+  });
 }
 
 const services = [

@@ -53,3 +53,11 @@ Service descriptions live in `app/content/home.ts`. Homepage copy and sections l
 Home, Services, Projects, About, Our Process and Contact are available. The project detail template reads only approved records; the portfolio is currently empty. Unknown URLs return the branded static 404 in production preview. The local form checks sample entries only.
 
 After building, run `node docs/qa/check-phase3.mjs http://127.0.0.1:4198/` against the preview on port 4198. See docs/phase3-completion.md and docs/qa/phase3-results.md for the verified commands and page captures.
+
+## Phase 4 release preparation
+
+The earlier local-only description records Phase 3. The current form also supports an explicitly gated Netlify-compatible transport; the default build still simulates without sending or saving. See docs/phase4/FORM-ACTIVATION.md before any hosting or collection activation. VITE_RELEASE_ENV defaults to local. Staging and production transport additionally require VITE_ENABLE_INQUIRIES=true. Indexing requires production, VITE_INDEXING_APPROVED=true and a confirmed HTTPS VITE_SITE_ORIGIN. Staging remains noindex. Do not enable these flags without the corresponding owner authorization.
+
+The current local production preview is http://127.0.0.1:4200/; the illustrative local development preview is http://127.0.0.1:5200/. To start your own preview, use Node 24, run npm run build, then npm run preview -- --host 127.0.0.1 --port 4200 --strictPort. An existing server must be stopped before reusing its port. Preserve default flags for a safe simulation build.
+
+On this machine the temporary verified Node 24 directory contains node.exe only. Avoid the system npm shim running Node 22: invoke the installed npm CLI explicitly with Node 24, with that runtime directory prepended to PATH. The exact invocation and results are in docs/phase4/PHASE4-COMPLETION.md. Do not install or replace the system runtime merely to use the preview.

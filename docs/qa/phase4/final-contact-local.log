@@ -1,0 +1,6 @@
+ENV {"origin":"http://127.0.0.1:4200/","engine":"chromium","version":"158.0.4370.45","node":"v24.22.3","pid":48436}
+PASS default local form validation, loading, success, edit reset, no POST or persistence
+PASS no-JavaScript local visitor form disables every data control and submit
+PASS local release SEO files and inert exact-field static inquiry definition
+TOTAL 3 passed / 0 failed
+PASS owned browser process cleanup

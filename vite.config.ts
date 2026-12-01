@@ -65,5 +65,6 @@ const staticPreview: Plugin = {
 
 export default defineConfig({
   plugins: [tailwindcss(), reactRouter(), staticPreview, demoImages],
-  preview: { host: "127.0.0.1" },
+  server: { headers: { "X-Robots-Tag": "noindex" } },
+  preview: { host: "127.0.0.1", headers: { "X-Robots-Tag": "noindex" } },
 });

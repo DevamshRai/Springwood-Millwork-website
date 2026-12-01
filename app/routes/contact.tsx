@@ -1,16 +1,15 @@
+import { createSeoMeta } from "../seo";
 import { HomeHeader } from "../components/home-header";
 import { SiteFooter } from "../components/site-footer";
 import { EstimateForm } from "../features/inquiry/estimate-form";
 import "./contact.css";
 
 export function meta() {
-  return [
-    { title: "Request an Estimate | Springwood Millwork" },
-    {
-      name: "description",
-      content: "Share the location and scope of your custom cabinetry or millwork project in the Greater Toronto Area.",
-    },
-  ];
+  return createSeoMeta({
+    title: "Request an Estimate | Springwood Millwork",
+    description: "Share the location and scope of your custom cabinetry or millwork project in the Greater Toronto Area.",
+    path: "/contact",
+  });
 }
 
 export default function Contact() {
@@ -23,12 +22,11 @@ export default function Contact() {
             <a className="contact-back" href="/"><span aria-hidden="true">←</span> Back to homepage</a>
             <div>
               <h1>Request an estimate</h1>
-              <p>Tell us what you’re planning. A short description of the scope, location and timing is enough to get started.</p>
+              <p>Tell us what you’re planning. Describe the work you need, and include the location and timing if you know them.</p>
             </div>
           </div>
           <div className="contact-body">
             <div className="contact-inquiry">
-              <p className="estimate-preview">Local preview. Use sample information. Entries are neither sent nor saved.</p>
               <EstimateForm />
             </div>
             <aside className="contact-sidebar" aria-label="Springwood contact information">
@@ -42,8 +40,8 @@ export default function Contact() {
                 <p>Details pending confirmation.</p>
               </div>
               <div>
-                <h2>Drawings &amp; tender documents</h2>
-                <p>If you have drawings or specifications, mention them in the project scope.</p>
+                <h2>Drawings and project documents</h2>
+                <p>If you have drawings or specifications, mention them in your project description.</p>
               </div>
             </aside>
           </div>

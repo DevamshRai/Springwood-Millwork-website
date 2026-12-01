@@ -1,0 +1,115 @@
+ENV {"origin":"http://127.0.0.1:4200/","engine":"chromium","version":"158.0.4370.45","node":"v24.22.3","pid":46648}
+PASS / static HTTP, metadata and readable no-JavaScript content
+PASS /services static HTTP, metadata and readable no-JavaScript content
+PASS /projects static HTTP, metadata and readable no-JavaScript content
+PASS /about static HTTP, metadata and readable no-JavaScript content
+PASS /our-process static HTTP, metadata and readable no-JavaScript content
+PASS /contact static HTTP, metadata and readable no-JavaScript content
+PASS /404 static HTTP, metadata and readable no-JavaScript content
+PASS /projects/unapproved static HTTP, metadata and readable no-JavaScript content
+PASS /not-a-page static HTTP, metadata and readable no-JavaScript content
+PASS / 320x844 shell, reflow, assets and browser errors
+PASS /services 320x844 shell, reflow, assets and browser errors
+PASS /projects 320x844 shell, reflow, assets and browser errors
+PASS /about 320x844 shell, reflow, assets and browser errors
+PASS /our-process 320x844 shell, reflow, assets and browser errors
+PASS /contact 320x844 shell, reflow, assets and browser errors
+PASS /404 320x844 shell, reflow, assets and browser errors
+PASS /projects/unapproved 320x844 shell, reflow, assets and browser errors
+PASS /not-a-page 320x844 shell, reflow, assets and browser errors
+PASS / 375x812 shell, reflow, assets and browser errors
+PASS /services 375x812 shell, reflow, assets and browser errors
+PASS /projects 375x812 shell, reflow, assets and browser errors
+PASS /about 375x812 shell, reflow, assets and browser errors
+PASS /our-process 375x812 shell, reflow, assets and browser errors
+PASS /contact 375x812 shell, reflow, assets and browser errors
+PASS /404 375x812 shell, reflow, assets and browser errors
+PASS /projects/unapproved 375x812 shell, reflow, assets and browser errors
+PASS /not-a-page 375x812 shell, reflow, assets and browser errors
+PASS / 390x844 shell, reflow, assets and browser errors
+PASS /services 390x844 shell, reflow, assets and browser errors
+PASS /projects 390x844 shell, reflow, assets and browser errors
+PASS /about 390x844 shell, reflow, assets and browser errors
+PASS /our-process 390x844 shell, reflow, assets and browser errors
+PASS /contact 390x844 shell, reflow, assets and browser errors
+PASS /404 390x844 shell, reflow, assets and browser errors
+PASS /projects/unapproved 390x844 shell, reflow, assets and browser errors
+PASS /not-a-page 390x844 shell, reflow, assets and browser errors
+PASS / 700x390 shell, reflow, assets and browser errors
+PASS /services 700x390 shell, reflow, assets and browser errors
+PASS /projects 700x390 shell, reflow, assets and browser errors
+PASS /about 700x390 shell, reflow, assets and browser errors
+PASS /our-process 700x390 shell, reflow, assets and browser errors
+PASS /contact 700x390 shell, reflow, assets and browser errors
+PASS /404 700x390 shell, reflow, assets and browser errors
+PASS /projects/unapproved 700x390 shell, reflow, assets and browser errors
+PASS /not-a-page 700x390 shell, reflow, assets and browser errors
+PASS / 768x1024 shell, reflow, assets and browser errors
+PASS /services 768x1024 shell, reflow, assets and browser errors
+PASS /projects 768x1024 shell, reflow, assets and browser errors
+PASS /about 768x1024 shell, reflow, assets and browser errors
+PASS /our-process 768x1024 shell, reflow, assets and browser errors
+PASS /contact 768x1024 shell, reflow, assets and browser errors
+PASS /404 768x1024 shell, reflow, assets and browser errors
+PASS /projects/unapproved 768x1024 shell, reflow, assets and browser errors
+PASS /not-a-page 768x1024 shell, reflow, assets and browser errors
+PASS / 800x844 shell, reflow, assets and browser errors
+PASS /services 800x844 shell, reflow, assets and browser errors
+PASS /projects 800x844 shell, reflow, assets and browser errors
+PASS /about 800x844 shell, reflow, assets and browser errors
+PASS /our-process 800x844 shell, reflow, assets and browser errors
+PASS /contact 800x844 shell, reflow, assets and browser errors
+PASS /404 800x844 shell, reflow, assets and browser errors
+PASS /projects/unapproved 800x844 shell, reflow, assets and browser errors
+PASS /not-a-page 800x844 shell, reflow, assets and browser errors
+PASS / 801x844 shell, reflow, assets and browser errors
+PASS /services 801x844 shell, reflow, assets and browser errors
+PASS /projects 801x844 shell, reflow, assets and browser errors
+PASS /about 801x844 shell, reflow, assets and browser errors
+PASS /our-process 801x844 shell, reflow, assets and browser errors
+PASS /contact 801x844 shell, reflow, assets and browser errors
+PASS /404 801x844 shell, reflow, assets and browser errors
+PASS /projects/unapproved 801x844 shell, reflow, assets and browser errors
+PASS /not-a-page 801x844 shell, reflow, assets and browser errors
+PASS / 1024x768 shell, reflow, assets and browser errors
+PASS /services 1024x768 shell, reflow, assets and browser errors
+PASS /projects 1024x768 shell, reflow, assets and browser errors
+PASS /about 1024x768 shell, reflow, assets and browser errors
+PASS /our-process 1024x768 shell, reflow, assets and browser errors
+PASS /contact 1024x768 shell, reflow, assets and browser errors
+PASS /404 1024x768 shell, reflow, assets and browser errors
+PASS /projects/unapproved 1024x768 shell, reflow, assets and browser errors
+PASS /not-a-page 1024x768 shell, reflow, assets and browser errors
+PASS / 1440x900 shell, reflow, assets and browser errors
+PASS /services 1440x900 shell, reflow, assets and browser errors
+PASS /projects 1440x900 shell, reflow, assets and browser errors
+PASS /about 1440x900 shell, reflow, assets and browser errors
+PASS /our-process 1440x900 shell, reflow, assets and browser errors
+PASS /contact 1440x900 shell, reflow, assets and browser errors
+PASS /404 1440x900 shell, reflow, assets and browser errors
+PASS /projects/unapproved 1440x900 shell, reflow, assets and browser errors
+PASS /not-a-page 1440x900 shell, reflow, assets and browser errors
+PASS 1440 header/footer standalone navigation, current page, refresh and back/forward
+PASS / 700x390 keyboard skip/menu focus exit, reverse and Escape
+PASS /services 700x390 keyboard skip/menu focus exit, reverse and Escape
+PASS /projects 700x390 keyboard skip/menu focus exit, reverse and Escape
+PASS /about 700x390 keyboard skip/menu focus exit, reverse and Escape
+PASS /our-process 700x390 keyboard skip/menu focus exit, reverse and Escape
+PASS /contact 700x390 keyboard skip/menu focus exit, reverse and Escape
+PASS 200% text enlargement at 320px retains readable route content and controls
+PASS scriptless404 native disclosure, keyboard focus and recovery work at700x390
+PASS interior text and action contrast meet sampled WCAG AA thresholds
+PASS isolated synthetic project fixture renders the positive detail template
+FAIL default local form validation, loading, success, edit reset, no POST or persistence: Expected values to be strictly equal:
+
+true !== false
+
+FAIL no-JavaScript local visitor form disables every data control and submit: Expected values to be strictly equal:
+
+true !== false
+
+FIXTURE_CONSOLE Failed to load resource: the server responded with a status of 503 (Service Unavailable)
+PASS isolated staging form synthetic HTTP failure/retry/success, duplicate lock and honeypot
+PASS local release SEO files and inert exact-field static inquiry definition
+TOTAL 103 passed / 2 failed
+PASS owned browser process cleanup

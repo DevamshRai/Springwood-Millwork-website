@@ -1,0 +1,26 @@
+ENV v24.22.3 browser 158.0.4370.45 PID 42352
+PASS 320px renders without overflow or broken assets
+PASS 375px renders without overflow or broken assets
+PASS 376px renders without overflow or broken assets
+PASS 390px renders without overflow or broken assets
+PASS 390px semantic shell and links
+PASS 390px keyboard skip link moves focus to main
+PASS 390px hero estimate link opens the contact route
+PASS 390px mobile menu opens by keyboard and Escape restores focus
+PASS 390px mobile menu estimate link opens the contact route
+PASS 390px keyboard menu selection closes the menu and opens Projects
+PASS 640px renders without overflow or broken assets
+PASS 641px renders without overflow or broken assets
+PASS 768px renders without overflow or broken assets
+PASS 800px renders without overflow or broken assets
+PASS 801px renders without overflow or broken assets
+PASS 1024px renders without overflow or broken assets
+PASS 1440px renders without overflow or broken assets
+PASS 1440px semantic shell and links
+PASS 1440px keyboard skip link moves focus to main
+PASS 1440px hero estimate link opens the contact route
+PASS desktop navigation and footer links reach standalone routes
+PASS DM Sans is loaded
+PASS homepage text contrast meets sampled WCAG thresholds
+PASS pre-rendered heading, anchor and preview noindex are present with JavaScript disabled
+PASS owned browser process cleanup

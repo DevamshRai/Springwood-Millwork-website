@@ -40,3 +40,7 @@ Concept B, Material and Craftsmanship, is the selected Springwood direction. War
 ## Phase 3 page system
 
 InteriorPage, PageIntro and EstimateSection in app/components/interior-page.tsx share the existing shell. app/routes/interior.css styles the Services, Projects, detail, About, Process and error views. Project cards reuse ProjectGallery. Approved projects remain empty; no stock imagery is used as portfolio work. Detailed process information is marked for owner confirmation in local review.
+
+## Phase 4 consistency and payload correction
+
+Concept B remains the selected direction; no homepage redesign or new portfolio photography was introduced. Form status/notice styling uses the existing warm-white/walnut/cream tokens. A persistent Company helper wraps at narrow widths and remains associated with its field. Tailwind source scanning is scoped to app/ using source("./") in app/styles.css so documentation/agent examples do not generate product CSS. Root CSS changed from 36.05 KB to 12.49 KB (gzip 7.78 to 3.77 KB); this is a measured payload reduction, not a field Core Web Vitals claim. Fresh QA evidence is in docs/phase4/FINAL-QA-REPORT.md.

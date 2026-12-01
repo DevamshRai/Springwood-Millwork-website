@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { projectTypes, validateEstimate } from "./estimate-validation.ts";
+import { fieldLimits, projectTypes, validateEstimate } from "./estimate-validation.ts";
 
 const valid = {
   name: " Example Person ",
@@ -37,5 +37,13 @@ test("rejects blank required values and an unrecognized project type", () => {
 test("rejects malformed email addresses", () => {
   for (const email of ["example", "example@", "@example.com", "a b@example.com", "a@example..com"]) {
     assert.deepEqual(Object.keys(validateEstimate({ ...valid, email })), ["email"], email);
+  }
+});
+
+test("bounds every field and preserves submitted values", () => {
+  for (const [key, limit] of Object.entries(fieldLimits)) {
+    const values = { ...valid, [key]: "x".repeat(limit + 1) };
+    assert.equal(validateEstimate(values)[key], `Use ${limit} characters or fewer.`);
+    assert.equal(values[key].length, limit + 1);
   }
 });

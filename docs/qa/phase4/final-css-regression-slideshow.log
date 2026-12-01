@@ -1,0 +1,17 @@
+ENV v24.22.3 browser 158.0.4370.45 PID 42568
+MEASURE 1440x900 {"documentWidth":1440,"hero":{"width":1440,"height":900,"top":0},"header":{"height":84,"top":0},"heading":{"x":67.6875,"y":390.796875,"right":1078.78125,"bottom":606.203125},"sections":["home-hero home-hero--demo","about","services","projects","process","estimate"],"brokenImages":[]}
+PASS 1440x900 captures first hero slide and page without overflow or asset errors
+PASS 1440x900 heading hierarchy, landmarks, keyboard skip and estimate navigation
+PASS desktop header hides on downward scroll and reappears on a cream surface
+MEASURE 768x1024 {"documentWidth":768,"hero":{"width":768,"height":942,"top":0},"header":{"height":68,"top":0},"heading":{"x":18,"y":580.40625,"right":569.5,"bottom":703.4375},"sections":["home-hero home-hero--demo","about","services","projects","process","estimate"],"brokenImages":[]}
+PASS 768x1024 captures first hero slide and page without overflow or asset errors
+PASS 768x1024 heading hierarchy, landmarks, keyboard skip and estimate navigation
+MEASURE 390x844 {"documentWidth":390,"hero":{"width":390,"height":776,"top":0},"header":{"height":68,"top":0},"heading":{"x":18,"y":457.609375,"right":372,"bottom":547.859375},"sections":["home-hero home-hero--demo","about","services","projects","process","estimate"],"brokenImages":[]}
+PASS 390x844 captures first hero slide and page without overflow or asset errors
+PASS 390x844 heading hierarchy, landmarks, keyboard skip and estimate navigation
+PASS mobile menu is accessible by keyboard and estimate link works by pointer
+PASS three slides autoplay, wrap, pause by explicit control and restart
+PASS keyboard controls change slides, wrap backwards and pause automatic rotation
+PASS hover pauses automatic rotation and leaving the hero resumes it
+PASS reduced motion starts paused and allows manual navigation
+PASS owned browser process cleanup

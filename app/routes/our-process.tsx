@@ -1,15 +1,17 @@
+import { createSeoMeta } from "../seo";
 import { EstimateSection, InteriorPage, PageIntro } from "../components/interior-page";
 
 export function meta() {
-  return [
-    { title: "Starting Your Project | Springwood Millwork" },
-    { name: "description", content: "Prepare an estimate inquiry for cabinetry or architectural millwork. Describe your space, project location, scope and desired timing." },
-  ];
+  return createSeoMeta({
+    title: "Starting Your Project | Springwood Millwork",
+    description: "Prepare an estimate inquiry for cabinetry or architectural millwork. Describe your space, project location, scope and desired timing.",
+    path: "/our-process",
+  });
 }
 
 const prompts = [
-  { title: "Describe the space", description: "Tell us the project type and location, whether it is a residential kitchen, a reception area or another space requiring cabinetry or millwork." },
-  { title: "Outline the work", description: "Describe the cabinetry or millwork you need. Include the project name and scope so your inquiry has a clear starting point." },
+  { title: "Describe the space", description: "Tell us the project type and location. Is it a residential kitchen, a reception area or another space needing cabinetry or millwork?" },
+  { title: "Outline the work", description: "Describe the cabinetry or millwork you need and give your project a name." },
   { title: "Share the timing you have in mind", description: "If you know your desired timeline or tender closing date, include it with your inquiry." },
 ] as const;
 
@@ -30,7 +32,7 @@ export default function OurProcess() {
           ))}
         </ul>
       </section>
-      <EstimateSection title="Put your project into words.">Use the estimate form to describe your space and scope.</EstimateSection>
+      <EstimateSection title="Tell us about your project.">Describe your space and the work you have in mind.</EstimateSection>
     </InteriorPage>
   );
 }

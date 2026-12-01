@@ -1,12 +1,14 @@
+import { createSeoMeta } from "../seo";
 import { InteriorPage, PageIntro } from "../components/interior-page";
 import { ProjectGallery } from "../components/project-gallery";
 import { approvedProjects } from "../content/projects";
 
 export function meta() {
-  return [
-    { title: "Projects | Springwood Millwork" },
-    { name: "description", content: "Browse available project information from Springwood Millwork, a Toronto business manufacturing and installing custom cabinetry and architectural millwork." },
-  ];
+  return createSeoMeta({
+    title: "Projects | Springwood Millwork",
+    description: "Browse available project information from Springwood Millwork, a Toronto business manufacturing and installing custom cabinetry and architectural millwork.",
+    path: "/projects",
+  });
 }
 
 export default function Projects() {

@@ -1,0 +1,14 @@
+ENV {"origin":"http://127.0.0.1:4200/","engine":"chromium","version":"158.0.4370.45","node":"v24.22.3","pid":42080}
+PASS /contact static HTTP, metadata and readable no-JavaScript content
+PASS /contact 320x844 shell, reflow, assets and browser errors
+PASS /contact 375x812 shell, reflow, assets and browser errors
+PASS /contact 390x844 shell, reflow, assets and browser errors
+PASS /contact 700x390 shell, reflow, assets and browser errors
+PASS /contact 768x1024 shell, reflow, assets and browser errors
+PASS /contact 800x844 shell, reflow, assets and browser errors
+PASS /contact 801x844 shell, reflow, assets and browser errors
+PASS /contact 1024x768 shell, reflow, assets and browser errors
+PASS /contact 1440x900 shell, reflow, assets and browser errors
+PASS /contact 700x390 keyboard skip/menu focus exit, reverse and Escape
+TOTAL 11 passed / 0 failed
+PASS owned browser process cleanup

@@ -1,0 +1,16 @@
+ENV v24.22.3 browser 158.0.4370.45 PID 45780
+PASS 320px direct contact load, semantics, labels and reflow
+PASS 390px direct contact load, semantics, labels and reflow
+FAIL 390px rejects blank, whitespace-only and malformed input, then accepts corrected sample: The input did not match the regular expression /preview|sample|local/i. Input:
+
+'Simulating submission. Nothing will be sent or saved.'
+
+PASS 390px reload resets local preview and home link works
+PASS 1440px direct contact load, semantics, labels and reflow
+FAIL 1440px rejects blank, whitespace-only and malformed input, then accepts corrected sample: The input did not match the regular expression /preview|sample|local/i. Input:
+
+'Simulating submission. Nothing will be sent or saved.'
+
+PASS 1440px reload resets local preview and home link works
+PASS contact remains readable with JavaScript disabled and cannot submit
+PASS owned browser process cleanup

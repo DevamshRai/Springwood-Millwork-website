@@ -1,0 +1,436 @@
+{
+  "origin": "http://127.0.0.1:4200/",
+  "browser": "158.0.4370.45",
+  "node": "v24.22.3",
+  "baseEvidence": "final-css-browser.log",
+  "focusedEvidence": [
+    "results-local.json",
+    "results-isolated-staging.json",
+    "results--contact-.json",
+    "results-200-.json"
+  ],
+  "passed": 105,
+  "failed": 0,
+  "results": [
+    {
+      "label": "/ static HTTP, metadata and readable no-JavaScript content",
+      "passed": true
+    },
+    {
+      "label": "/services static HTTP, metadata and readable no-JavaScript content",
+      "passed": true
+    },
+    {
+      "label": "/projects static HTTP, metadata and readable no-JavaScript content",
+      "passed": true
+    },
+    {
+      "label": "/about static HTTP, metadata and readable no-JavaScript content",
+      "passed": true
+    },
+    {
+      "label": "/our-process static HTTP, metadata and readable no-JavaScript content",
+      "passed": true
+    },
+    {
+      "label": "/contact static HTTP, metadata and readable no-JavaScript content",
+      "passed": true
+    },
+    {
+      "label": "/404 static HTTP, metadata and readable no-JavaScript content",
+      "passed": true
+    },
+    {
+      "label": "/projects/unapproved static HTTP, metadata and readable no-JavaScript content",
+      "passed": true
+    },
+    {
+      "label": "/not-a-page static HTTP, metadata and readable no-JavaScript content",
+      "passed": true
+    },
+    {
+      "label": "/ 320x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/services 320x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/projects 320x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/about 320x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/our-process 320x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/contact 320x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/404 320x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/projects/unapproved 320x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/not-a-page 320x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/ 375x812 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/services 375x812 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/projects 375x812 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/about 375x812 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/our-process 375x812 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/contact 375x812 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/404 375x812 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/projects/unapproved 375x812 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/not-a-page 375x812 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/ 390x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/services 390x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/projects 390x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/about 390x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/our-process 390x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/contact 390x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/404 390x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/projects/unapproved 390x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/not-a-page 390x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/ 700x390 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/services 700x390 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/projects 700x390 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/about 700x390 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/our-process 700x390 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/contact 700x390 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/404 700x390 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/projects/unapproved 700x390 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/not-a-page 700x390 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/ 768x1024 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/services 768x1024 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/projects 768x1024 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/about 768x1024 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/our-process 768x1024 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/contact 768x1024 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/404 768x1024 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/projects/unapproved 768x1024 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/not-a-page 768x1024 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/ 800x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/services 800x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/projects 800x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/about 800x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/our-process 800x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/contact 800x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/404 800x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/projects/unapproved 800x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/not-a-page 800x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/ 801x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/services 801x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/projects 801x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/about 801x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/our-process 801x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/contact 801x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/404 801x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/projects/unapproved 801x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/not-a-page 801x844 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/ 1024x768 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/services 1024x768 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/projects 1024x768 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/about 1024x768 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/our-process 1024x768 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/contact 1024x768 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/404 1024x768 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/projects/unapproved 1024x768 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/not-a-page 1024x768 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/ 1440x900 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/services 1440x900 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/projects 1440x900 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/about 1440x900 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/our-process 1440x900 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/contact 1440x900 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/404 1440x900 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/projects/unapproved 1440x900 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "/not-a-page 1440x900 shell, reflow, assets and browser errors",
+      "passed": true
+    },
+    {
+      "label": "1440 header/footer standalone navigation, current page, refresh and back/forward",
+      "passed": true
+    },
+    {
+      "label": "/ 700x390 keyboard skip/menu focus exit, reverse and Escape",
+      "passed": true
+    },
+    {
+      "label": "/services 700x390 keyboard skip/menu focus exit, reverse and Escape",
+      "passed": true
+    },
+    {
+      "label": "/projects 700x390 keyboard skip/menu focus exit, reverse and Escape",
+      "passed": true
+    },
+    {
+      "label": "/about 700x390 keyboard skip/menu focus exit, reverse and Escape",
+      "passed": true
+    },
+    {
+      "label": "/our-process 700x390 keyboard skip/menu focus exit, reverse and Escape",
+      "passed": true
+    },
+    {
+      "label": "/contact 700x390 keyboard skip/menu focus exit, reverse and Escape",
+      "passed": true
+    },
+    {
+      "label": "200% text enlargement at 320px retains readable route content and controls",
+      "passed": true
+    },
+    {
+      "label": "scriptless404 native disclosure, keyboard focus and recovery work at700x390",
+      "passed": true
+    },
+    {
+      "label": "interior text and action contrast meet sampled WCAG AA thresholds",
+      "passed": true
+    },
+    {
+      "label": "isolated synthetic project fixture renders the positive detail template",
+      "passed": true
+    },
+    {
+      "label": "default local form validation, loading, success, edit reset, no POST or persistence",
+      "passed": true
+    },
+    {
+      "label": "no-JavaScript local visitor form disables every data control and submit",
+      "passed": true
+    },
+    {
+      "label": "isolated staging form synthetic HTTP failure/retry/success, duplicate lock and honeypot",
+      "passed": true
+    },
+    {
+      "label": "local release SEO files and inert exact-field static inquiry definition",
+      "passed": true
+    }
+  ]
+}

@@ -1,18 +1,21 @@
+import { createSeoMeta } from "../seo";
 import { useParams } from "react-router";
 import { EstimateSection, InteriorPage } from "../components/interior-page";
 import { approvedProjects, type ProjectRecord } from "../content/projects";
 import { NotFoundPage } from "./not-found";
 
-export function meta({ params }: { params: { slug?: string } }) {
-  const project = approvedProjects.find((entry) => entry.slug === params.slug);
-  return project ? [
-    { title: `${project.title} | Springwood Millwork` },
-    { name: "description", content: project.summary },
-  ] : [
-    { title: "Project Unavailable | Springwood Millwork" },
-    { name: "description", content: "This project is unavailable. Browse published projects or explore Springwood Millwork's cabinetry and architectural millwork services." },
-    { name: "robots", content: "noindex" },
-  ];
+export function meta({ params, error }: { params: { slug?: string }; error?: unknown }) {
+  const project = !error && approvedProjects.find((entry) => entry.slug === params.slug);
+  return createSeoMeta(project ? {
+    title: `${project.title} | Springwood Millwork`,
+    description: project.summary,
+    path: `/projects/${project.slug}`,
+  } : {
+    title: "Project Unavailable | Springwood Millwork",
+    description: "This project is unavailable. Browse published projects or explore Springwood Millwork's cabinetry and architectural millwork services.",
+    path: "/404",
+    unavailable: true,
+  });
 }
 
 export function ProjectDetailContent({ project }: { project: ProjectRecord }) {

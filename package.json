@@ -9,7 +9,7 @@
     "dev": "react-router dev",
     "typecheck": "react-router typegen && tsc --noEmit",
     "lint": "eslint app scripts docs/qa/*.mjs *.config.*",
-    "test": "node --test app/features/inquiry/estimate-validation.test.mjs app/content/projects.test.mjs",
+    "test": "node --test app/features/inquiry/*.test.mjs app/content/*.test.mjs app/config/*.test.mjs app/seo.test.mjs",
     "build": "react-router build && node scripts/finalize-static.mjs",
     "preview": "vite preview"
   },

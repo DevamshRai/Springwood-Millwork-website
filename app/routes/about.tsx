@@ -1,10 +1,12 @@
+import { createSeoMeta } from "../seo";
 import { EstimateSection, InteriorPage, PageIntro } from "../components/interior-page";
 
 export function meta() {
-  return [
-    { title: "About Springwood Millwork | Toronto & GTA" },
-    { name: "description", content: "Springwood Millwork is based in Toronto, Ontario, serving the Greater Toronto Area with custom cabinetry and architectural millwork manufacturing and installation." },
-  ];
+  return createSeoMeta({
+    title: "About Springwood Millwork | Toronto & GTA",
+    description: "Springwood Millwork is based in Toronto, Ontario, serving the Greater Toronto Area with custom cabinetry and architectural millwork manufacturing and installation.",
+    path: "/about",
+  });
 }
 
 export default function About() {

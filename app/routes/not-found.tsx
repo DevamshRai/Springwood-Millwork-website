@@ -1,11 +1,13 @@
+import { createSeoMeta } from "../seo";
 import { InteriorPage, PageIntro } from "../components/interior-page";
 
 export function meta() {
-  return [
-    { title: "Page Not Found | Springwood Millwork" },
-    { name: "description", content: "This page is unavailable. Return to Springwood Millwork's homepage or explore custom cabinetry and architectural millwork services in the Greater Toronto Area." },
-    { name: "robots", content: "noindex" },
-  ];
+  return createSeoMeta({
+    title: "Page Not Found | Springwood Millwork",
+    description: "This page is unavailable. Return to Springwood Millwork's homepage or explore custom cabinetry and architectural millwork services in the Greater Toronto Area.",
+    path: "/404",
+    unavailable: true,
+  });
 }
 
 export function NotFoundPage({ project = false }: { project?: boolean }) {

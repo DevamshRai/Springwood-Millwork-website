@@ -1,0 +1,11 @@
+{
+  "origin": "http://127.0.0.1:4200/",
+  "browser": "158.0.4370.45",
+  "node": "v24.22.3",
+  "results": [
+    {
+      "label": "200% text enlargement at 320px retains readable route content and controls",
+      "passed": true
+    }
+  ]
+}

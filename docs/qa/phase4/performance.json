@@ -1,0 +1,1698 @@
+{
+  "timestamp": "2026-12-01T20:31:20.152Z",
+  "origin": "http://127.0.0.1:4200/",
+  "browser": "158.0.4370.45",
+  "node": "v24.22.3",
+  "conditions": {
+    "cache": "new page, clearBrowserCache and cacheDisabled every run; shared context per viewport without service workers",
+    "cpuSlowdown": 4,
+    "latencyMs": 150,
+    "downloadBytesPerSecond": 200000,
+    "uploadBytesPerSecond": 93750,
+    "reducedMotion": "reduce"
+  },
+  "caveat": "Local throttled lab observations; event timing durations are measured interactions, not field INP. Reduced motion intentionally avoids illustrative animation. No real portfolio photography exists.",
+  "runs": [
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "run": 1,
+      "lcp": [
+        {
+          "startTime": 896,
+          "size": 22236,
+          "element": "H1",
+          "text": "A place for everything."
+        }
+      ],
+      "shifts": [],
+      "events": [
+        {
+          "path": "/",
+          "name": "keydown",
+          "duration": 48,
+          "interactionId": 5175
+        },
+        {
+          "path": "/",
+          "name": "keypress",
+          "duration": 48,
+          "interactionId": 5175
+        },
+        {
+          "path": "/",
+          "name": "click",
+          "duration": 48,
+          "interactionId": 5175
+        },
+        {
+          "path": "/",
+          "name": "keyup",
+          "duration": 32,
+          "interactionId": 5175
+        }
+      ],
+      "cls": 0,
+      "navigation": {
+        "name": "http://127.0.0.1:4200/",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 1290,
+        "navigationId": 8657,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "gzip",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedRouterSource": "",
+        "workerFinalRouterSource": "",
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 1.699999999254942,
+        "domainLookupStart": 1.699999999254942,
+        "domainLookupEnd": 1.699999999254942,
+        "connectStart": 1.699999999254942,
+        "secureConnectionStart": 0,
+        "connectEnd": 1.699999999254942,
+        "requestStart": 9.5,
+        "responseStart": 159.60000000149012,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 159.60000000149012,
+        "responseEnd": 184.19999999925494,
+        "transferSize": 3328,
+        "encodedBodySize": 3028,
+        "decodedBodySize": 9339,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 896,
+        "domContentLoadedEventStart": 896.1999999992549,
+        "domContentLoadedEventEnd": 896.3999999985099,
+        "domComplete": 1289.800000000745,
+        "loadEventStart": 1290,
+        "loadEventEnd": 1290,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "low"
+        }
+      },
+      "resources": [
+        {
+          "name": "/assets/manifest-54018b7d.js",
+          "initiatorType": "other",
+          "transferSize": 1007,
+          "encodedBodySize": 707,
+          "decodedBodySize": 4926,
+          "duration": 210.40000000223517
+        },
+        {
+          "name": "/assets/entry.client-9nl---km.js",
+          "initiatorType": "other",
+          "transferSize": 69323,
+          "encodedBodySize": 69023,
+          "decodedBodySize": 223057,
+          "duration": 917.5999999977648
+        },
+        {
+          "name": "/assets/jsx-runtime-CJV-syaO.js",
+          "initiatorType": "other",
+          "transferSize": 40303,
+          "encodedBodySize": 40003,
+          "decodedBodySize": 123380,
+          "duration": 732.6999999992549
+        },
+        {
+          "name": "/assets/root-rNsf95zc.js",
+          "initiatorType": "other",
+          "transferSize": 4589,
+          "encodedBodySize": 4289,
+          "decodedBodySize": 10745,
+          "duration": 298.30000000074506
+        },
+        {
+          "name": "/assets/seo-106bDeJY.js",
+          "initiatorType": "other",
+          "transferSize": 1955,
+          "encodedBodySize": 1655,
+          "decodedBodySize": 3577,
+          "duration": 252.80000000074506
+        },
+        {
+          "name": "/assets/home-GPHaEvhV.js",
+          "initiatorType": "other",
+          "transferSize": 1330,
+          "encodedBodySize": 1030,
+          "decodedBodySize": 3371,
+          "duration": 223
+        },
+        {
+          "name": "/assets/site-footer-C3p3Etir.js",
+          "initiatorType": "other",
+          "transferSize": 1895,
+          "encodedBodySize": 1595,
+          "decodedBodySize": 4273,
+          "duration": 499.69999999925494
+        },
+        {
+          "name": "/assets/project-gallery-C3bQDXDI.js",
+          "initiatorType": "other",
+          "transferSize": 1008,
+          "encodedBodySize": 708,
+          "decodedBodySize": 708,
+          "duration": 591.8000000007451
+        },
+        {
+          "name": "/assets/root-DaYcM7yH.css",
+          "initiatorType": "link",
+          "transferSize": 4067,
+          "encodedBodySize": 3767,
+          "decodedBodySize": 12499,
+          "duration": 420
+        },
+        {
+          "name": "/assets/home-BAGOKPex.css",
+          "initiatorType": "link",
+          "transferSize": 2173,
+          "encodedBodySize": 1873,
+          "decodedBodySize": 6624,
+          "duration": 419.80000000074506
+        },
+        {
+          "name": "/assets/project-gallery-DTa6JpGQ.css",
+          "initiatorType": "link",
+          "transferSize": 1100,
+          "encodedBodySize": 800,
+          "decodedBodySize": 800,
+          "duration": 435.4000000022352
+        },
+        {
+          "name": "/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2",
+          "initiatorType": "css",
+          "transferSize": 37232,
+          "encodedBodySize": 36932,
+          "decodedBodySize": 36932,
+          "duration": 602.8000000007451
+        },
+        {
+          "name": "/favicon.svg",
+          "initiatorType": "other",
+          "transferSize": 547,
+          "encodedBodySize": 247,
+          "decodedBodySize": 247,
+          "duration": 174.30000000074506
+        }
+      ],
+      "observedInteractions": [
+        {
+          "path": "/",
+          "name": "keydown",
+          "duration": 48,
+          "interactionId": 5175
+        },
+        {
+          "path": "/",
+          "name": "keypress",
+          "duration": 48,
+          "interactionId": 5175
+        },
+        {
+          "path": "/",
+          "name": "click",
+          "duration": 48,
+          "interactionId": 5175
+        },
+        {
+          "path": "/",
+          "name": "keyup",
+          "duration": 32,
+          "interactionId": 5175
+        },
+        {
+          "path": "/contact",
+          "name": "keydown",
+          "duration": 96,
+          "interactionId": 7503
+        },
+        {
+          "path": "/contact",
+          "name": "keypress",
+          "duration": 96,
+          "interactionId": 7503
+        },
+        {
+          "path": "/contact",
+          "name": "click",
+          "duration": 96,
+          "interactionId": 7503
+        },
+        {
+          "path": "/contact",
+          "name": "keyup",
+          "duration": 32,
+          "interactionId": 7503
+        }
+      ],
+      "interactionFlow": "phone menu toggle or desktop Tab; hero CTA keyboard activation; Contact typing and invalid submit",
+      "lcpMs": 896,
+      "transferBytes": 169857
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "run": 2,
+      "lcp": [
+        {
+          "startTime": 892,
+          "size": 22236,
+          "element": "H1",
+          "text": "A place for everything."
+        }
+      ],
+      "shifts": [],
+      "events": [
+        {
+          "path": "/",
+          "name": "keydown",
+          "duration": 104,
+          "interactionId": 2245
+        },
+        {
+          "path": "/",
+          "name": "keypress",
+          "duration": 104,
+          "interactionId": 2245
+        },
+        {
+          "path": "/",
+          "name": "click",
+          "duration": 104,
+          "interactionId": 2245
+        },
+        {
+          "path": "/",
+          "name": "keyup",
+          "duration": 88,
+          "interactionId": 2245
+        },
+        {
+          "path": "/",
+          "name": "keydown",
+          "duration": 16,
+          "interactionId": 2252
+        },
+        {
+          "path": "/",
+          "name": "keypress",
+          "duration": 16,
+          "interactionId": 2252
+        },
+        {
+          "path": "/",
+          "name": "click",
+          "duration": 16,
+          "interactionId": 2252
+        }
+      ],
+      "cls": 0,
+      "navigation": {
+        "name": "http://127.0.0.1:4200/",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 1283.300000000745,
+        "navigationId": 6213,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "gzip",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedRouterSource": "",
+        "workerFinalRouterSource": "",
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 1.3999999985098839,
+        "domainLookupStart": 1.3999999985098839,
+        "domainLookupEnd": 1.3999999985098839,
+        "connectStart": 1.3999999985098839,
+        "secureConnectionStart": 0,
+        "connectEnd": 1.3999999985098839,
+        "requestStart": 8.099999997764826,
+        "responseStart": 158.30000000074506,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 158.30000000074506,
+        "responseEnd": 181.19999999925494,
+        "transferSize": 3328,
+        "encodedBodySize": 3028,
+        "decodedBodySize": 9339,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 896.1999999992549,
+        "domContentLoadedEventStart": 896.1999999992549,
+        "domContentLoadedEventEnd": 896.3999999985099,
+        "domComplete": 1283.300000000745,
+        "loadEventStart": 1283.300000000745,
+        "loadEventEnd": 1283.300000000745,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "low"
+        }
+      },
+      "resources": [
+        {
+          "name": "/assets/manifest-54018b7d.js",
+          "initiatorType": "other",
+          "transferSize": 1007,
+          "encodedBodySize": 707,
+          "decodedBodySize": 4926,
+          "duration": 218.80000000074506
+        },
+        {
+          "name": "/assets/entry.client-9nl---km.js",
+          "initiatorType": "other",
+          "transferSize": 69323,
+          "encodedBodySize": 69023,
+          "decodedBodySize": 223057,
+          "duration": 909
+        },
+        {
+          "name": "/assets/jsx-runtime-CJV-syaO.js",
+          "initiatorType": "other",
+          "transferSize": 40303,
+          "encodedBodySize": 40003,
+          "decodedBodySize": 123380,
+          "duration": 737.6999999992549
+        },
+        {
+          "name": "/assets/root-rNsf95zc.js",
+          "initiatorType": "other",
+          "transferSize": 4589,
+          "encodedBodySize": 4289,
+          "decodedBodySize": 10745,
+          "duration": 306.19999999925494
+        },
+        {
+          "name": "/assets/seo-106bDeJY.js",
+          "initiatorType": "other",
+          "transferSize": 1955,
+          "encodedBodySize": 1655,
+          "decodedBodySize": 3577,
+          "duration": 260
+        },
+        {
+          "name": "/assets/home-GPHaEvhV.js",
+          "initiatorType": "other",
+          "transferSize": 1330,
+          "encodedBodySize": 1030,
+          "decodedBodySize": 3371,
+          "duration": 228.5
+        },
+        {
+          "name": "/assets/site-footer-C3p3Etir.js",
+          "initiatorType": "other",
+          "transferSize": 1895,
+          "encodedBodySize": 1595,
+          "decodedBodySize": 4273,
+          "duration": 504.5
+        },
+        {
+          "name": "/assets/project-gallery-C3bQDXDI.js",
+          "initiatorType": "other",
+          "transferSize": 1008,
+          "encodedBodySize": 708,
+          "decodedBodySize": 708,
+          "duration": 597.0999999977648
+        },
+        {
+          "name": "/assets/root-DaYcM7yH.css",
+          "initiatorType": "link",
+          "transferSize": 4067,
+          "encodedBodySize": 3767,
+          "decodedBodySize": 12499,
+          "duration": 458.0999999977648
+        },
+        {
+          "name": "/assets/home-BAGOKPex.css",
+          "initiatorType": "link",
+          "transferSize": 2173,
+          "encodedBodySize": 1873,
+          "decodedBodySize": 6624,
+          "duration": 428
+        },
+        {
+          "name": "/assets/project-gallery-DTa6JpGQ.css",
+          "initiatorType": "link",
+          "transferSize": 1100,
+          "encodedBodySize": 800,
+          "decodedBodySize": 800,
+          "duration": 443.1000000014901
+        },
+        {
+          "name": "/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2",
+          "initiatorType": "css",
+          "transferSize": 37232,
+          "encodedBodySize": 36932,
+          "decodedBodySize": 36932,
+          "duration": 588.3000000007451
+        },
+        {
+          "name": "/favicon.svg",
+          "initiatorType": "other",
+          "transferSize": 547,
+          "encodedBodySize": 247,
+          "decodedBodySize": 247,
+          "duration": 182.69999999925494
+        }
+      ],
+      "observedInteractions": [
+        {
+          "path": "/",
+          "name": "keydown",
+          "duration": 104,
+          "interactionId": 2245
+        },
+        {
+          "path": "/",
+          "name": "keypress",
+          "duration": 104,
+          "interactionId": 2245
+        },
+        {
+          "path": "/",
+          "name": "click",
+          "duration": 104,
+          "interactionId": 2245
+        },
+        {
+          "path": "/",
+          "name": "keyup",
+          "duration": 88,
+          "interactionId": 2245
+        },
+        {
+          "path": "/",
+          "name": "keydown",
+          "duration": 16,
+          "interactionId": 2252
+        },
+        {
+          "path": "/",
+          "name": "keypress",
+          "duration": 16,
+          "interactionId": 2252
+        },
+        {
+          "path": "/",
+          "name": "click",
+          "duration": 16,
+          "interactionId": 2252
+        },
+        {
+          "path": "/contact",
+          "name": "keydown",
+          "duration": 128,
+          "interactionId": 9213
+        },
+        {
+          "path": "/contact",
+          "name": "keypress",
+          "duration": 128,
+          "interactionId": 9213
+        },
+        {
+          "path": "/contact",
+          "name": "click",
+          "duration": 128,
+          "interactionId": 9213
+        },
+        {
+          "path": "/contact",
+          "name": "keyup",
+          "duration": 72,
+          "interactionId": 9213
+        }
+      ],
+      "interactionFlow": "phone menu toggle or desktop Tab; hero CTA keyboard activation; Contact typing and invalid submit",
+      "lcpMs": 892,
+      "transferBytes": 169857
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "run": 3,
+      "lcp": [
+        {
+          "startTime": 924,
+          "size": 22236,
+          "element": "H1",
+          "text": "A place for everything."
+        }
+      ],
+      "shifts": [],
+      "events": [
+        {
+          "path": "/",
+          "name": "keydown",
+          "duration": 80,
+          "interactionId": 2130
+        },
+        {
+          "path": "/",
+          "name": "keypress",
+          "duration": 80,
+          "interactionId": 2130
+        },
+        {
+          "path": "/",
+          "name": "click",
+          "duration": 80,
+          "interactionId": 2130
+        },
+        {
+          "path": "/",
+          "name": "keyup",
+          "duration": 72,
+          "interactionId": 2130
+        },
+        {
+          "path": "/",
+          "name": "keydown",
+          "duration": 16,
+          "interactionId": 2137
+        },
+        {
+          "path": "/",
+          "name": "keypress",
+          "duration": 16,
+          "interactionId": 2137
+        },
+        {
+          "path": "/",
+          "name": "click",
+          "duration": 16,
+          "interactionId": 2137
+        }
+      ],
+      "cls": 0,
+      "navigation": {
+        "name": "http://127.0.0.1:4200/",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 1270.7000000029802,
+        "navigationId": 7681,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "gzip",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedRouterSource": "",
+        "workerFinalRouterSource": "",
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 1.6000000014901161,
+        "domainLookupStart": 1.6000000014901161,
+        "domainLookupEnd": 1.6000000014901161,
+        "connectStart": 1.6000000014901161,
+        "secureConnectionStart": 0,
+        "connectEnd": 1.6000000014901161,
+        "requestStart": 9.200000002980232,
+        "responseStart": 159.20000000298023,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 159.20000000298023,
+        "responseEnd": 181.80000000074506,
+        "transferSize": 3328,
+        "encodedBodySize": 3028,
+        "decodedBodySize": 9339,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 937.2000000029802,
+        "domContentLoadedEventStart": 937.2000000029802,
+        "domContentLoadedEventEnd": 937.4000000022352,
+        "domComplete": 1270.5,
+        "loadEventStart": 1270.7000000029802,
+        "loadEventEnd": 1270.7000000029802,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "low"
+        }
+      },
+      "resources": [
+        {
+          "name": "/assets/manifest-54018b7d.js",
+          "initiatorType": "other",
+          "transferSize": 1007,
+          "encodedBodySize": 707,
+          "decodedBodySize": 4926,
+          "duration": 209.70000000298023
+        },
+        {
+          "name": "/assets/entry.client-9nl---km.js",
+          "initiatorType": "other",
+          "transferSize": 69323,
+          "encodedBodySize": 69023,
+          "decodedBodySize": 223057,
+          "duration": 880.6999999992549
+        },
+        {
+          "name": "/assets/jsx-runtime-CJV-syaO.js",
+          "initiatorType": "other",
+          "transferSize": 40303,
+          "encodedBodySize": 40003,
+          "decodedBodySize": 123380,
+          "duration": 725.3000000007451
+        },
+        {
+          "name": "/assets/root-rNsf95zc.js",
+          "initiatorType": "other",
+          "transferSize": 4589,
+          "encodedBodySize": 4289,
+          "decodedBodySize": 10745,
+          "duration": 297.5
+        },
+        {
+          "name": "/assets/seo-106bDeJY.js",
+          "initiatorType": "other",
+          "transferSize": 1955,
+          "encodedBodySize": 1655,
+          "decodedBodySize": 3577,
+          "duration": 251.5
+        },
+        {
+          "name": "/assets/home-GPHaEvhV.js",
+          "initiatorType": "other",
+          "transferSize": 1330,
+          "encodedBodySize": 1030,
+          "decodedBodySize": 3371,
+          "duration": 222
+        },
+        {
+          "name": "/assets/site-footer-C3p3Etir.js",
+          "initiatorType": "other",
+          "transferSize": 1895,
+          "encodedBodySize": 1595,
+          "decodedBodySize": 4273,
+          "duration": 484.79999999701977
+        },
+        {
+          "name": "/assets/project-gallery-C3bQDXDI.js",
+          "initiatorType": "other",
+          "transferSize": 1008,
+          "encodedBodySize": 708,
+          "decodedBodySize": 708,
+          "duration": 589.3999999985099
+        },
+        {
+          "name": "/assets/root-DaYcM7yH.css",
+          "initiatorType": "link",
+          "transferSize": 4067,
+          "encodedBodySize": 3767,
+          "decodedBodySize": 12499,
+          "duration": 449.80000000074506
+        },
+        {
+          "name": "/assets/home-BAGOKPex.css",
+          "initiatorType": "link",
+          "transferSize": 2173,
+          "encodedBodySize": 1873,
+          "decodedBodySize": 6624,
+          "duration": 418.5999999977648
+        },
+        {
+          "name": "/assets/project-gallery-DTa6JpGQ.css",
+          "initiatorType": "link",
+          "transferSize": 1100,
+          "encodedBodySize": 800,
+          "decodedBodySize": 800,
+          "duration": 433.80000000074506
+        },
+        {
+          "name": "/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2",
+          "initiatorType": "css",
+          "transferSize": 37232,
+          "encodedBodySize": 36932,
+          "decodedBodySize": 36932,
+          "duration": 577.6999999992549
+        },
+        {
+          "name": "/favicon.svg",
+          "initiatorType": "other",
+          "transferSize": 547,
+          "encodedBodySize": 247,
+          "decodedBodySize": 247,
+          "duration": 173
+        }
+      ],
+      "observedInteractions": [
+        {
+          "path": "/",
+          "name": "keydown",
+          "duration": 80,
+          "interactionId": 2130
+        },
+        {
+          "path": "/",
+          "name": "keypress",
+          "duration": 80,
+          "interactionId": 2130
+        },
+        {
+          "path": "/",
+          "name": "click",
+          "duration": 80,
+          "interactionId": 2130
+        },
+        {
+          "path": "/",
+          "name": "keyup",
+          "duration": 72,
+          "interactionId": 2130
+        },
+        {
+          "path": "/",
+          "name": "keydown",
+          "duration": 16,
+          "interactionId": 2137
+        },
+        {
+          "path": "/",
+          "name": "keypress",
+          "duration": 16,
+          "interactionId": 2137
+        },
+        {
+          "path": "/",
+          "name": "click",
+          "duration": 16,
+          "interactionId": 2137
+        },
+        {
+          "path": "/contact",
+          "name": "keydown",
+          "duration": 104,
+          "interactionId": 8094
+        },
+        {
+          "path": "/contact",
+          "name": "keypress",
+          "duration": 104,
+          "interactionId": 8094
+        },
+        {
+          "path": "/contact",
+          "name": "click",
+          "duration": 104,
+          "interactionId": 8094
+        },
+        {
+          "path": "/contact",
+          "name": "keyup",
+          "duration": 24,
+          "interactionId": 8094
+        }
+      ],
+      "interactionFlow": "phone menu toggle or desktop Tab; hero CTA keyboard activation; Contact typing and invalid submit",
+      "lcpMs": 924,
+      "transferBytes": 169857
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "run": 1,
+      "lcp": [
+        {
+          "startTime": 1000,
+          "size": 136584,
+          "element": "H1",
+          "text": "A place for everything."
+        }
+      ],
+      "shifts": [
+        {
+          "time": 1399.699999999255,
+          "value": 0.000413704561042524
+        }
+      ],
+      "events": [
+        {
+          "path": "/",
+          "name": "keydown",
+          "duration": 16,
+          "interactionId": 2403
+        }
+      ],
+      "cls": 0.000413704561042524,
+      "navigation": {
+        "name": "http://127.0.0.1:4200/",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 1321.5,
+        "navigationId": 400,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "gzip",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedRouterSource": "",
+        "workerFinalRouterSource": "",
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 1.699999999254942,
+        "domainLookupStart": 1.699999999254942,
+        "domainLookupEnd": 1.699999999254942,
+        "connectStart": 1.699999999254942,
+        "secureConnectionStart": 0,
+        "connectEnd": 1.699999999254942,
+        "requestStart": 10.399999998509884,
+        "responseStart": 160.59999999776483,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 160.59999999776483,
+        "responseEnd": 189.09999999776483,
+        "transferSize": 3328,
+        "encodedBodySize": 3028,
+        "decodedBodySize": 9339,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 991.5999999977648,
+        "domContentLoadedEventStart": 991.5999999977648,
+        "domContentLoadedEventEnd": 991.6999999992549,
+        "domComplete": 1321.2999999970198,
+        "loadEventStart": 1321.5,
+        "loadEventEnd": 1321.5,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "low"
+        }
+      },
+      "resources": [
+        {
+          "name": "/assets/manifest-54018b7d.js",
+          "initiatorType": "other",
+          "transferSize": 1007,
+          "encodedBodySize": 707,
+          "decodedBodySize": 4926,
+          "duration": 222.39999999850988
+        },
+        {
+          "name": "/assets/entry.client-9nl---km.js",
+          "initiatorType": "other",
+          "transferSize": 69323,
+          "encodedBodySize": 69023,
+          "decodedBodySize": 223057,
+          "duration": 894.4000000022352
+        },
+        {
+          "name": "/assets/jsx-runtime-CJV-syaO.js",
+          "initiatorType": "other",
+          "transferSize": 40303,
+          "encodedBodySize": 40003,
+          "decodedBodySize": 123380,
+          "duration": 739.8999999985099
+        },
+        {
+          "name": "/assets/root-rNsf95zc.js",
+          "initiatorType": "other",
+          "transferSize": 4589,
+          "encodedBodySize": 4289,
+          "decodedBodySize": 10745,
+          "duration": 326.80000000074506
+        },
+        {
+          "name": "/assets/seo-106bDeJY.js",
+          "initiatorType": "other",
+          "transferSize": 1955,
+          "encodedBodySize": 1655,
+          "decodedBodySize": 3577,
+          "duration": 264.30000000074506
+        },
+        {
+          "name": "/assets/home-GPHaEvhV.js",
+          "initiatorType": "other",
+          "transferSize": 1330,
+          "encodedBodySize": 1030,
+          "decodedBodySize": 3371,
+          "duration": 234.19999999925494
+        },
+        {
+          "name": "/assets/site-footer-C3p3Etir.js",
+          "initiatorType": "other",
+          "transferSize": 1895,
+          "encodedBodySize": 1595,
+          "decodedBodySize": 4273,
+          "duration": 524.5999999977648
+        },
+        {
+          "name": "/assets/project-gallery-C3bQDXDI.js",
+          "initiatorType": "other",
+          "transferSize": 1008,
+          "encodedBodySize": 708,
+          "decodedBodySize": 708,
+          "duration": 603.3000000007451
+        },
+        {
+          "name": "/assets/root-DaYcM7yH.css",
+          "initiatorType": "link",
+          "transferSize": 4067,
+          "encodedBodySize": 3767,
+          "decodedBodySize": 12499,
+          "duration": 461.30000000074506
+        },
+        {
+          "name": "/assets/home-BAGOKPex.css",
+          "initiatorType": "link",
+          "transferSize": 2173,
+          "encodedBodySize": 1873,
+          "decodedBodySize": 6624,
+          "duration": 429.69999999925494
+        },
+        {
+          "name": "/assets/project-gallery-DTa6JpGQ.css",
+          "initiatorType": "link",
+          "transferSize": 1100,
+          "encodedBodySize": 800,
+          "decodedBodySize": 800,
+          "duration": 445.5
+        },
+        {
+          "name": "/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2",
+          "initiatorType": "css",
+          "transferSize": 37232,
+          "encodedBodySize": 36932,
+          "decodedBodySize": 36932,
+          "duration": 610.1000000014901
+        },
+        {
+          "name": "/favicon.svg",
+          "initiatorType": "other",
+          "transferSize": 547,
+          "encodedBodySize": 247,
+          "decodedBodySize": 247,
+          "duration": 173.30000000074506
+        }
+      ],
+      "observedInteractions": [
+        {
+          "path": "/",
+          "name": "keydown",
+          "duration": 16,
+          "interactionId": 2403
+        },
+        {
+          "path": "/contact",
+          "name": "keydown",
+          "duration": 72,
+          "interactionId": 8777
+        },
+        {
+          "path": "/contact",
+          "name": "keypress",
+          "duration": 72,
+          "interactionId": 8777
+        },
+        {
+          "path": "/contact",
+          "name": "click",
+          "duration": 72,
+          "interactionId": 8777
+        }
+      ],
+      "interactionFlow": "phone menu toggle or desktop Tab; hero CTA keyboard activation; Contact typing and invalid submit",
+      "lcpMs": 1000,
+      "transferBytes": 169857
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "run": 2,
+      "lcp": [
+        {
+          "startTime": 980,
+          "size": 136584,
+          "element": "H1",
+          "text": "A place for everything."
+        }
+      ],
+      "shifts": [
+        {
+          "time": 1417.2999999970198,
+          "value": 0.000413704561042524
+        }
+      ],
+      "events": [
+        {
+          "path": "/",
+          "name": "keydown",
+          "duration": 16,
+          "interactionId": 4518
+        }
+      ],
+      "cls": 0.000413704561042524,
+      "navigation": {
+        "name": "http://127.0.0.1:4200/",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 1329.7999999970198,
+        "navigationId": 7138,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "gzip",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedRouterSource": "",
+        "workerFinalRouterSource": "",
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 1.3999999985098839,
+        "domainLookupStart": 1.3999999985098839,
+        "domainLookupEnd": 1.3999999985098839,
+        "connectStart": 1.3999999985098839,
+        "secureConnectionStart": 0,
+        "connectEnd": 1.3999999985098839,
+        "requestStart": 8.199999999254942,
+        "responseStart": 158.29999999701977,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 158.29999999701977,
+        "responseEnd": 198.59999999776483,
+        "transferSize": 3328,
+        "encodedBodySize": 3028,
+        "decodedBodySize": 9339,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 985.8999999985099,
+        "domContentLoadedEventStart": 986.0999999977648,
+        "domContentLoadedEventEnd": 986.0999999977648,
+        "domComplete": 1329.5999999977648,
+        "loadEventStart": 1329.7999999970198,
+        "loadEventEnd": 1329.7999999970198,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "low"
+        }
+      },
+      "resources": [
+        {
+          "name": "/assets/manifest-54018b7d.js",
+          "initiatorType": "other",
+          "transferSize": 1007,
+          "encodedBodySize": 707,
+          "decodedBodySize": 4926,
+          "duration": 216.69999999925494
+        },
+        {
+          "name": "/assets/entry.client-9nl---km.js",
+          "initiatorType": "other",
+          "transferSize": 69323,
+          "encodedBodySize": 69023,
+          "decodedBodySize": 223057,
+          "duration": 881.1999999992549
+        },
+        {
+          "name": "/assets/jsx-runtime-CJV-syaO.js",
+          "initiatorType": "other",
+          "transferSize": 40303,
+          "encodedBodySize": 40003,
+          "decodedBodySize": 123380,
+          "duration": 723.3999999985099
+        },
+        {
+          "name": "/assets/root-rNsf95zc.js",
+          "initiatorType": "other",
+          "transferSize": 4589,
+          "encodedBodySize": 4289,
+          "decodedBodySize": 10745,
+          "duration": 307.1000000014901
+        },
+        {
+          "name": "/assets/seo-106bDeJY.js",
+          "initiatorType": "other",
+          "transferSize": 1955,
+          "encodedBodySize": 1655,
+          "decodedBodySize": 3577,
+          "duration": 261
+        },
+        {
+          "name": "/assets/home-GPHaEvhV.js",
+          "initiatorType": "other",
+          "transferSize": 1330,
+          "encodedBodySize": 1030,
+          "decodedBodySize": 3371,
+          "duration": 230.10000000149012
+        },
+        {
+          "name": "/assets/site-footer-C3p3Etir.js",
+          "initiatorType": "other",
+          "transferSize": 1895,
+          "encodedBodySize": 1595,
+          "decodedBodySize": 4273,
+          "duration": 496.0999999977648
+        },
+        {
+          "name": "/assets/project-gallery-C3bQDXDI.js",
+          "initiatorType": "other",
+          "transferSize": 1008,
+          "encodedBodySize": 708,
+          "decodedBodySize": 708,
+          "duration": 598.6000000014901
+        },
+        {
+          "name": "/assets/root-DaYcM7yH.css",
+          "initiatorType": "link",
+          "transferSize": 4067,
+          "encodedBodySize": 3767,
+          "decodedBodySize": 12499,
+          "duration": 458.6000000014901
+        },
+        {
+          "name": "/assets/home-BAGOKPex.css",
+          "initiatorType": "link",
+          "transferSize": 2173,
+          "encodedBodySize": 1873,
+          "decodedBodySize": 6624,
+          "duration": 427.5
+        },
+        {
+          "name": "/assets/project-gallery-DTa6JpGQ.css",
+          "initiatorType": "link",
+          "transferSize": 1100,
+          "encodedBodySize": 800,
+          "decodedBodySize": 800,
+          "duration": 442.30000000074506
+        },
+        {
+          "name": "/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2",
+          "initiatorType": "css",
+          "transferSize": 37232,
+          "encodedBodySize": 36932,
+          "decodedBodySize": 36932,
+          "duration": 617.1999999992549
+        },
+        {
+          "name": "/favicon.svg",
+          "initiatorType": "other",
+          "transferSize": 547,
+          "encodedBodySize": 247,
+          "decodedBodySize": 247,
+          "duration": 187.60000000149012
+        }
+      ],
+      "observedInteractions": [
+        {
+          "path": "/",
+          "name": "keydown",
+          "duration": 16,
+          "interactionId": 4518
+        },
+        {
+          "path": "/contact",
+          "name": "keydown",
+          "duration": 96,
+          "interactionId": 6503
+        },
+        {
+          "path": "/contact",
+          "name": "keypress",
+          "duration": 96,
+          "interactionId": 6503
+        },
+        {
+          "path": "/contact",
+          "name": "click",
+          "duration": 96,
+          "interactionId": 6503
+        },
+        {
+          "path": "/contact",
+          "name": "keyup",
+          "duration": 24,
+          "interactionId": 6503
+        }
+      ],
+      "interactionFlow": "phone menu toggle or desktop Tab; hero CTA keyboard activation; Contact typing and invalid submit",
+      "lcpMs": 980,
+      "transferBytes": 169857
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "run": 3,
+      "lcp": [
+        {
+          "startTime": 948,
+          "size": 136584,
+          "element": "H1",
+          "text": "A place for everything."
+        }
+      ],
+      "shifts": [
+        {
+          "time": 1386.8999999985099,
+          "value": 0.000413704561042524
+        }
+      ],
+      "events": [
+        {
+          "path": "/",
+          "name": "keydown",
+          "duration": 24,
+          "interactionId": 3213
+        }
+      ],
+      "cls": 0.000413704561042524,
+      "navigation": {
+        "name": "http://127.0.0.1:4200/",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 1302.699999999255,
+        "navigationId": 4801,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "gzip",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedRouterSource": "",
+        "workerFinalRouterSource": "",
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 1.5,
+        "domainLookupStart": 1.5,
+        "domainLookupEnd": 1.5,
+        "connectStart": 1.5,
+        "secureConnectionStart": 0,
+        "connectEnd": 1.5,
+        "requestStart": 8.599999997764826,
+        "responseStart": 158.69999999925494,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 158.69999999925494,
+        "responseEnd": 190.09999999776483,
+        "transferSize": 3328,
+        "encodedBodySize": 3028,
+        "decodedBodySize": 9339,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 959.5999999977648,
+        "domContentLoadedEventStart": 959.5999999977648,
+        "domContentLoadedEventEnd": 959.8000000007451,
+        "domComplete": 1302.699999999255,
+        "loadEventStart": 1302.699999999255,
+        "loadEventEnd": 1302.699999999255,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "high"
+        }
+      },
+      "resources": [
+        {
+          "name": "/assets/manifest-54018b7d.js",
+          "initiatorType": "other",
+          "transferSize": 1007,
+          "encodedBodySize": 707,
+          "decodedBodySize": 4926,
+          "duration": 214.90000000223517
+        },
+        {
+          "name": "/assets/entry.client-9nl---km.js",
+          "initiatorType": "other",
+          "transferSize": 69323,
+          "encodedBodySize": 69023,
+          "decodedBodySize": 223057,
+          "duration": 883.5
+        },
+        {
+          "name": "/assets/jsx-runtime-CJV-syaO.js",
+          "initiatorType": "other",
+          "transferSize": 40303,
+          "encodedBodySize": 40003,
+          "decodedBodySize": 123380,
+          "duration": 734.6999999992549
+        },
+        {
+          "name": "/assets/root-rNsf95zc.js",
+          "initiatorType": "other",
+          "transferSize": 4589,
+          "encodedBodySize": 4289,
+          "decodedBodySize": 10745,
+          "duration": 289.3999999985099
+        },
+        {
+          "name": "/assets/seo-106bDeJY.js",
+          "initiatorType": "other",
+          "transferSize": 1955,
+          "encodedBodySize": 1655,
+          "decodedBodySize": 3577,
+          "duration": 257.80000000074506
+        },
+        {
+          "name": "/assets/home-GPHaEvhV.js",
+          "initiatorType": "other",
+          "transferSize": 1330,
+          "encodedBodySize": 1030,
+          "decodedBodySize": 3371,
+          "duration": 227
+        },
+        {
+          "name": "/assets/site-footer-C3p3Etir.js",
+          "initiatorType": "other",
+          "transferSize": 1895,
+          "encodedBodySize": 1595,
+          "decodedBodySize": 4273,
+          "duration": 509
+        },
+        {
+          "name": "/assets/project-gallery-C3bQDXDI.js",
+          "initiatorType": "other",
+          "transferSize": 1008,
+          "encodedBodySize": 708,
+          "decodedBodySize": 708,
+          "duration": 602.5
+        },
+        {
+          "name": "/assets/root-DaYcM7yH.css",
+          "initiatorType": "link",
+          "transferSize": 4067,
+          "encodedBodySize": 3767,
+          "decodedBodySize": 12499,
+          "duration": 444.80000000074506
+        },
+        {
+          "name": "/assets/home-BAGOKPex.css",
+          "initiatorType": "link",
+          "transferSize": 2173,
+          "encodedBodySize": 1873,
+          "decodedBodySize": 6624,
+          "duration": 428.69999999925494
+        },
+        {
+          "name": "/assets/project-gallery-DTa6JpGQ.css",
+          "initiatorType": "link",
+          "transferSize": 1100,
+          "encodedBodySize": 800,
+          "decodedBodySize": 800,
+          "duration": 444.70000000298023
+        },
+        {
+          "name": "/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2",
+          "initiatorType": "css",
+          "transferSize": 37232,
+          "encodedBodySize": 36932,
+          "decodedBodySize": 36932,
+          "duration": 604.6000000014901
+        },
+        {
+          "name": "/favicon.svg",
+          "initiatorType": "other",
+          "transferSize": 547,
+          "encodedBodySize": 247,
+          "decodedBodySize": 247,
+          "duration": 188.39999999850988
+        }
+      ],
+      "observedInteractions": [
+        {
+          "path": "/",
+          "name": "keydown",
+          "duration": 24,
+          "interactionId": 3213
+        },
+        {
+          "path": "/",
+          "name": "keydown",
+          "duration": 32,
+          "interactionId": 3220
+        },
+        {
+          "path": "/",
+          "name": "click",
+          "duration": 32,
+          "interactionId": 3220
+        },
+        {
+          "path": "/",
+          "name": "keyup",
+          "duration": 16,
+          "interactionId": 3220
+        },
+        {
+          "path": "/contact",
+          "name": "keydown",
+          "duration": 72,
+          "interactionId": 2684
+        },
+        {
+          "path": "/contact",
+          "name": "keypress",
+          "duration": 72,
+          "interactionId": 2684
+        },
+        {
+          "path": "/contact",
+          "name": "click",
+          "duration": 72,
+          "interactionId": 2684
+        }
+      ],
+      "interactionFlow": "phone menu toggle or desktop Tab; hero CTA keyboard activation; Contact typing and invalid submit",
+      "lcpMs": 948,
+      "transferBytes": 169857
+    }
+  ],
+  "staticAssets": [
+    {
+      "path": "build/client/404/index.html",
+      "bytes": 6780
+    },
+    {
+      "path": "build/client/404.html",
+      "bytes": 3726
+    },
+    {
+      "path": "build/client/about/index.html",
+      "bytes": 7708
+    },
+    {
+      "path": "build/client/assets/about-DWAF1aQD.js",
+      "bytes": 1302
+    },
+    {
+      "path": "build/client/assets/contact-CED41bgI.js",
+      "bytes": 9820
+    },
+    {
+      "path": "build/client/assets/contact-CVMGCtdC.css",
+      "bytes": 3432
+    },
+    {
+      "path": "build/client/assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2",
+      "bytes": 18228
+    },
+    {
+      "path": "build/client/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2",
+      "bytes": 36932
+    },
+    {
+      "path": "build/client/assets/entry.client-9nl---km.js",
+      "bytes": 223057
+    },
+    {
+      "path": "build/client/assets/home-BAGOKPex.css",
+      "bytes": 6624
+    },
+    {
+      "path": "build/client/assets/home-GPHaEvhV.js",
+      "bytes": 3371
+    },
+    {
+      "path": "build/client/assets/interior-page-D-kLnAKL.css",
+      "bytes": 2645
+    },
+    {
+      "path": "build/client/assets/interior-page-hBGZBGgm.js",
+      "bytes": 1354
+    },
+    {
+      "path": "build/client/assets/jsx-runtime-CJV-syaO.js",
+      "bytes": 123380
+    },
+    {
+      "path": "build/client/assets/manifest-54018b7d.js",
+      "bytes": 4926
+    },
+    {
+      "path": "build/client/assets/not-found-CxPFZuk3.js",
+      "bytes": 1261
+    },
+    {
+      "path": "build/client/assets/not-found-DQNRnpj9.js",
+      "bytes": 60
+    },
+    {
+      "path": "build/client/assets/our-process-Qr0EG4gw.js",
+      "bytes": 1981
+    },
+    {
+      "path": "build/client/assets/project-detail-C1ftu0rH.js",
+      "bytes": 2302
+    },
+    {
+      "path": "build/client/assets/project-gallery-C3bQDXDI.js",
+      "bytes": 708
+    },
+    {
+      "path": "build/client/assets/project-gallery-DTa6JpGQ.css",
+      "bytes": 800
+    },
+    {
+      "path": "build/client/assets/projects-BR_IzYpU.js",
+      "bytes": 1711
+    },
+    {
+      "path": "build/client/assets/root-DaYcM7yH.css",
+      "bytes": 12499
+    },
+    {
+      "path": "build/client/assets/root-rNsf95zc.js",
+      "bytes": 10745
+    },
+    {
+      "path": "build/client/assets/seo-106bDeJY.js",
+      "bytes": 3577
+    },
+    {
+      "path": "build/client/assets/services-BufYMGCX.js",
+      "bytes": 1856
+    },
+    {
+      "path": "build/client/assets/site-footer-C3p3Etir.js",
+      "bytes": 4273
+    },
+    {
+      "path": "build/client/contact/index.html",
+      "bytes": 11027
+    },
+    {
+      "path": "build/client/favicon.svg",
+      "bytes": 247
+    },
+    {
+      "path": "build/client/form-definition.html",
+      "bytes": 788
+    },
+    {
+      "path": "build/client/index.html",
+      "bytes": 9339
+    },
+    {
+      "path": "build/client/our-process/index.html",
+      "bytes": 8216
+    },
+    {
+      "path": "build/client/projects/index.html",
+      "bytes": 7507
+    },
+    {
+      "path": "build/client/robots.txt",
+      "bytes": 26
+    },
+    {
+      "path": "build/client/services/index.html",
+      "bytes": 8381
+    },
+    {
+      "path": "build/client/sitemap.xml",
+      "bytes": 109
+    },
+    {
+      "path": "build/client/_headers",
+      "bytes": 192
+    },
+    {
+      "path": "build/client/__spa-fallback.html",
+      "bytes": 1828
+    }
+  ]
+}

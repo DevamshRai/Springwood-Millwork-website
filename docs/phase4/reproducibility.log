@@ -1,0 +1,131 @@
+Reproduction directory: C:\Users\Devamsh\AppData\Local\Temp\springwood-phase4-repro-bbf27b9c7ea746e392141de0a1a7015b
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: undefined,
+npm warn EBADENGINE   required: { node: '24.x' },
+npm warn EBADENGINE   current: { node: 'v22.16.0', npm: '10.9.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: '@react-router/dev@8.5.1',
+npm warn EBADENGINE   required: { node: '>=22.22.0' },
+npm warn EBADENGINE   current: { node: 'v22.16.0', npm: '10.9.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: '@react-router/node@8.5.1',
+npm warn EBADENGINE   required: { node: '>=22.22.0' },
+npm warn EBADENGINE   current: { node: 'v22.16.0', npm: '10.9.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'react-router@8.5.1',
+npm warn EBADENGINE   required: { node: '>=22.22.0' },
+npm warn EBADENGINE   current: { node: 'v22.16.0', npm: '10.9.2' }
+npm warn EBADENGINE }
+
+added 189 packages in 12s
+
+> typecheck
+> react-router typegen && tsc --noEmit
+
+
+> test
+> node --test app/features/inquiry/*.test.mjs app/content/*.test.mjs app/config/*.test.mjs app/seo.test.mjs
+
+✔ defaults to local simulation and no indexing (1.2715ms)
+✔ staging stays noindex even if indexing approval is accidentally set (0.1594ms)
+✔ production indexing requires both explicit approval and a confirmed origin (0.3849ms)
+✔ rejects unsafe origins, unsupported social assets and nonlocal demo photographs (0.4802ms)
+✔ the public collection contains no invented portfolio records (1.6902ms)
+✔ only approved records become linked projects (0.4111ms)
+✔ rejects duplicate and invalid approved slugs (0.6565ms)
+✔ rejects incomplete copy and undescribed or unreserved photographs (0.2677ms)
+✔ encoding contains only the nine agreed fields and Netlify metadata (15.6563ms)
+✔ local simulation resolves asynchronously without invoking transport (10.1222ms)
+✔ invalid fields and filled honeypot never reach the endpoint (0.5648ms)
+✔ staging sends URL-encoded same-origin POST with abort support (18.9538ms)
+✔ production sends URL-encoded same-origin POST with abort support (0.2923ms)
+✔ HTTP and network failures have generic errors and support manual retry (0.7643ms)
+✔ concurrent submission is rejected before a second request and unlocks after completion (0.3911ms)
+✔ timeout aborts a stalled request, remains bounded, and unlocks retry (11.4563ms)
+✔ accepts a complete estimate with optional fields omitted (1.3072ms)
+✔ rejects blank required values and an unrecognized project type (0.2365ms)
+✔ rejects malformed email addresses (0.1978ms)
+✔ bounds every field and preserves submitted values (0.2104ms)
+✔ local metadata has one noindex directive and no invented URL or image (0.8357ms)
+✔ only approved production enables indexing; staging remains noindex (0.4576ms)
+✔ canonicals normalize route slashes and configured image gets absolute social URLs (0.3545ms)
+✔ unavailable pages always omit canonical and remain noindex in production (0.1198ms)
+✔ robots and sitemap stay closed locally and use only supplied public routes in production (0.9287ms)
+✔ business data contains only verified identity and geography and escapes script-breaking characters (0.7862ms)
+✔ route modules all use the helper and retain unique title/description sources (1.3116ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 230.9466
+
+> build
+> react-router build && node scripts/finalize-static.mjs
+
+Using Vite Environment API
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 133 modules transformed.
+rendering chunks...
+computing gzip size...
+build/client/.vite/manifest.json                                    5.62 kB │ gzip:  0.88 kB
+build/client/assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2   18.22 kB
+build/client/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2       36.93 kB
+build/client/assets/project-gallery-DTa6JpGQ.css                    0.80 kB │ gzip:  0.38 kB
+build/client/assets/interior-page-D-kLnAKL.css                      2.64 kB │ gzip:  0.85 kB
+build/client/assets/contact-kPwnY3H8.css                            3.30 kB │ gzip:  1.12 kB
+build/client/assets/home-BAGOKPex.css                               6.62 kB │ gzip:  1.87 kB
+build/client/assets/root-CQdlJv24.css                              12.52 kB │ gzip:  3.78 kB
+build/client/assets/not-found-DQNRnpj9.js                           0.06 kB │ gzip:  0.07 kB
+build/client/assets/project-gallery-C3bQDXDI.js                     0.70 kB │ gzip:  0.43 kB
+build/client/assets/not-found-CxPFZuk3.js                           1.26 kB │ gzip:  0.66 kB
+build/client/assets/about-DWAF1aQD.js                               1.30 kB │ gzip:  0.61 kB
+build/client/assets/interior-page-hBGZBGgm.js                       1.35 kB │ gzip:  0.49 kB
+build/client/assets/projects-BR_IzYpU.js                            1.71 kB │ gzip:  0.74 kB
+build/client/assets/services-BufYMGCX.js                            1.85 kB │ gzip:  0.72 kB
+build/client/assets/our-process-Qr0EG4gw.js                         1.98 kB │ gzip:  0.86 kB
+build/client/assets/project-detail-C1ftu0rH.js                      2.30 kB │ gzip:  0.95 kB
+build/client/assets/home-GPHaEvhV.js                                3.37 kB │ gzip:  1.03 kB
+build/client/assets/seo-106bDeJY.js                                 3.57 kB │ gzip:  1.65 kB
+build/client/assets/site-footer-C3p3Etir.js                         4.27 kB │ gzip:  1.59 kB
+build/client/assets/contact-ByHpjc0n.js                            10.00 kB │ gzip:  3.73 kB
+build/client/assets/root-EDGf21XW.js                               10.74 kB │ gzip:  4.30 kB
+build/client/assets/jsx-runtime-CJV-syaO.js                       123.38 kB │ gzip: 40.40 kB
+build/client/assets/entry.client-9nl---km.js                      223.05 kB │ gzip: 69.76 kB
+
+✓ built in 1.95s
+vite v8.3.8 building ssr environment for production...
+transforming...
+✓ 34 modules transformed.
+rendering chunks...
+
+✓ 3 assets cleaned from React Router server build.
+build\client\assets\dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2
+build\client\assets\dm-sans-latin-wght-normal-Xz1IZZA0.woff2
+build\server\assets\server-build-B869GmZn.css
+
+computing gzip size...
+build/server/.vite/manifest.json                                   0.87 kB │ gzip:  0.27 kB
+build/server/assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2  18.22 kB
+build/server/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2      36.93 kB
+build/server/assets/server-build-B869GmZn.css                     28.79 kB │ gzip:  7.09 kB
+build/server/index.js                                             61.76 kB │ gzip: 13.54 kB
+
+✓ built in 594ms
+Prerender (html): / -> build\client\index.html
+Prerender (html): /contact -> build\client\contact\index.html
+Prerender (html): /services -> build\client\services\index.html
+Prerender (html): /projects -> build\client\projects\index.html
+Prerender (html): /about -> build\client\about\index.html
+Prerender (html): /our-process -> build\client\our-process\index.html
+Prerender (html): /404 -> build\client\404\index.html
+Prerender (html): SPA Fallback -> build\client\__spa-fallback.html
+Static 404 document generated with native navigation and no route-specific script payload.
+Release output prepared: local, indexing disabled, inquiries local.
+PASS clean lockfile install, typecheck, tests and build in isolated copy.

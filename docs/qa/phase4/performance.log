@@ -1,0 +1,8 @@
+ENV {"origin":"http://127.0.0.1:4200/","browser":"158.0.4370.45","node":"v24.22.3"}
+{"viewport":{"width":390,"height":844},"run":1,"lcpMs":896,"cls":0,"transferBytes":169857,"measuredEventDurationsMs":[48,48,48,32,96,96,96,32]}
+{"viewport":{"width":390,"height":844},"run":2,"lcpMs":892,"cls":0,"transferBytes":169857,"measuredEventDurationsMs":[104,104,104,88,16,16,16,128,128,128,72]}
+{"viewport":{"width":390,"height":844},"run":3,"lcpMs":924,"cls":0,"transferBytes":169857,"measuredEventDurationsMs":[80,80,80,72,16,16,16,104,104,104,24]}
+{"viewport":{"width":1440,"height":900},"run":1,"lcpMs":1000,"cls":0.000413704561042524,"transferBytes":169857,"measuredEventDurationsMs":[16,72,72,72]}
+{"viewport":{"width":1440,"height":900},"run":2,"lcpMs":980,"cls":0.000413704561042524,"transferBytes":169857,"measuredEventDurationsMs":[16,96,96,96,24]}
+{"viewport":{"width":1440,"height":900},"run":3,"lcpMs":948,"cls":0.000413704561042524,"transferBytes":169857,"measuredEventDurationsMs":[24,32,32,16,72,72,72]}
+PASS owned browser process cleanup

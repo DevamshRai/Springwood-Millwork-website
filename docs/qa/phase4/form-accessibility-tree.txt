@@ -1,0 +1,31 @@
+- paragraph: Complete the fields marked required.
+- paragraph: Local simulation. Use sample information. Nothing is sent or saved.
+- group:
+  - text: Name (required)
+  - textbox "Name (required)": Synthetic revised
+  - text: Company (required)
+  - textbox "Company (required)": Synthetic homeowner
+  - paragraph: Homeowners can enter Homeowner
+  - text: Email (required)
+  - textbox "Email (required)": synthetic-phase4@example.invalid
+  - text: Phone
+  - textbox "Phone"
+  - text: Project name (required)
+  - textbox "Project name (required)": Synthetic QA project
+  - text: Project location
+  - textbox "Project location"
+  - text: Project type (required)
+  - combobox "Project type (required)":
+    - option "Choose a project type"
+    - option "Custom cabinetry" [selected]
+    - option "Architectural millwork"
+    - option "Installation"
+    - option "Residential kitchens"
+    - option "Reception desks and counters"
+    - option "Other"
+  - text: Desired timeline / tender closing
+  - textbox "Desired timeline / tender closing"
+  - text: Brief project description / scope (required)
+  - textbox "Brief project description / scope (required)": Synthetic browser fixture only. No actual inquiry.
+  - button "Check estimate details"
+- status

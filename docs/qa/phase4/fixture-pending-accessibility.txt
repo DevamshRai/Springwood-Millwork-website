@@ -1,0 +1,32 @@
+- paragraph: Complete the fields marked required.
+- paragraph: Staging test. Use synthetic information only. Live receipt and notification delivery are unverified.
+- group:
+  - text: Name (required)
+  - textbox "Name (required)" [disabled]: Synthetic Phase 4
+  - text: Company (required)
+  - textbox "Company (required)" [disabled]: Synthetic homeowner
+  - paragraph: Homeowners can enter Homeowner
+  - text: Email (required)
+  - textbox "Email (required)" [disabled]: synthetic-phase4@example.invalid
+  - text: Phone
+  - textbox "Phone" [disabled]
+  - text: Project name (required)
+  - textbox "Project name (required)" [disabled]: Synthetic QA project
+  - text: Project location
+  - textbox "Project location" [disabled]
+  - text: Project type (required)
+  - combobox "Project type (required)" [disabled]:
+    - option "Choose a project type" [disabled]
+    - option "Custom cabinetry" [disabled] [selected]
+    - option "Architectural millwork" [disabled]
+    - option "Installation" [disabled]
+    - option "Residential kitchens" [disabled]
+    - option "Reception desks and counters" [disabled]
+    - option "Other" [disabled]
+  - text: Desired timeline / tender closing
+  - textbox "Desired timeline / tender closing" [disabled]
+  - text: Brief project description / scope (required)
+  - textbox "Brief project description / scope (required)" [disabled]: Synthetic browser fixture only. No actual inquiry.
+  - button "Sending…" [disabled]
+- status:
+  - paragraph: Submitting your inquiry. Please wait.

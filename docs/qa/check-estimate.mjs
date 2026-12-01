@@ -121,7 +121,7 @@ try {
     });
 
     if (width !== 320) {
-      const submit = page.getByRole("button", { name: /estimate|submit|preview/i });
+      const submit = page.locator('.estimate-form button[type="submit"]');
       await submit.scrollIntoViewIfNeeded();
       const before = await snapshotStorage(page);
       const requests = await watchRequests(page);
@@ -151,10 +151,10 @@ try {
         assert.equal(await name.inputValue(), "Springwood QA Sample");
         await email.fill("springwood-qa@example.invalid");
         await submit.click();
-        const success = page.getByRole("status").filter({ hasText: /preview|sample|success|saved|sent/i });
+        const success = page.getByRole("status").filter({ hasText: /Estimate details passed the preview check/i });
         await success.waitFor();
         assert.match(await success.innerText(), /preview|sample|local/i);
-        await submit.click();
+        assert.equal(await submit.isEnabled(), false);
         assert.equal(await success.count(), 1);
         assert.equal(page.url(), contact);
         assert.deepEqual(await snapshotStorage(page), before);
@@ -186,11 +186,11 @@ try {
     await waitForPageReady(page);
     await page.getByRole("heading", { level: 1, name: "Request an estimate" }).waitFor();
     assert.equal(await page.locator('meta[name="robots"]').getAttribute("content"), "noindex");
-    const submit = page.getByRole("button", { name: /estimate|submit|preview/i });
+    const submit = page.locator('.estimate-form button[type="submit"]');
     const requests = await watchRequests(page);
     assert.equal(await submit.isEnabled(), false);
     assert.equal(await field(page, "name").isEnabled(), false);
-    await page.getByText("Enable JavaScript to try the local estimate form.").waitFor();
+    await page.getByText("Enable JavaScript to use the estimate form.").waitFor();
     assert.equal(page.url(), contact);
     assert.deepEqual(requests, []);
     await closePage(page);

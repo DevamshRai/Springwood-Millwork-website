@@ -1,0 +1,19 @@
+{
+  "origin": "http://127.0.0.1:4200/",
+  "browser": "158.0.4370.45",
+  "node": "v24.22.3",
+  "results": [
+    {
+      "label": "default local form validation, loading, success, edit reset, no POST or persistence",
+      "passed": true
+    },
+    {
+      "label": "no-JavaScript local visitor form disables every data control and submit",
+      "passed": true
+    },
+    {
+      "label": "local release SEO files and inert exact-field static inquiry definition",
+      "passed": true
+    }
+  ]
+}
