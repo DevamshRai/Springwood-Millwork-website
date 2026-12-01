@@ -4,6 +4,42 @@ Reviewed November 11, 2026 for Springwood Millwork. The reference is a Calgary c
 
 **Observed** describes a rendered page or an interaction exercised in a browser. **Measured** describes browser dimensions and computed style values. **Estimated** describes visual judgments from a capture. **Proposed** describes a Springwood design choice.
 
+## Three-viewport homepage inspection
+
+Chrome 157 through Playwright loaded the public homepage at the three specified CSS viewport sizes. All three requests returned HTTP 200. The first-load captures show the cream introductory animation. The settled captures show the first viewport after it clears. The full-page captures follow a pass through the page to trigger lazy loading and reveals. The rotating photographs can differ across captures. [AB Millwork homepage](https://abmillwork.com/)
+
+| Viewport | First load | Settled viewport | Full page |
+| --- | --- | --- | --- |
+| 1440 × 900 | [Initial](reference-screenshots/ab-home-1440x900-initial.png) | [Hero](reference-screenshots/ab-home-1440x900-viewport.png) | [Full page](reference-screenshots/ab-home-1440x900-full.png) |
+| 768 × 1024 | [Initial](reference-screenshots/ab-home-768x1024-initial.png) | [Hero](reference-screenshots/ab-home-768x1024-viewport.png) | [Full page](reference-screenshots/ab-home-768x1024-full.png) |
+| 390 × 844 | [Initial](reference-screenshots/ab-home-390x844-initial.png) | [Hero](reference-screenshots/ab-home-390x844-viewport.png) | [Full page](reference-screenshots/ab-home-390x844-full.png) |
+
+| Computed layout or type | 1440 × 900 | 768 × 1024 | 390 × 844 |
+| --- | --- | --- | --- |
+| Hero width and height | 1440 × 900 | 768 × 942 | 390 × 776 |
+| Hero copy padding, top / sides / bottom | 120 / 67.68 / 129.6 px | 100 / 18 / 34 px | 100 / 18 / 34 px |
+| H1 origin, x / y | 68 / 385 px | 18 / 693 px | 18 / 548 px |
+| H1 size / line height / tracking | 129.6 / 106.27 / −9.72 px | 70 / 61.60 / −4.34 px | 58.5 / 51.48 / −3.63 px |
+| Intro heading size / line height | 108 / 95.04 px | 58 / 54.52 px | 48.75 / 45.83 px |
+| Featured heading size / line height | 108 / 92.88 px | 58 / 53.36 px | 48.75 / 44.85 px |
+| Final heading size / line height | 122.4 / 100.37 px | 66 / 58.08 px | 54.6 / 48.05 px |
+| Header height | 84 px | 68 px | 68 px |
+| Header controls visible in capture | Inline navigation and inquiry link | Inline navigation, inquiry link and menu trigger | Menu trigger |
+| Intro columns / vertical padding | 290 and 871 px / 216 px | 732 px / 66 px | 354 px / 66 px |
+| Featured outer grid columns / vertical padding | 714 and 561 px / 170 px | 732 px / 64 px | 354 px / 64 px |
+| Company, stats, process vertical padding | 86, 64, 98 px | 58, 58, 58 px | 58, 58, 58 px |
+| Footer wrapper width / height | 1328 / 636 px | 691 / 1271 px | 351 / 1003 px |
+
+**Measured palette and type.** The hero, featured work and final section have a computed `#101111` base. The page, company and process use `#F2EFE6`. The proof strip uses `#D8D2C5`, statistics use `#17191B`, and the footer has a `#F6F4ED` base. The scrolled header uses `rgba(241, 238, 230, 0.97)`. Hero type is white with a red accent `#FF5459`. The closing action changes from `#EC2229` to `#FF3037` on hover. The H1 requests DM Sans at weight 500, with an italic Georgia accent at weight 400.
+
+**Measured scroll behavior.** The reference header is fixed. At the page top it has a transparent background. A downward wheel movement to y=1300 hides it with a translation of −105 px at 1440 px and −85 px at 768 and 390 px. An upward movement to y=950 reveals it at top 0 with a near-opaque cream background. The computed header transition uses 380 ms for movement and 300 ms for colour-related changes.
+
+**Measured hover.** The desktop lead project card scales its photograph to approximately 1.035× with a 750 ms transform transition. The closing inquiry action moves up 5 px and brightens in a 300 ms transition. The project index text link retains its sampled colour, background and border on hover.
+
+**Measured hero rotation.** Three background photographs fill the hero with centred cover crops and a dark scrim. Each scene has an 18 s animation with delays of 0, 6 and 12 s. On one desktop run, sampled at roughly 250 ms intervals after the first capture, the first outgoing fade was detectable at +4.80 s and the next at +10.88 s. The second image was fully opaque by +6.83 s. The readout appears on desktop and is hidden at the two smaller sampled widths. The hero contained no links, buttons or explicitly focusable controls during inspection. The readout serves as an indicator. In Chromium with reduced motion emulated, all three scene animations and the header transition computed to zero duration.
+
+**Measured navigation thresholds.** A one-pixel width sweep from 750 to 801 px showed the menu alone through 760 px, both menu and inline navigation from 761 to 780 px, and inline navigation alone from 781 px. The 390 px capture also shows the menu alone. The 42 × 42 px menu trigger opens a native disclosure at both sampled smaller viewports. Pressing Escape left the disclosure open in these checks. [Tablet menu](reference-screenshots/ab-home-768x1024-menu.png) · [Phone menu](reference-screenshots/ab-home-390x844-menu.png)
+
 ## Browser captures
 
 The JPGs record rendered browser pages for reference research.
@@ -62,7 +98,7 @@ Values are CSS pixels from Chromium at 1440 × 900 and 390 × 844. Dimensions ro
 
 **Measured colors.** Hero and featured-work background `#101111`, light company and delivery sections `#F2EFE6`, dark statistics section `#17191B`, pale gallery section `#E7E2D6`, hero foreground `#FFFFFF`, hero accent `#FF5459`, and the desktop inquiry button `#EC2229`.
 
-**Measured navigation.** The 390 px home menu button is 42 × 42 px, 13 px from the top. The corresponding button on the three interior routes is 44 × 44 px. At 1440 px the row of desktop navigation links is about 316 × 21 px, starting at y 32. The homepage uses the hamburger at 390 px and shows the desktop navigation at 800 px. Checks near 768 px differed between rendered geometry and role queries during viewport changes, so the exact switch point remains unverified.
+**Measured navigation.** The 390 px home menu button is 42 × 42 px, 13 px from the top. The corresponding button on the three interior routes is 44 × 44 px. At 1440 px the row of desktop navigation links is about 316 × 21 px, starting at y 32. The width sweep in the three-viewport inspection resolved the overlap near 768 px.
 
 ## Springwood application
 
@@ -70,4 +106,4 @@ Values are CSS pixels from Chromium at 1440 × 900 and 390 × 844. Dimensions ro
 
 ## Verification limits
 
-Touch swipe, complete keyboard coverage, reduced motion, and submission were outside this pass. Some portfolio image slots were still resolving in the first browser observation. The initial desktop view exposed a horizontal scrollbar, while the measured 1440 px desktop and 390 px mobile Chromium captures showed no excess document width.
+Touch swipe, complete keyboard coverage, and form submission were outside the audit. Some portfolio image slots were still resolving in the first browser observation. The initial desktop view exposed a horizontal scrollbar, while the measured 1440 px desktop and 390 px mobile Chromium captures showed no excess document width.

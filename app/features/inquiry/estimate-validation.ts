@@ -10,7 +10,10 @@ export const projectTypes = [
 export type EstimateValues = {
   name: string;
   email: string;
+  company: string;
+  projectName: string;
   municipality: string;
+  timeline: string;
   projectType: string;
   details: string;
   phone: string;
@@ -30,7 +33,8 @@ export function validateEstimate(values: EstimateValues): EstimateErrors {
     errors.email = "Enter an email address such as name@example.com.";
   }
 
-  if (!values.municipality.trim()) errors.municipality = "Enter the project municipality.";
+  if (!values.company.trim()) errors.company = "Enter your company name or write Homeowner.";
+  if (!values.projectName.trim()) errors.projectName = "Enter the project name.";
   if (!projectTypes.includes(values.projectType)) errors.projectType = "Choose a project type.";
   if (!values.details.trim()) errors.details = "Describe what you would like made or installed.";
 

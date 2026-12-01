@@ -7,19 +7,25 @@ import "./estimate-form.css";
 const emptyEstimate: EstimateValues = {
   name: "",
   email: "",
+  company: "",
+  projectName: "",
   municipality: "",
+  timeline: "",
   projectType: "",
   details: "",
   phone: "",
 };
 
 const fields = [
-  { key: "name", label: "Name", type: "text", autoComplete: "name" },
-  { key: "email", label: "Email", type: "email", autoComplete: "email" },
-  { key: "municipality", label: "Project municipality", type: "text" },
-  { key: "projectType", label: "Project type", type: "select" },
-  { key: "details", label: "Project details", type: "textarea" },
-  { key: "phone", label: "Phone (optional)", type: "tel", autoComplete: "tel" },
+  { key: "name", label: "Name", type: "text", autoComplete: "name", required: true },
+  { key: "company", label: "Company", type: "text", autoComplete: "organization", required: true, placeholder: "Homeowners can enter Homeowner" },
+  { key: "email", label: "Email", type: "email", autoComplete: "email", required: true },
+  { key: "phone", label: "Phone", type: "tel", autoComplete: "tel" },
+  { key: "projectName", label: "Project name", type: "text", required: true },
+  { key: "municipality", label: "Project location", type: "text" },
+  { key: "projectType", label: "Project type", type: "select", required: true },
+  { key: "timeline", label: "Desired timeline / tender closing", type: "text" },
+  { key: "details", label: "Brief project description / scope", type: "textarea", required: true },
 ] as const;
 
 const subscribe = () => () => {};
@@ -49,7 +55,7 @@ export function EstimateForm() {
 
   return (
     <form ref={form} className="estimate-form" noValidate autoComplete="off" onSubmit={submit}>
-      <p>All fields are required except phone. Use sample details for this preview.</p>
+      <p>Complete the fields marked required.</p>
       {!ready && <p>Enable JavaScript to try the local estimate form.</p>}
       <fieldset disabled={!ready}>
         {fields.map((field) => {
@@ -60,7 +66,7 @@ export function EstimateForm() {
           const control = {
             id,
             value: values[key],
-            required: key !== "phone",
+            required: "required" in field,
             "aria-invalid": error ? true : undefined,
             "aria-describedby": error ? `${id}-error` : undefined,
             onChange: (event: { currentTarget: { value: string } }) => {
@@ -71,8 +77,8 @@ export function EstimateForm() {
           };
 
           return (
-            <div className="estimate-form__field" key={key}>
-              <label htmlFor={id}>{label}</label>
+            <div className={type === "textarea" ? "estimate-form__field estimate-form__field--wide" : "estimate-form__field"} key={key}>
+              <label htmlFor={id}>{label} {"required" in field && <span>(required)</span>}</label>
               {type === "select" ? (
                 <select {...control}>
                   <option value="">Choose a project type</option>
@@ -83,7 +89,7 @@ export function EstimateForm() {
               ) : type === "textarea" ? (
                 <textarea {...control} rows={5} />
               ) : (
-                <input {...control} type={type} autoComplete={"autoComplete" in field ? field.autoComplete : undefined} />
+                <input {...control} type={type} placeholder={"placeholder" in field ? field.placeholder : undefined} autoComplete={"autoComplete" in field ? field.autoComplete : undefined} />
               )}
               {error && <p id={`${id}-error`} className="estimate-form__error">{error}</p>}
             </div>

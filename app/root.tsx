@@ -1,9 +1,8 @@
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 import type { ReactNode } from "react";
-import "@fontsource-variable/instrument-sans";
-import "@fontsource/instrument-serif/latin-400.css";
-import "@fontsource/instrument-serif/latin-400-italic.css";
+import "@fontsource-variable/dm-sans";
 import "./styles.css";
+import "./brand.css";
 
 export function Layout({ children }: { children: ReactNode }) {
   return (

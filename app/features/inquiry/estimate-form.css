@@ -15,21 +15,24 @@
 }
 
 .estimate-form label {
-  font-weight: 650;
+  font-size: 0.75rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
 }
 
 .estimate-form :is(input, select, textarea) {
   width: 100%;
-  min-height: 2.75rem;
+  min-height: 3.25rem;
   padding: 0.625rem 0.75rem;
-  border: 1px solid var(--muted);
-  border-radius: 0.125rem;
-  color: var(--ink);
-  background: var(--white);
+  border: 1px solid var(--home-muted);
+  color: var(--home-dark);
+  background: var(--home-white);
   font: inherit;
 }
 
 .estimate-form textarea {
+  min-height: 10rem;
   resize: vertical;
 }
 
@@ -41,18 +44,21 @@
   color: #8a2820;
 }
 
-.estimate-form__submit {
+.estimate-form .estimate-form__submit {
   justify-self: start;
-  color: var(--white);
-  background: var(--pine);
+  min-height: 3.25rem;
+  border-radius: 999px;
+  color: var(--home-white);
+  background: var(--brand-accent);
 }
 
-.estimate-form__submit:hover {
-  background: var(--ink);
+.estimate-form .estimate-form__submit:hover {
+  border-color: transparent;
+  background: var(--home-action-hover);
 }
 
-.estimate-form__submit:focus-visible {
-  outline-color: var(--pine);
+.estimate-form .estimate-form__submit:focus-visible {
+  outline-color: var(--home-dark);
 }
 
 .estimate-form fieldset:disabled {
@@ -61,6 +67,17 @@
 
 .estimate-form__status p {
   padding: 0.75rem 1rem;
-  border-left: 3px solid var(--pine);
-  background: var(--white);
+  border-inline-start: 3px solid var(--home-dark);
+  background: var(--home-cream);
 }
+
+@media (min-width: 560px) {
+  .estimate-form fieldset {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.estimate-form__field--wide { grid-column: 1 / -1; }
+
+.estimate-form__status:empty { margin-block-start: -1.25rem; }

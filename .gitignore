@@ -5,3 +5,6 @@ build/
 playwright-report/
 test-results/
 .env*
+
+/.tools/rtk/
+/.tools/hallmark-browser/

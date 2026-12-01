@@ -1,0 +1,39 @@
+.project-gallery-empty {
+  max-width: 43ch;
+  border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  padding-top: 1rem;
+}
+
+.project-gallery {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+
+.project-gallery li {
+  grid-column: span 2;
+}
+
+.project-gallery li:nth-child(4n + 1), .project-gallery li:nth-child(4n + 4) {
+  grid-column: span 3;
+}
+
+.project-gallery li:only-child {
+  grid-column: 1 / -1;
+}
+
+.project-gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+}
+
+.project-gallery figcaption { padding-top: 0.875rem; }
+.project-gallery figcaption p { margin-bottom: 0.3rem; font-size: 0.875rem; }
+.project-gallery a { text-decoration: underline; text-underline-offset: 0.2em; }
+
+@media (max-width: 640px) {
+  .project-gallery { grid-template-columns: minmax(0, 1fr); }
+  .project-gallery li:nth-child(n) { grid-column: auto; }
+}

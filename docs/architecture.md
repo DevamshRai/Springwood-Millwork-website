@@ -46,7 +46,7 @@ Framework Mode adds route registration and a build configuration, but handles st
 
 ## Estimate inquiries
 
-Proposed required fields are name, email, project municipality, project type and project details. Phone is optional. Confirm the labels and any timeline or budget field with the owner. Defer attachments and street addresses.
+The Contact preview requires name, company, email, project name, project type and scope. Homeowners can enter Homeowner in the company field. Phone, project location and desired timeline or tender closing are optional. The preview has no file upload or live delivery. The city-level OpenStreetMap embed below the form shows Toronto and does not identify a street address.
 
 Use Netlify Forms as the proposed first release workflow. Publish a static HTML form definition in the build output with the exact form and field names used by React. Submit URL-encoded data to a real same-origin path and treat non-success responses as failures. Enable a honeypot and use Netlify’s built-in spam handling. Preserve input and support retry on errors, prevent duplicate in-flight sends, and announce progress and outcome to assistive technology. Provide an approved contact fallback. A success response acknowledges the submission attempt accepted by the endpoint. Verify actual receipt separately through the dashboard and approved notification workflow.
 

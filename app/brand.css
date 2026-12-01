@@ -1,0 +1,129 @@
+/* Hallmark: custom, Material and Craftsmanship */
+/* Critique: Let the room and its woodwork establish the palette and scale. */
+.springwood-site {
+  --home-cream: #e8d5b8;
+  --home-footer: #cfb38e;
+  --home-dark: #2b1a12;
+  --home-charcoal: #38251a;
+  --home-white: #fff8eb;
+  --brand-accent: #744122;
+  --home-action-hover: #59301a;
+  --home-accent: #cfb38e;
+  --home-muted: #554331;
+  --home-rule: #a4896d;
+  --home-dark-rule: #8c7058;
+  --home-capability: #cfb38e;
+  --home-scroll-header: #e8d5b8f7;
+  --home-gutter: clamp(18px, 4.7vw, 68px);
+  --home-display: "DM Sans Variable", system-ui, sans-serif;
+  --brand-serif: Georgia, serif;
+  --gutter: var(--home-gutter);
+  --paper: var(--home-cream);
+  --white: var(--home-white);
+  --ink: var(--home-dark);
+  --display: var(--home-display);
+  position: relative;
+  background: var(--home-cream);
+  color: var(--home-dark);
+  font-family: var(--home-display);
+}
+
+html, body { overflow-x: clip; }
+
+.springwood-site :is(h1, h2, h3) {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.springwood-site .container {
+  width: min(calc(100% - 2 * var(--home-gutter)), 1440px);
+  max-width: none;
+}
+
+.springwood-site .home-header {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  color: var(--home-white);
+  background: transparent;
+  transition: transform 380ms ease, background-color 300ms ease, color 300ms ease;
+}
+.springwood-site .home-header[data-scroll-state="shown"], .springwood-site .home-header[data-scroll-state="hidden"] {
+  position: fixed;
+  background: var(--home-scroll-header);
+  color: var(--home-dark);
+}
+.springwood-site .home-header[data-scroll-state="hidden"]:not(:focus-within):not(:has(.mobile-menu[open])) {
+  transform: translateY(-105%);
+}
+.springwood-site .home-header:focus-within { transition: none; }
+.springwood-site .header-layout { min-height: 84px; }
+.springwood-site .wordmark span:first-child { font-weight: 750; letter-spacing: -0.07em; }
+.springwood-site .wordmark span:last-child { font-weight: 600; }
+.springwood-site .skip-link { color: var(--home-dark); }
+.springwood-site .desktop-nav {
+  gap: clamp(1.1rem, 2.7vw, 3rem);
+  margin-inline-start: auto;
+  font-weight: 620;
+}
+.home-action {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2em;
+  padding: 0.75rem 1.15rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--brand-accent);
+  color: var(--home-white);
+  font-size: 0.875rem;
+  font-weight: 750;
+  line-height: 1.25;
+  text-align: start;
+  transition: background-color 300ms ease, transform 300ms ease;
+}
+.home-action:hover { background: var(--home-action-hover); transform: translateY(-5px); }
+.home-action:focus-visible { outline-color: var(--home-dark); }
+.home-hero .home-action:focus-visible, .home-estimate .home-action:focus-visible,
+.home-header[data-scroll-state="top"] .home-action:focus-visible { outline-color: var(--home-white); }
+.home-action span { flex: none; }
+
+
+.home-footer { background: var(--home-footer); }
+.home-footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 1.5rem; padding-block: clamp(2.4rem, 5vw, 5rem); }
+.home-footer-grid p { margin-top: 0.7rem; color: var(--home-muted); font-size: 0.875rem; }
+.home-footer-grid nav { display: grid; align-content: start; justify-items: start; }
+.home-footer-grid nav a, .home-footer-contact > a { display: inline-flex; align-items: center; min-height: 44px; gap: 0.4em; font-weight: 650; }
+.home-footer a:hover { text-decoration: underline; }
+.home-footer-end { border-top: 1px solid var(--home-rule); padding-block: 1rem; color: var(--home-muted); font-size: 0.8125rem; }
+
+.springwood-site .home-header[data-variant="light"] {
+  position: relative;
+  background: var(--home-cream);
+  color: var(--home-dark);
+  border-bottom: 1px solid var(--home-rule);
+}
+
+.springwood-site .home-header[data-variant="light"] .home-action:focus-visible {
+  outline-color: var(--home-dark);
+}
+
+@media (max-width: 800px) {
+  .springwood-site { --home-gutter: 18px; }
+  .springwood-site .header-layout { min-height: 68px; }
+  .springwood-site .header-estimate { display: none; }
+  .springwood-site .mobile-menu summary { border: 1px solid currentColor; border-radius: 999px; padding-inline: 0.8rem; }
+  .springwood-site .mobile-menu nav { max-height: calc(100svh - 68px); overflow: auto; color: var(--home-dark); }
+  .springwood-site .mobile-menu nav a:last-child { color: var(--brand-accent); font-weight: 750; }
+}
+
+@media (max-width: 640px) {
+  .home-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-footer-grid > :first-child { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .springwood-site .home-header, .home-action { transition: none; }
+  .home-action:hover { transform: none; }
+}

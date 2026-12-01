@@ -1,0 +1,808 @@
+{
+  "summary": {
+    "fails": 68,
+    "reflex": 13,
+    "warns": 7,
+    "waived": 0,
+    "rejected": 0,
+    "answered": 0,
+    "dismissed": 0,
+    "notes": 0,
+    "files": 14,
+    "render": "ran"
+  },
+  "findings": [
+    {
+      "gate": "20",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\brand.css",
+      "line": 1,
+      "evidence": "no Hallmark stamp on the first non-empty line of any CSS",
+      "fix": "The stamp comment is line 1 of the CSS; only @charset may precede it"
+    },
+    {
+      "gate": "20",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\components\\project-gallery.css",
+      "line": 1,
+      "evidence": "no Hallmark stamp on the first non-empty line of any CSS",
+      "fix": "The stamp comment is line 1 of the CSS; only @charset may precede it"
+    },
+    {
+      "gate": "20",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\features\\inquiry\\estimate-form.css",
+      "line": 1,
+      "evidence": "no Hallmark stamp on the first non-empty line of any CSS",
+      "fix": "The stamp comment is line 1 of the CSS; only @charset may precede it"
+    },
+    {
+      "gate": "20",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\routes\\contact.css",
+      "line": 1,
+      "evidence": "no Hallmark stamp on the first non-empty line of any CSS",
+      "fix": "The stamp comment is line 1 of the CSS; only @charset may precede it"
+    },
+    {
+      "gate": "26a",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\components\\project-gallery.css",
+      "line": 1,
+      "evidence": "no :focus-visible styling anywhere",
+      "fix": "A focus ring at 3:1 or better, instant"
+    },
+    {
+      "gate": "26a",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\routes\\contact.css",
+      "line": 1,
+      "evidence": "no :focus-visible styling anywhere",
+      "fix": "A focus ring at 3:1 or better, instant"
+    },
+    {
+      "gate": "30a",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\components\\home-slideshow.tsx",
+      "line": 89,
+      "evidence": "emoji passed as an icon: ▶",
+      "fix": "One icon library, a custom SVG, or the word alone"
+    },
+    {
+      "gate": "34",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\brand.css",
+      "line": 1,
+      "evidence": "no overflow-x: clip on html and body",
+      "fix": "overflow-x: clip on both html and body"
+    },
+    {
+      "gate": "38i",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\routes\\home.tsx",
+      "line": 32,
+      "evidence": "<em>/<i> inside <h1>",
+      "fix": "Roman headers; emphasis via weight or accent"
+    },
+    {
+      "gate": "38i",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\routes\\home.tsx",
+      "line": 56,
+      "evidence": "<em>/<i> inside <h2>",
+      "fix": "Roman headers; emphasis via weight or accent"
+    },
+    {
+      "gate": "38i",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\routes\\home.tsx",
+      "line": 87,
+      "evidence": "<em>/<i> inside <h2>",
+      "fix": "Roman headers; emphasis via weight or accent"
+    },
+    {
+      "gate": "38i",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\routes\\home.tsx",
+      "line": 96,
+      "evidence": "<em>/<i> inside <h2>",
+      "fix": "Roman headers; emphasis via weight or accent"
+    },
+    {
+      "gate": "38i",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\routes\\home.tsx",
+      "line": 110,
+      "evidence": "<em>/<i> inside <h2>",
+      "fix": "Roman headers; emphasis via weight or accent"
+    },
+    {
+      "gate": "39a",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\features\\inquiry\\estimate-form.css",
+      "line": 60,
+      "evidence": "disabled via opacity alone on .estimate-form fieldset:disabled",
+      "fix": "Three disabled channels: fill, ink and cursor, plus the disabled attribute"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\brand.css",
+      "line": 2,
+      "evidence": "colour literal #f2efe6 outside tokens (--home-cream on .springwood-site)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\brand.css",
+      "line": 3,
+      "evidence": "colour literal #f6f4ed outside tokens (--home-footer on .springwood-site)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\brand.css",
+      "line": 4,
+      "evidence": "colour literal #101111 outside tokens (--home-dark on .springwood-site)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\brand.css",
+      "line": 5,
+      "evidence": "colour literal #17191b outside tokens (--home-charcoal on .springwood-site)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\brand.css",
+      "line": 6,
+      "evidence": "colour literal #fff outside tokens (--home-white on .springwood-site)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\brand.css",
+      "line": 7,
+      "evidence": "colour literal #ec2229 outside tokens (--home-red on .springwood-site)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\brand.css",
+      "line": 8,
+      "evidence": "colour literal #cc1d26 outside tokens (--home-action-red on .springwood-site)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\brand.css",
+      "line": 9,
+      "evidence": "colour literal #a91a20 outside tokens (--home-action-hover on .springwood-site)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\brand.css",
+      "line": 10,
+      "evidence": "colour literal #ff5459 outside tokens (--home-accent on .springwood-site)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\brand.css",
+      "line": 11,
+      "evidence": "colour literal #55534d outside tokens (--home-muted on .springwood-site)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\brand.css",
+      "line": 12,
+      "evidence": "colour literal #cbc6b9 outside tokens (--home-rule on .springwood-site)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\brand.css",
+      "line": 13,
+      "evidence": "colour literal #4d4f4e outside tokens (--home-dark-rule on .springwood-site)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\brand.css",
+      "line": 14,
+      "evidence": "colour literal #d8d2c5 outside tokens (--home-capability on .springwood-site)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\brand.css",
+      "line": 15,
+      "evidence": "colour literal rgba(241, 238, 230, 0.97) outside tokens (--home-scroll-header on .springwood-site)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\features\\inquiry\\estimate-form.css",
+      "line": 36,
+      "evidence": "colour literal #8a2820 outside tokens (border-color on .estimate-form [aria-invalid=…)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\features\\inquiry\\estimate-form.css",
+      "line": 40,
+      "evidence": "colour literal #8a2820 outside tokens (color on .estimate-form__error)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\routes\\home.css",
+      "line": 5,
+      "evidence": "font-family literal \"Georgia, serif\" on .springwood-home h1 em, .springwood-home h2 em",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\routes\\home.css",
+      "line": 25,
+      "evidence": "colour literal #0c0e0dc9 outside tokens (background on .home-hero::after)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\routes\\home.css",
+      "line": 25,
+      "evidence": "colour literal #0d0e0ede outside tokens (background on .home-hero::after)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\routes\\home.css",
+      "line": 25,
+      "evidence": "colour literal #101111a8 outside tokens (background on .home-hero::after)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\routes\\home.css",
+      "line": 25,
+      "evidence": "colour literal #10111128 outside tokens (background on .home-hero::after)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\routes\\home.css",
+      "line": 25,
+      "evidence": "colour literal #101111dd outside tokens (background on .home-hero::after)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\routes\\home.css",
+      "line": 27,
+      "evidence": "colour literal #343633 outside tokens (background on .home-hero--still)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\routes\\home.css",
+      "line": 60,
+      "evidence": "colour literal #ffffff95 outside tokens (border on .home-carousel-tools button)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\routes\\home.css",
+      "line": 64,
+      "evidence": "colour literal #1011118a outside tokens (background on .home-carousel-tools button)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\routes\\home.css",
+      "line": 94,
+      "evidence": "colour literal #e7e2d6 outside tokens (background on .home-company)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\routes\\home.css",
+      "line": 104,
+      "evidence": "colour literal #101111c4 outside tokens (background on .home-estimate--demo::before)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\routes\\home.css",
+      "line": 115,
+      "evidence": "colour literal #0c0e0dc9 outside tokens (background on .home-hero::after)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\routes\\home.css",
+      "line": 115,
+      "evidence": "colour literal #0c0e0d12 outside tokens (background on .home-hero::after)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\routes\\home.css",
+      "line": 115,
+      "evidence": "colour literal #1011115e outside tokens (background on .home-hero::after)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\routes\\home.css",
+      "line": 115,
+      "evidence": "colour literal #101111ed outside tokens (background on .home-hero::after)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\styles.css",
+      "line": 46,
+      "evidence": "colour literal #d0d8c3 outside tokens (color on h1 em)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\styles.css",
+      "line": 78,
+      "evidence": "colour literal #d0d8c3 outside tokens (background on .button-light:hover)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\styles.css",
+      "line": 78,
+      "evidence": "colour literal #d0d8c3 outside tokens (border-color on .button-light:hover)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\styles.css",
+      "line": 105,
+      "evidence": "colour literal #e4e9db outside tokens (color on .hero-copy > p:not(.eyebrow))",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\styles.css",
+      "line": 109,
+      "evidence": "colour literal #a6b4a48c outside tokens (--drawing-line on .drawing)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\styles.css",
+      "line": 114,
+      "evidence": "colour literal #c6cdb918 outside tokens (background on .drawing)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\styles.css",
+      "line": 114,
+      "evidence": "colour literal #091a1138 outside tokens (background on .drawing)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\styles.css",
+      "line": 121,
+      "evidence": "colour literal #b7c6b225 outside tokens (background-image on .drawing-grid)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\styles.css",
+      "line": 130,
+      "evidence": "colour literal #b7c6b243 outside tokens (background on .drawing-panel)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\styles.css",
+      "line": 132,
+      "evidence": "colour literal #30483d outside tokens (background on .drawing-bench)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\styles.css",
+      "line": 148,
+      "evidence": "colour literal #a6b4a48c outside tokens (border on .projects-empty)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\styles.css",
+      "line": 149,
+      "evidence": "colour literal #e4e9db outside tokens (color on .projects-empty p)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\styles.css",
+      "line": 152,
+      "evidence": "colour literal #dce2d4 outside tokens (background on .estimate-section)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\styles.css",
+      "line": 154,
+      "evidence": "colour literal #8a9684 outside tokens (border-left on .estimate-note)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\styles.css",
+      "line": 159,
+      "evidence": "colour literal #d0d8c3 outside tokens (color on .footer-draft)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "49a",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "http://127.0.0.1:5174/",
+      "line": 1,
+      "evidence": "[320px] control \"Our process\" wraps to 2 lines (a)",
+      "fix": "Shorten the label or set nowrap"
+    },
+    {
+      "gate": "54",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\routes\\home.tsx",
+      "line": 31,
+      "evidence": "eyebrow \"Greater Toronto Area\" before <h1>",
+      "fix": "Cut it; the heading already says this (craft.md § 7 has twelve other openings)"
+    },
+    {
+      "gate": "54",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\routes\\home.tsx",
+      "line": 86,
+      "evidence": "eyebrow \"About Springwood\" before <h2>",
+      "fix": "Cut it; the heading already says this (craft.md § 7 has twelve other openings)"
+    },
+    {
+      "gate": "54",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\routes\\home.tsx",
+      "line": 95,
+      "evidence": "eyebrow \"Our process\" before <h2>",
+      "fix": "Cut it; the heading already says this (craft.md § 7 has twelve other openings)"
+    },
+    {
+      "gate": "58",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "http://127.0.0.1:5174/",
+      "line": 1,
+      "evidence": "[1440px] hero carries 3 text blocks before its actions",
+      "fix": "Headline, one sentence, actions; delete the rest"
+    },
+    {
+      "gate": "63",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\components\\home-slideshow.tsx",
+      "line": 98,
+      "evidence": "arrow glued to the label \"→\"",
+      "fix": "A verb as the label; the link already says it goes somewhere"
+    },
+    {
+      "gate": "67",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\routes\\home.css",
+      "line": 6,
+      "evidence": ".springwood-home .eyebrow: letter-spaced tracked 0.14em at 11px in a label role",
+      "fix": "Labels, captions, table heads, nav links and meta are the body face (or the theme's label face), a step smaller, sentence case, untracked"
+    },
+    {
+      "gate": "67",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\styles.css",
+      "line": 50,
+      "evidence": ".eyebrow: uppercase tracked 0.13em at 12px in a label role",
+      "fix": "Labels, captions, table heads, nav links and meta are the body face (or the theme's label face), a step smaller, sentence case, untracked"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\routes\\home.css",
+      "line": 1,
+      "evidence": "padding-block: clamp(62px, 10vw, 146px) (off the 4px scale) on .springwood-home .section",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\routes\\home.css",
+      "line": 18,
+      "evidence": "padding-block: clamp(130px, 17vh, 200px) c… (off the 4px scale) on .home-hero",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "26b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\brand.css",
+      "line": 1,
+      "evidence": "no :active styling anywhere",
+      "fix": "All eight states; guard: not a form control, no aria-disabled anywhere"
+    },
+    {
+      "gate": "26b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\components\\project-gallery.css",
+      "line": 1,
+      "evidence": "no :active styling anywhere",
+      "fix": "All eight states; guard: not a form control, no aria-disabled anywhere"
+    },
+    {
+      "gate": "26b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\components\\project-gallery.css",
+      "line": 1,
+      "evidence": "no :disabled styling anywhere",
+      "fix": "All eight states; guard: not a form control, no aria-disabled anywhere"
+    },
+    {
+      "gate": "26b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\features\\inquiry\\estimate-form.css",
+      "line": 1,
+      "evidence": "no :active styling anywhere",
+      "fix": "All eight states; guard: not a form control, no aria-disabled anywhere"
+    },
+    {
+      "gate": "26b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\routes\\contact.css",
+      "line": 1,
+      "evidence": "no :active styling anywhere",
+      "fix": "All eight states; guard: not a form control, no aria-disabled anywhere"
+    },
+    {
+      "gate": "38iii",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\routes\\home.css",
+      "line": 5,
+      "evidence": "accented word inside a heading (.springwood-home h1 em, .springwood-home h2 em)",
+      "fix": "Set the whole head one way: a line break, a second line at a second size, or the whole head in the accent. Guard: the theme names the coloured word as its signature and it appears once on the page, in the hero"
+    },
+    {
+      "gate": "38iii",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\routes\\home.css",
+      "line": 41,
+      "evidence": "accented word inside a heading (.springwood-home .home-hero h1 em)",
+      "fix": "Set the whole head one way: a line break, a second line at a second size, or the whole head in the accent. Guard: the theme names the coloured word as its signature and it appears once on the page, in the hero"
+    },
+    {
+      "gate": "38iii",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\routes\\home.css",
+      "line": 107,
+      "evidence": "accented word inside a heading (.home-estimate h2 em)",
+      "fix": "Set the whole head one way: a line break, a second line at a second size, or the whole head in the accent. Guard: the theme names the coloured word as its signature and it appears once on the page, in the hero"
+    },
+    {
+      "gate": "38iii",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\styles.css",
+      "line": 46,
+      "evidence": "accented word inside a heading (h1 em)",
+      "fix": "Set the whole head one way: a line break, a second line at a second size, or the whole head in the accent. Guard: the theme names the coloured word as its signature and it appears once on the page, in the hero"
+    },
+    {
+      "gate": "59",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "http://127.0.0.1:5174/",
+      "line": 1,
+      "evidence": "[1440px] smallest gap between sections is 86px (gaps: 86, 221, 240, 232, 144, 72)",
+      "fix": "120px or more between sections, by the --section-gap steps"
+    },
+    {
+      "gate": "75",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "http://127.0.0.1:5174/",
+      "line": 1,
+      "evidence": "[1440px] text that strains the eye: span at 10.7px, span at 10.7px",
+      "fix": "Running text 12px or more (16px for body), functional text 11px or more, multi-line prose leaded 1.3 or more"
+    },
+    {
+      "gate": "3",
+      "grade": "WARN",
+      "tier": "reflex",
+      "file": "app\\features\\inquiry\\estimate-form.css",
+      "line": 66,
+      "evidence": "side stripe border-inline-start: 3px solid var(--home-dark) on .estimate-form__status p",
+      "fix": "Hairline all round, none, or an accent square"
+    },
+    {
+      "gate": "25",
+      "grade": "WARN",
+      "tier": "reflex",
+      "file": "app\\styles.css",
+      "line": 149,
+      "evidence": "measure 42ch on .projects-empty p (45-75ch range)",
+      "fix": "Set prose measure between 45 and 75ch; a one-sentence lede or caption from 28ch"
+    },
+    {
+      "gate": "25",
+      "grade": "WARN",
+      "tier": "reflex",
+      "file": "app\\styles.css",
+      "line": 155,
+      "evidence": "measure 36ch on .estimate-note p + p (45-75ch range)",
+      "fix": "Set prose measure between 45 and 75ch; a one-sentence lede or caption from 28ch"
+    },
+    {
+      "gate": "28a",
+      "grade": "WARN",
+      "tier": "floor",
+      "file": "app\\components\\project-gallery.tsx",
+      "line": 27,
+      "evidence": "lazy-loaded first image (likely LCP)",
+      "fix": "fetchpriority=high on the LCP element"
+    },
+    {
+      "gate": "F3",
+      "grade": "WARN",
+      "tier": "finish",
+      "file": "app\\styles.css",
+      "line": 34,
+      "evidence": "no text-wrap: balance on any display head (8 head rule(s), e.g. h1, h2, h3)",
+      "fix": "Add text-wrap: balance to h1/h2-level heads"
+    },
+    {
+      "gate": "F15",
+      "grade": "WARN",
+      "tier": "finish",
+      "file": "app\\brand.css",
+      "line": 1,
+      "evidence": "3 different column gaps across multi-column sections (1.5rem, 6rem), 2rem)",
+      "fix": "One column gap for every multi-column section"
+    },
+    {
+      "gate": "F19",
+      "grade": "WARN",
+      "tier": "finish",
+      "file": "http://127.0.0.1:5174/",
+      "line": 1,
+      "evidence": "[1440px] 5 font weights in running use (400, 500, 600, 700, 800)",
+      "fix": "Three weights at most, display and body together, picked as extremes"
+    }
+  ]
+}

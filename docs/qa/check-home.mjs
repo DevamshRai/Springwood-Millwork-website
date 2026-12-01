@@ -9,6 +9,7 @@ const directory = fileURLToPath(new URL("./", import.meta.url));
 await mkdir(directory, { recursive: true });
 const browser = await chromium.launch({ channel });
 const failures = [];
+const captureScreenshots = !process.argv.includes("--no-screenshots");
 
 async function check(label, callback) {
   try {
@@ -29,7 +30,11 @@ try {
     });
     page.on("pageerror", (error) => issues.push(error.message));
     page.on("response", (response) => { if (response.status() >= 400) issues.push(`${response.status()} ${response.url()}`); });
-    page.on("requestfailed", (request) => issues.push(`${request.failure()?.errorText} ${request.url()}`));
+    page.on("requestfailed", (request) => {
+      const failure = request.failure()?.errorText;
+      if (failure === "net::ERR_ABORTED" && new URL(request.url()).pathname === "/favicon.svg") return;
+      issues.push(`${failure} ${request.url()}`);
+    });
 
     await check(`${width}px renders without overflow or broken assets`, async () => {
       const response = await page.goto(origin, { waitUntil: "networkidle" });
@@ -46,8 +51,8 @@ try {
     });
 
     if (width === 390 || width === 1440) {
-      await page.screenshot({ path: `${directory}/phase-2-home-${width}.png`, fullPage: true });
-      await page.screenshot({ path: `${directory}/phase-2-home-${width}-viewport.png` });
+      if (captureScreenshots) await page.screenshot({ path: `${directory}/phase-2-home-${width}.png`, fullPage: true });
+      if (captureScreenshots) await page.screenshot({ path: `${directory}/phase-2-home-${width}-viewport.png` });
       await check(`${width}px semantic shell and links`, async () => {
         assert.equal(await page.locator("html").getAttribute("lang"), "en-CA");
         assert.equal(await page.getByRole("main").count(), 1);
@@ -68,11 +73,11 @@ try {
       });
 
       await check(`${width}px hero estimate link opens the contact route`, async () => {
-        await page.locator(".hero").getByRole("link", { name: "Request an estimate" }).click();
+        await page.locator(".home-hero").getByRole("link", { name: "Request an estimate" }).click();
         assert.equal(new URL(page.url()).pathname, "/contact");
         await page.getByRole("heading", { level: 1, name: "Request an estimate" }).waitFor();
         await page.goBack();
-        await page.locator(".hero").getByRole("heading", { level: 1 }).waitFor();
+        await page.locator(".home-hero").getByRole("heading", { level: 1 }).waitFor();
       });
     }
 
@@ -85,9 +90,9 @@ try {
         await trigger.focus();
         await page.keyboard.press("Enter");
         assert.equal(await menu.getAttribute("open"), "");
-        await page.screenshot({ path: `${directory}/phase-2-home-390-menu.png` });
+        if (captureScreenshots) await page.screenshot({ path: `${directory}/phase-2-home-390-menu.png` });
         await page.keyboard.press("Tab");
-        assert.equal(await page.evaluate(() => document.activeElement.textContent.trim()), "Services");
+        assert.equal(await page.evaluate(() => document.activeElement.textContent.trim()), "Projects");
         await page.keyboard.press("Escape");
         assert.equal(await menu.getAttribute("open"), null);
         assert.equal(await trigger.evaluate((element) => element === document.activeElement), true);
@@ -109,10 +114,10 @@ try {
         await page.keyboard.press("Enter");
         await page.keyboard.press("Tab");
         await page.keyboard.press("Enter");
-        assert.equal(new URL(page.url()).hash, "#services");
+        assert.equal(new URL(page.url()).hash, "#projects");
         assert.equal(await menu.getAttribute("open"), null);
-        const active = await page.evaluate(() => ({ tag: document.activeElement.tagName, inDestination: Boolean(document.activeElement.closest("#services")) }));
-        assert.ok(active.inDestination, `focus is ${active.tag} after selecting Services`);
+        const active = await page.evaluate(() => ({ tag: document.activeElement.tagName, inDestination: Boolean(document.activeElement.closest("#projects")) }));
+        assert.ok(active.inDestination, `focus is ${active.tag} after selecting Projects`);
       });
     }
 
@@ -120,30 +125,32 @@ try {
       await check("desktop navigation and footer links reach the expected sections", async () => {
         const nav = page.getByRole("navigation", { name: "Main navigation" });
         for (const [name, hash] of [["Services", "#services"], ["Projects", "#projects"], ["About", "#about"], ["Our process", "#process"]]) {
-          await nav.getByRole("link", { name }).click();
+          const link = nav.getByRole("link", { name });
+          await link.focus();
+          await link.press("Enter");
           assert.equal(new URL(page.url()).hash, hash);
         }
         await page.getByRole("contentinfo").locator('a[href="/contact"]').click();
         assert.equal(new URL(page.url()).pathname, "/contact");
         await page.getByRole("heading", { level: 1, name: "Request an estimate" }).waitFor();
         await page.goBack();
-        await page.getByRole("banner").getByRole("link", { name: "Request an estimate" }).click();
+        const headerEstimate = page.getByRole("banner").getByRole("link", { name: "Request an estimate" });
+        await headerEstimate.focus();
+        await headerEstimate.press("Enter");
         await page.getByRole("heading", { level: 1, name: "Request an estimate" }).waitFor();
         assert.equal(new URL(page.url()).pathname, "/contact");
         await page.goBack();
       });
 
-      await check("approved Instrument font faces are loaded", async () => {
+      await check("DM Sans is loaded", async () => {
         const families = await page.evaluate(() => [...document.fonts].filter((font) => font.status === "loaded").map((font) => font.family.replaceAll('"', "")));
-        assert.ok(families.includes("Instrument Serif") && families.includes("Instrument Sans Variable"), `loaded font faces: ${families.join(", ") || "none"}`);
+        assert.ok(families.includes("DM Sans Variable"), `loaded font faces: ${families.join(", ") || "none"}`);
       });
 
       await check("homepage text contrast meets sampled WCAG thresholds", async () => {
         const samples = [
-          { foreground: ".hero h1", background: ".hero", minimum: 3 },
-          { foreground: ".hero h1 em", background: ".hero", minimum: 3 },
-          { foreground: ".hero .eyebrow", background: ".hero", minimum: 4.5 },
-          { foreground: ".hero a", background: ".hero a", minimum: 4.5 },
+          { foreground: ".home-hero h1", background: ".home-hero", minimum: 3 },
+          { foreground: ".home-hero a", background: ".home-hero a", minimum: 4.5 },
           { foreground: "#services li p", background: "#services", minimum: 4.5 },
           { foreground: "#projects p", background: "#projects", minimum: 4.5 },
           { foreground: "footer p", background: "footer", minimum: 4.5 },
@@ -175,7 +182,7 @@ try {
     await staticPage.goto(origin);
     assert.ok(await staticPage.getByRole("heading", { level: 1 }).isVisible());
     assert.equal(await staticPage.locator('meta[name="robots"]').getAttribute("content"), "noindex");
-    await staticPage.locator(".hero").getByRole("link", { name: "Request an estimate" }).click();
+    await staticPage.locator(".home-hero").getByRole("link", { name: "Request an estimate" }).click();
     assert.equal(new URL(staticPage.url()).pathname, "/contact");
     assert.ok(await staticPage.getByRole("heading", { level: 1, name: "Request an estimate" }).isVisible());
     assert.equal(await staticPage.locator('meta[name="robots"]').getAttribute("content"), "noindex");

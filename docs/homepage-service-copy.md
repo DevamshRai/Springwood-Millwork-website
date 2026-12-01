@@ -12,26 +12,18 @@ The draft speaks to homeowners planning rooms they use every day and commercial 
 
 | Section | Proposed copy |
 | --- | --- |
-| Hero location | Greater Toronto Area |
-| Hero heading | Custom millwork<br>Made to fit. |
-| Hero introduction | Custom cabinetry and architectural millwork for homes and commercial interiors. |
-| Hero and header action | Request an estimate |
-| Company heading | From kitchens to reception desks |
-| Company body | Based in Toronto, Springwood Millwork manufactures and installs cabinetry and architectural millwork across the Greater Toronto Area. We make custom woodwork for the rooms people live and work in. |
-| Services heading | What we make and install |
-| Projects heading | Projects |
-| Projects empty state heading | Project photos are pending approval. |
-| Projects empty state body | We’ll share project photos and details here once they’re approved for publication. |
-| Process heading | From manufacturing to installation |
-| Manufacturing | We manufacture the cabinetry or millwork for your project. |
-| Installation | We fit the finished pieces on site. |
-| Estimate heading | Request an estimate |
-| Estimate body after form approval | Tell us what you’re planning and where the project is located. |
-| Estimate body in the local draft | The estimate form and public contact details are pending approval. |
-| Footer location | Toronto, Ontario · Serving the Greater Toronto Area |
-| Footer contacts in the local draft | Email and phone pending approval |
+| 1. Header | **Springwood Millwork** · Services · Projects · About · Our process · **Request an estimate** |
+| 2. Hero | **Custom millwork<br>Made to fit.** Greater Toronto Area. Custom cabinetry and architectural millwork for homes and commercial interiors. **Request an estimate** |
+| 3. Positioning statement | **Start with what the room needs to do.** Think about what needs to be stored, where people work, and how they move through the space. |
+| 4. Featured projects | **Projects.** Project photos and details are pending approval. |
+| 5. Capability highlights | **What we make and install.** Use the five short service entries below. |
+| 6. Company introduction | **From kitchens to reception desks.** Springwood Millwork is based in Toronto. We manufacture and install custom cabinetry and architectural millwork across the Greater Toronto Area. |
+| 7. Scope and service area | **Spaces we work in.** Residential interiors · Commercial interiors · Greater Toronto Area |
+| 8. Process | **From project brief to installation.** **Tell us about the space.** Share the project type, location and what you need. **Manufacturing.** We make the cabinetry or millwork for your project. **Installation.** We fit the finished pieces on site. |
+| 9. Inquiry | **Planning a project?** Share what you need made or installed and where the project is located. **Request an estimate** |
+| 10. Footer | **Springwood Millwork.** Toronto, Ontario · Serving the Greater Toronto Area. Email pending approval. Phone pending approval. |
 
-Set the hero headline as one H1, with “Made to fit.” on the accent line. Allow either phrase to wrap where space or text zoom requires. Use the **Homepage summary** column below for the five service entries. Keep the estimate action linked to `#estimate` while it leads to the draft section. When approved projects exist, use each project’s confirmed name, brief scope and genuine photo. The project card working fields are `[Approved project title]`, `[Verified work scope]`, and `[Approved photo and descriptive alt text]`.
+Set the hero headline as one H1, with “Made to fit.” on the accent line. Allow either phrase to wrap where space or text zoom requires. Use the **Homepage summary** column below for the five service entries. Use the approved local estimate form destination and preserve `#estimate` for existing homepage links. When approved projects exist, use each project’s confirmed name, brief scope and genuine photo. The project card working fields are `[Approved project title]`, `[Verified work scope]`, and `[Approved photo and descriptive alt text]`.
 
 ## Future Services page draft
 
@@ -41,11 +33,11 @@ Set the hero headline as one H1, with “Made to fit.” on the accent line. All
 
 | Service | Homepage summary | Services page body |
 | --- | --- | --- |
-| Custom cabinetry | Cabinetry made to fit the room and what you need to store. | Custom cabinetry starts with what needs a place and how often you reach for it. When you describe your project, tell us where the cabinetry will go and what you want it to hold. |
-| Architectural millwork | Custom woodwork suited to the dimensions and finishes of an interior. | Architectural millwork shapes how woodwork fits into the surrounding interior. Tell us where the millwork belongs and which existing surfaces or finishes it needs to meet. |
-| Installation | On-site fitting for custom cabinetry and architectural millwork. | Installation brings the finished pieces into the room and fits them on site. Include any known access restrictions or site conditions when you describe your project. |
-| Residential kitchens | Kitchen cabinetry for everyday cooking, storage and cleanup. | Think about what you reach for near the prep area, which appliances need space and what you want to keep out of sight. Those details help explain what you need from your kitchen cabinetry. |
-| Reception desks and counters | Custom desks and counters for visitor areas and commercial interiors. | A reception desk or counter serves the people behind it and the people approaching it. Tell us how staff will use the area, where visitors approach and what needs to be close at hand. |
+| Custom cabinetry | Cabinetry made to fit your room and storage needs. | Custom cabinetry starts with what needs a place and how often you reach for it. When you describe your project, tell us where the cabinetry will go and what you want it to hold. |
+| Architectural millwork | Woodwork made to fit the surrounding interior. | Architectural millwork shapes how woodwork fits into the surrounding interior. Tell us where the millwork belongs and which existing surfaces or finishes it needs to meet. |
+| Installation | On-site fitting for cabinetry and millwork. | Installation brings the finished pieces into the room and fits them on site. Include any known access restrictions or site conditions when you describe your project. |
+| Residential kitchens | Kitchen cabinetry for cooking, storage and cleanup. | Think about what you reach for near the prep area, which appliances need space and what you want to keep out of sight. Those details help explain what you need from your kitchen cabinetry. |
+| Reception desks and counters | Desks and counters for reception areas. | A reception desk or counter serves the people behind it and the people approaching it. Tell us how staff will use the area, where visitors approach and what needs to be close at hand. |
 
 **Closing heading** Planning a project?
 

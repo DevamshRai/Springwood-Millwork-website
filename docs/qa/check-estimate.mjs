@@ -5,6 +5,9 @@ import { chromium } from "@playwright/test";
 const origin = process.argv[2] ?? "http://127.0.0.1:4173/";
 const contact = new URL("/contact", origin).href;
 const directory = fileURLToPath(new URL("./", import.meta.url));
+const screenshotPrefix = process.env.QA_SCREENSHOT_PREFIX ?? "phase-2-contact-";
+const captureScreenshots = !process.argv.includes("--no-screenshots");
+const useLiveMap = process.argv.includes("--live-map");
 const browser = await chromium.launch({ channel: process.env.QA_CHROME_CHANNEL || "chrome" });
 const failures = [];
 
@@ -25,7 +28,8 @@ function field(page, name) {
 async function fillSample(page, { email = "springwood-qa@example.invalid", phone = "" } = {}) {
   await field(page, "name").fill("Springwood QA Sample");
   await field(page, "email").fill(email);
-  await field(page, "municipality").fill("Toronto");
+  await field(page, "company").fill("Homeowner");
+  await field(page, "projectName").fill("Kitchen cabinets");
   const projectType = field(page, "projectType");
   const options = await projectType.locator("option").evaluateAll((elements) =>
     elements.filter((option) => option.value && !option.disabled).map((option) => option.value),
@@ -53,9 +57,19 @@ async function watchRequests(page) {
   return requests;
 }
 
+async function stubMap(page) {
+  await page.context().route("https://www.openstreetmap.org/export/embed.html?*", (route) =>
+    route.fulfill({
+      contentType: "text/html",
+      body: '<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    }),
+  );
+}
+
 try {
   for (const width of [320, 390, 1440]) {
     const page = await browser.newPage({ viewport: { width, height: width === 1440 ? 1000 : 844 } });
+    if (!useLiveMap) await stubMap(page);
     const issues = [];
     page.on("pageerror", (error) => issues.push(error.message));
     page.on("console", (message) => {
@@ -70,23 +84,28 @@ try {
       assert.equal(response.status(), 200);
       await page.getByRole("heading", { level: 1, name: "Request an estimate" }).waitFor();
       assert.equal(await page.getByRole("main").count(), 1);
-      for (const name of ["name", "email", "municipality", "projectType", "details", "phone"]) {
+      for (const name of ["name", "company", "email", "phone", "projectName", "municipality", "projectType", "timeline", "details"]) {
         assert.ok(await field(page, name).evaluate((input) => [...input.labels].some((label) => label.textContent.trim())), `missing label for ${name}`);
       }
+      const map = page.getByTitle("Street map of Toronto, Ontario");
+      assert.equal(new URL(await map.getAttribute("src")).hostname, "www.openstreetmap.org");
+      await map.scrollIntoViewIfNeeded();
+      await page.frameLocator(".contact-map").getByRole("link", { name: /openstreetmap/i }).first().waitFor();
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), true);
       assert.deepEqual(issues, []);
-      if (width !== 320) {
-        await page.screenshot({ path: `${directory}/phase-2-contact-${width}.png`, fullPage: true });
+      if (captureScreenshots && width !== 320) {
+        await page.screenshot({ path: `${directory}/${screenshotPrefix}${width}.png`, fullPage: true });
       }
     });
 
     if (width !== 320) {
       const submit = page.getByRole("button", { name: /estimate|submit|preview/i });
+      await submit.scrollIntoViewIfNeeded();
       const before = await snapshotStorage(page);
       const requests = await watchRequests(page);
 
       await check(`${width}px rejects blank, whitespace-only and malformed input, then accepts corrected sample`, async () => {
-        await submit.click();
+        await submit.press("Enter");
         const name = field(page, "name");
         await page.locator("#estimate-name-error").waitFor();
         assert.equal(await name.getAttribute("aria-invalid"), "true");
@@ -118,7 +137,9 @@ try {
         assert.equal(page.url(), contact);
         assert.deepEqual(await snapshotStorage(page), before);
         assert.deepEqual(requests, []);
-        await page.screenshot({ path: `${directory}/phase-2-contact-${width}-success.png`, fullPage: true });
+        if (captureScreenshots) {
+          await page.screenshot({ path: `${directory}/${screenshotPrefix}${width}-success.png`, fullPage: true });
+        }
       });
 
       await check(`${width}px reload resets local preview and home link works`, async () => {
